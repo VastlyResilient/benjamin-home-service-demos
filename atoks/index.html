@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Home Service | Heating & air conditioning in Wethersfield, CT (Atoks demo)</title>
+<meta name="description" content="Demo home page for Benjamin Home Service, a family-run heating and air-conditioning company in Wethersfield, Connecticut. Call, text or book online.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout, type, spacing and motion: Atoks (framer21-atoks), measured values from the library dossier and rebuild.
+   Content, photos and colours: Benjamin Home Service. Black -> Benjamin navy, violet/pink/orange -> navy/teal. */
+:root{
+  --ink:#213a5d; --navy:#213a5d; --teal:#22b4b9; --grey:#5e5f5c; --line:#e5e5e5;
+  --p1:#eef3fa; --p2:#e9f7f7; --p3:#f2f0fa;
+  --ink-grad:linear-gradient(178.811deg,#1a2f4d 0%,#3a5a86 100%);
+  --cta-grad:linear-gradient(90deg,#213a5d 19.71%,#2b6f96 50%,#22b4b9 80%,#bfe9ea 100%);
+  --frame-grad:linear-gradient(180deg,#22b4b9 1.7%,#22b4b9 52.75%,#213a5d 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1280px;margin:0 auto}
+
+/* ---------- HEADER: Atoks layout (logo · centred links · pill right), frosted material per brief ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:112px;padding:32px 80px;display:flex;align-items:center;justify-content:space-between;z-index:50;
+  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border-bottom:1px solid rgba(33,58,93,.09)}
+.nav .logo{display:flex;align-items:center;height:48px}
+.nav .logo img{height:38px;width:auto}
+.nav .links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:40px}
+.nav .links a{font-size:16px;line-height:24px;color:var(--grey);transition:color .3s}
+.nav .links a:hover{color:var(--ink)}
+.nav .acts{display:flex;align-items:center;gap:10px}
+.btn-call,.btn-book{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border-radius:100px;font-size:16px;line-height:24px;white-space:nowrap}
+.btn-call{background:linear-gradient(178.8deg,rgba(26,47,77,.9),rgba(58,90,134,.86));color:#fff;box-shadow:inset 0 17.5px 35px rgba(255,255,255,.08),inset 0 -4px 6px rgba(255,255,255,.03)}
+.btn-book{background:rgba(34,180,185,.9);color:#10233d;font-weight:500;box-shadow:inset 0 17.5px 35px rgba(255,255,255,.12),inset 0 -4px 6px rgba(0,0,0,.04)}
+.btn-call .s{display:none}
+.burger{display:none;width:40px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer;background:none;border:0}
+.burger i{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px;transition:transform .3s}
+.menu{position:fixed;left:0;right:0;top:82px;z-index:49;padding:28px 20px 32px;display:none;flex-direction:column;align-items:center;gap:22px;
+  background:rgba(246,247,249,.78);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border-bottom:1px solid rgba(33,58,93,.09);
+  opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+.menu a{font-size:16px;line-height:24px;color:var(--grey)}
+.menu.open{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:160px 0 60px;background:#fff}
+.hero .col{width:745px;margin:0 auto;display:flex;flex-direction:column;align-items:center;position:relative}
+.rating{display:flex;align-items:center;gap:12px;height:40px}
+.gdisc{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line),0 4px 10px rgba(33,58,93,.06)}
+.gdisc svg{width:20px;height:20px}
+.rating .meta{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:14px;letter-spacing:-.3px;color:var(--grey)}
+.stars-row{display:flex;align-items:center;gap:8px}
+.stars-row b{font-weight:500;color:var(--ink)}
+.stars{display:flex;gap:1px}
+.stars svg{width:15px;height:15px}
+h1{margin-top:32px;width:900px;max-width:calc(100vw - 40px);font-family:"Inter Tight",sans-serif;font-weight:600;font-size:78px;line-height:78px;letter-spacing:-.2px;text-align:center;color:var(--ink)}
+.sub{margin-top:20px;font-size:16px;line-height:24px;color:var(--grey);text-align:center}
+.sub .ln{display:block}
+.btn-grad{margin-top:32px;display:inline-flex;align-items:center;gap:11px;height:56px;padding:16px 28px;border-radius:107px;background:var(--cta-grad);color:#fff;font-size:16px;line-height:24px}
+.phone{margin-top:80px;width:745px;height:575px;position:relative;display:block;cursor:pointer}
+.phone .clip{position:absolute;inset:0 -320px;overflow:hidden;perspective:1800px}
+.phone .cap{position:absolute;left:0;right:0;top:-40px;text-align:center;font-size:12px;line-height:14px;letter-spacing:-.2px;color:var(--grey)}
+.phone .tilt{position:absolute;left:50%;top:46px;width:360px;height:740px;margin-left:-180px;transform-origin:50% 0;transform:rotateX(34deg) rotateY(-8deg) rotateZ(7deg) scale(1.42)}
+.hero .fade{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;width:749px;height:200px;background:#fff;
+  -webkit-mask:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 100%);mask:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 100%);pointer-events:none;z-index:2}
+.float{position:absolute;width:378px;height:88px;z-index:3}
+.float .card{width:100%;height:100%;background:#fff;border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 1.41px .65px 1.08px rgba(0,0,0,.04),0 -.87px 7.59px rgba(0,0,0,.02),0 .54px 4px rgba(0,0,0,.03),0 12px 30px rgba(33,58,93,.07)}
+.float img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none}
+.float .t{flex:1;display:flex;justify-content:space-between;gap:8px;min-width:0}
+.float b{display:block;font-weight:500;font-size:16px;line-height:20.8px;letter-spacing:-.32px;white-space:nowrap}
+.float small{display:block;margin-top:10px;font-size:12px;line-height:12px;letter-spacing:-.48px;color:var(--grey);white-space:nowrap}
+.float .r{text-align:right}
+.float .r b{line-height:25.6px;letter-spacing:0}
+.float .r small{margin-top:7px}
+.f-one{left:-166px;top:335px}
+.f-two{left:503px;top:407px}
+
+/* ---------- CSS PHONE (booking screens) ---------- */
+.dev{width:360px;height:740px;border-radius:56px;background:#16181d;padding:11px;position:relative;
+  box-shadow:inset 0 0 0 2px #41454d,inset 0 0 0 5px #0b0c0f,0 30px 70px rgba(33,58,93,.18)}
+.scr{width:100%;height:100%;border-radius:46px;background:#f7f9fc;overflow:hidden;position:relative;color:var(--ink);text-align:left}
+.sb{height:48px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;font:600 15px/1 Inter,sans-serif}
+.sb .bat{display:flex;gap:5px;align-items:center}
+.sb .bat i{display:block;width:24px;height:11px;border-radius:3px;border:1.5px solid var(--ink);position:relative}
+.sb .bat i::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:var(--ink);border-radius:1px}
+.sb .bars{display:flex;gap:2px;align-items:flex-end;height:11px}.sb .bars u{display:block;width:3px;background:var(--ink);border-radius:1px}
+.isl{position:absolute;top:11px;left:50%;width:108px;height:32px;margin-left:-54px;background:#0b0c0f;border-radius:20px}
+.ab{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 0}
+.ab img{height:19px;width:auto}
+.ab span{font-size:12px;color:var(--grey)}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:14px 20px 0}
+.pg u{display:block;height:3px;border-radius:2px;background:#dde3eb}.pg u.on{background:var(--teal)}
+.ttl{margin:16px 20px 14px;font:600 24px/28px Inter,sans-serif;letter-spacing:-.7px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px}
+.tile{position:relative;background:#fff;border:1px solid #e4e8ee;border-radius:16px;padding:12px;min-height:110px;display:flex;flex-direction:column;gap:9px}
+.tile .ib{width:34px;height:34px;border-radius:10px;background:var(--p2);color:#178f93;display:grid;place-items:center}
+.tile .ib .ic{width:18px;height:18px}
+.tile b{font:600 13.5px/17px Inter,sans-serif;letter-spacing:-.2px}
+.tile small{display:block;margin-top:2px;font:400 11.5px/15px Inter,sans-serif;color:var(--grey)}
+.tile.on{border:1.5px solid var(--teal);background:#f2fbfb}
+.tile.on::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310233d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.cbtn{position:absolute;left:20px;right:20px;bottom:34px;height:52px;border-radius:100px;background:var(--teal);color:#10233d;font:500 16px/52px Inter,sans-serif;text-align:center}
+.hbar{position:absolute;left:50%;bottom:9px;width:124px;height:5px;margin-left:-62px;border-radius:3px;background:#16181d}
+.days{display:flex;gap:8px;padding:0 20px}
+.day{flex:1;border:1px solid #e4e8ee;background:#fff;border-radius:14px;padding:10px 0 9px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;line-height:13px;color:var(--grey)}
+.day b{font:600 20px/24px Inter,sans-serif;color:var(--ink);letter-spacing:-.4px}
+.day.on{background:var(--teal);border-color:var(--teal);color:#10233d}
+.day.on b{color:#10233d}
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 0}
+.win{height:50px;border:1px solid #e4e8ee;background:#fff;border-radius:14px;display:grid;place-items:center;font:500 14px/1 Inter,sans-serif}
+.win.on{border:1.5px solid var(--teal);background:#f2fbfb}
+.win.off{color:#a9adb3;text-decoration:line-through;background:#f3f5f8}
+.snote{margin:14px 20px 0;font-size:11.5px;line-height:15px;color:var(--grey)}
+.sofar{margin:16px 20px 0;background:#fff;border:1px solid #e4e8ee;border-radius:16px;padding:12px 14px;font-size:12px;line-height:16px;color:var(--grey)}
+.sofar b{display:block;margin-top:3px;font:500 14px/18px Inter,sans-serif;color:var(--ink)}
+.vcard{margin:0 20px;background:#fff;border:1px solid #e4e8ee;border-radius:18px;padding:4px 16px}
+.vcard div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-top:1px solid #edf0f4}
+.vcard div:first-child{border-top:0}
+.vcard dt{grid-column:1;font-size:11px;line-height:14px;letter-spacing:.6px;text-transform:uppercase;color:var(--grey)}
+.vcard dd{grid-column:1;font:500 15px/20px Inter,sans-serif}
+.vcard i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:12px;font-weight:600;color:#178f93}
+.vnote{margin:14px 20px 0;font-size:12px;line-height:16px;color:var(--grey)}
+
+/* ---------- TICKER ---------- */
+.logos{margin-top:140px;padding:0 80px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.logos p{font-size:24px;line-height:26.4px;font-weight:500;color:var(--grey);text-align:center}
+.ticker{width:100%;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%);mask:linear-gradient(90deg,transparent 0%,#000 25%,#000 75%,transparent 100%)}
+.ticker ul{display:flex;gap:80px;list-style:none;width:max-content;will-change:transform}
+.ticker li{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:27px;line-height:32px;letter-spacing:-.6px;color:#3d4c63;white-space:nowrap}
+
+/* ---------- SECTION HEAD (Atoks: tag · H3 · p, centred) ---------- */
+.sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;width:950px;max-width:100%;margin:0 auto}
+.tag{display:flex;align-items:center;gap:8px;font-size:12px;line-height:12px;letter-spacing:-.2px;color:var(--grey);text-transform:uppercase}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.sec-head h2{margin-top:16px;font-weight:600;font-size:56px;line-height:67.2px;letter-spacing:-2.24px}
+.sec-head p{margin-top:17px;width:620px;max-width:100%;font-size:16px;line-height:24px;color:var(--grey)}
+
+/* ---------- BENEFITS BENTO ---------- */
+.benefits{margin-top:140px;background:var(--p1);padding:120px 80px 0}
+.ben-grid{margin-top:60px;display:grid;grid-template-columns:1fr 486px 1fr;gap:40px;align-items:start;max-width:1280px;margin-left:auto;margin-right:auto}
+.ben-col{display:flex;flex-direction:column;gap:24px;padding-top:100px}
+.bcard{background:#fff;border-radius:16px;padding:24px 24px 60px}
+.bcard .ib{width:56px;height:56px;border-radius:12px;border:1px solid #e5e5e5;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.bcard .ib .ic{width:26px;height:26px;stroke-width:1.8}
+.bcard h3{margin-top:14px;font-weight:400;font-size:20px;line-height:30px}
+.bcard p{margin-top:7px;max-width:295px;font-size:16px;line-height:24px;color:var(--grey)}
+.ben-fig{position:relative;height:763px;border-radius:32px 32px 0 0;overflow:hidden;background:#2b6f96;display:block}
+.ben-fig .bg{position:absolute;inset:-60px;filter:blur(34px);
+  background:radial-gradient(42% 30% at 18% 8%,#ffffff 0%,rgba(255,255,255,0) 70%),radial-gradient(40% 34% at 86% 14%,#bfe9ea 0%,rgba(191,233,234,0) 70%),
+  radial-gradient(50% 40% at 12% 55%,#213a5d 0%,rgba(33,58,93,0) 75%),radial-gradient(55% 45% at 92% 70%,#22b4b9 0%,rgba(34,180,185,0) 75%),
+  linear-gradient(180deg,#e9f7f7 0%,#7fd3d6 18%,#2b6f96 48%,#213a5d 78%,#22b4b9 100%)}
+.ben-fig .ph{position:absolute;left:33px;top:88px;width:421px;height:866px}
+.ben-fig .ph .dev{transform:scale(1.1694);transform-origin:0 0}
+.ben-fig .cap{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:12px;line-height:14px;color:#10233d;opacity:.75}
+
+/* ---------- SERVICES (sticky stack) ---------- */
+.features{margin-top:140px;padding:0 80px}
+.stack{margin:60px auto 0;max-width:1280px;display:flex;flex-direction:column;gap:60px}
+.fcard{position:sticky;z-index:1;height:540px;border-radius:32px;padding:72px 60px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.fcard:nth-child(1){top:150px;background:var(--p1)}
+.fcard:nth-child(2){top:210px;background:var(--p2);flex-direction:row-reverse}
+.fcard:nth-child(3){top:270px;background:var(--p3)}
+.fcard:nth-child(4){top:330px;background:#f4f7fb;flex-direction:row-reverse;box-shadow:inset 0 0 0 1px #e8edf4}
+.fcard .txt{width:626px;max-width:100%}
+.fcard h3{font-weight:500;font-size:48px;line-height:48px;letter-spacing:-1.92px}
+.svc{margin-top:26px;max-width:564px;display:flex;flex-direction:column}
+.svc div{padding:13px 0;border-top:1px solid rgba(33,58,93,.12)}
+.svc div:last-child{border-bottom:1px solid rgba(33,58,93,.12)}
+.svc b{display:block;font-weight:500;font-size:17px;line-height:24px;letter-spacing:-.2px}
+.svc span{display:block;margin-top:2px;font-size:16px;line-height:24px;color:var(--grey)}
+.frame{width:406px;height:360px;border-radius:28px 16px 16px 28px;padding:1px 1px 1px 20px;background:var(--frame-grad);flex:none}
+.frame .in{width:100%;height:100%;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.frame .in img{width:100%;height:100%;object-fit:cover}
+.frame .in figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:12px;line-height:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.frame .mini{width:301px;display:flex;flex-direction:column;gap:10px}
+.mini .mh{display:flex;justify-content:space-between;font-size:13px;line-height:16px;color:var(--grey)}
+.mini .mh b{font-weight:600;font-size:16px;color:var(--ink)}
+.mini .mrow{display:flex;align-items:center;gap:12px;border:1px solid #e4e8ee;border-radius:14px;padding:12px;background:#fff}
+.mini .mrow .ib{width:36px;height:36px;border-radius:10px;background:var(--p2);color:#178f93;display:grid;place-items:center;flex:none}
+.mini .mrow b{display:block;font:600 14px/18px Inter,sans-serif}
+.mini .mrow small{display:block;font-size:12px;line-height:16px;color:var(--grey)}
+.mini .mrow.on{border:1.5px solid var(--teal);background:#f2fbfb}
+.mini .note{font-size:11.5px;line-height:15px;color:var(--grey);text-align:center}
+
+/* ---------- REVIEWS BENTO ---------- */
+.reviews{margin-top:140px;padding:0 80px}
+.bento{margin:60px auto 0;max-width:1280px;display:grid;grid-template-columns:370px 294px 1fr 1fr;gap:21px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;display:flex;flex-direction:column}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--p1);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:17px;flex:none}
+.who b{display:block;font-weight:400;font-size:16px;line-height:20px}
+.who small{display:block;margin-top:4px;font-size:12px;line-height:14px;color:var(--grey)}
+.qm{margin-left:auto;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:72px;line-height:40px;height:40px;color:#e2e4e8;overflow:hidden}
+.q h3{margin-top:28px;font-weight:500;font-size:24px;line-height:26px;letter-spacing:-.2px}
+.q p{margin-top:20px;font-size:18px;line-height:28px;color:var(--grey)}
+.q .st{margin-top:auto;padding-top:28px;display:flex;gap:4px}
+.q .st svg,.cnt .st svg{width:22px;height:22px}
+.q-tall{grid-column:1;grid-row:1/3}
+.q-tall p{font-size:20px;line-height:30px}
+.pcard{grid-column:2;grid-row:1;position:relative;border-radius:12px;overflow:hidden;min-height:346px}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.pcard::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(180deg,rgba(16,35,61,0),rgba(16,35,61,.72))}
+.pcard .lab{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;color:#fff}
+.pcard .lab b{display:block;font-weight:500;font-size:16px;line-height:20px}
+.pcard .lab small{display:block;margin-top:4px;font-size:12px;line-height:14px;opacity:.9}
+.q-sm{grid-column:2;grid-row:2;padding:26px}
+.q-sm p{margin-top:0;font-size:17px;line-height:25px;color:var(--ink)}
+.q-sm .st{padding-top:20px}
+.cnt{position:relative;border-radius:12px;padding:24px 26px;display:flex;flex-direction:column;overflow:hidden;min-height:346px}
+.cnt-w{grid-column:3;grid-row:1;background:#fff;border:1px solid var(--line)}
+.cnt-w .ib{color:var(--ink)}
+.cnt-w .ib .ic{width:30px;height:30px;stroke-width:1.8}
+.cnt .num{margin-top:auto;font-weight:500;font-size:56px;line-height:72.8px;letter-spacing:-.04em}
+.cnt .lbl{margin-top:6px;font-size:16px;line-height:24px;color:var(--grey)}
+.cnt-g{grid-column:4;grid-row:1;border:1px solid #cfe7ea;background:#fff}
+.cnt-g .wash{position:absolute;inset:0;background:radial-gradient(70% 45% at 20% 0%,#bfe9ea 0%,rgba(191,233,234,0) 70%),radial-gradient(60% 40% at 90% 10%,#e9f7f7 0%,rgba(233,247,247,0) 70%),
+  linear-gradient(180deg,#2b6f96 0%,#22b4b9 26%,#213a5d 44%,#8fb6cf 58%,#e6eef6 66%,#fff 74%);filter:blur(10px);transform:scale(1.1)}
+.cnt-g>*:not(.wash){position:relative}
+.cnt-g .num{margin-top:12px;color:#fff}
+.cnt-g .lbl{color:rgba(255,255,255,.92);margin-top:0}
+.cnt-g .st{margin-top:auto;display:flex;gap:4px}
+.q-dark{grid-column:3/5;grid-row:2;background:var(--navy);border:0;color:#fff;position:relative;overflow:hidden}
+.q-dark p{margin-top:0;font-weight:500;font-size:24px;line-height:33.6px;letter-spacing:-.2px;color:#fff}
+.q-dark .who{margin-top:auto;padding-top:34px}
+.q-dark .av{background:rgba(255,255,255,.12);color:#fff}
+.q-dark .who small{color:rgba(255,255,255,.75)}
+.q-dark .qbig{position:absolute;right:30px;bottom:-6px;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:150px;line-height:120px;color:rgba(255,255,255,.12)}
+.q-w1{grid-column:1/3;grid-row:3}
+.q-w2{grid-column:3/5;grid-row:3}
+.q-w1 p,.q-w2 p{margin-top:20px;color:var(--ink);font-size:18px;line-height:28px}
+.q-w1 .st,.q-w2 .st{padding-top:22px}
+
+/* ---------- ABOUT ---------- */
+.about{margin-top:140px;padding:0 80px}
+.about .sec-head p{width:680px}
+.about figure{margin:60px auto 0;max-width:1280px;height:460px;border-radius:32px;overflow:hidden;position:relative}
+.about figure img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.about figcaption{margin:14px auto 0;max-width:1280px;font-size:12px;line-height:16px;color:var(--grey)}
+
+/* ---------- PRICING: "What it costs" ---------- */
+.pricing{margin-top:140px;padding:0 80px}
+.pr-grid{margin:60px auto 0;max-width:1280px;display:grid;grid-template-columns:589px 1fr;gap:24px;align-items:stretch}
+.pr-left{border:1px solid #9fdadd;border-radius:24px;padding:48px 40px 40px;display:flex;flex-direction:column}
+.checks{list-style:none;display:grid;grid-template-columns:1fr;gap:20px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:24px;color:var(--grey)}
+.checks .ic{color:var(--teal);width:20px;height:20px;margin-top:2px}
+.lic{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;line-height:21px;color:var(--ink)}
+.terms{margin-top:8px;font-size:12px;line-height:18px;color:var(--grey)}
+.btn-ink{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:100px;background:var(--ink-grad);color:#fff;font-size:16px;
+  box-shadow:inset 0 17.5px 35px rgba(255,255,255,.08),inset 0 -4px 6px rgba(255,255,255,.03)}
+.pr-left .btn-ink{margin-top:34px}
+.plans{display:flex;flex-direction:column;gap:20px}
+.plan{position:relative;display:flex;align-items:center;gap:24px;border:1px solid var(--line);border-radius:24px;padding:34px 40px;background:#fff;cursor:pointer;text-align:left;transition:color .3s;overflow:hidden;flex:1}
+.plan::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(34,180,185,.9),rgba(43,111,150,.92) 48%,rgba(33,58,93,.95) 100%);opacity:0;transition:opacity .45s}
+.plan>*{position:relative}
+.plan .rd{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--grey);flex:none;display:grid;place-items:center;transition:border-color .3s,background .3s}
+.plan .rd .ic{width:16px;height:16px;opacity:0;color:#fff}
+.plan .nm{flex:1;min-width:0}
+.plan b{display:block;font-weight:500;font-size:24px;line-height:28.8px;letter-spacing:-.48px}
+.plan b small{font-size:14px;font-weight:400;letter-spacing:0;color:inherit;opacity:.75}
+.plan .nm span{display:block;margin-top:8px;font-size:16px;line-height:24px;color:var(--grey);transition:color .3s}
+.plan .fig{font-weight:500;font-size:22px;line-height:28px;letter-spacing:-.3px;white-space:nowrap;width:118px;text-align:right}
+.plan.on{color:#fff;border-color:transparent}
+.plan.on::before{opacity:1}
+.plan.on .nm span{color:rgba(255,255,255,.9)}
+.plan.on .rd{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.2)}
+.plan.on .rd .ic{opacity:1}
+
+/* ---------- CTA (dark, grid texture, phone) ---------- */
+.cta{margin-top:140px;position:relative;overflow:hidden;background-color:#172b47;color:#fff;
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:60px 60px;background-position:center top}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#172b47 0%,#172b47 42%,rgba(23,43,71,.55) 62%,rgba(23,43,71,0) 100%);pointer-events:none}
+.cta .plus{position:absolute;width:26px;height:26px;opacity:.7}
+.cta .plus::before,.cta .plus::after{content:"";position:absolute;background:#fff;left:50%;top:50%}
+.cta .plus::before{width:26px;height:1px;margin:-.5px 0 0 -13px}.cta .plus::after{width:1px;height:26px;margin:-13px 0 0 -.5px}
+.cta-in{position:relative;max-width:1440px;margin:0 auto;padding:0 80px;height:672px;display:flex;align-items:center}
+.cta-txt{width:640px;position:relative;z-index:1}
+.cta .tag{color:rgba(255,255,255,.72)}
+.cta h2{margin-top:16px;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:56px;line-height:64px;letter-spacing:-1px}
+.cta p.l{margin-top:24px;font-size:18px;line-height:26px;color:rgba(255,255,255,.72);max-width:590px}
+.cta .pills{margin-top:44px;display:flex;gap:20px;flex-wrap:wrap}
+.cta .btn-grad{margin-top:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn-ghost{display:inline-flex;align-items:center;gap:11px;height:56px;padding:16px 32px;border-radius:107px;background:linear-gradient(178deg,#26405f,#1b2f4b);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.pts{margin-top:32px;list-style:none;display:grid;grid-template-columns:auto auto;gap:14px 30px;justify-content:start}
+.pts li{display:flex;align-items:center;gap:10px;font-size:16px;line-height:22px;color:#fff}
+.pts .ic{color:var(--teal);width:20px;height:20px}
+.pts small{color:rgba(255,255,255,.6);font-size:13px}
+.pts a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+.cta-ph{position:absolute;right:150px;top:120px;display:block;z-index:1}
+.cta-ph .dev{transform:rotate(-4deg)}
+.cta-ph .cap{position:absolute;top:-34px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.7)}
+
+/* ---------- TOWNS (frosted photo) ---------- */
+.towns{margin-top:140px;padding:0 80px}
+.tw{position:relative;max-width:1280px;margin:0 auto;border-radius:32px;overflow:hidden;color:#fff;padding:84px 60px 72px}
+.tw>img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:blur(2px) saturate(.95);transform:scale(1.05)}
+.tw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,35,61,.9) 0%,rgba(16,35,61,.82) 52%,rgba(16,35,61,.42) 100%)}
+.tw>*:not(img){position:relative;z-index:2}
+.tw .tag{color:rgba(255,255,255,.78)}
+.tw h2{margin-top:16px;font-weight:600;font-size:56px;line-height:67.2px;letter-spacing:-2.24px}
+.tw .l{margin-top:12px;font-size:18px;line-height:26px;color:rgba(255,255,255,.85)}
+.tlist{margin-top:40px;list-style:none;display:grid;grid-template-columns:repeat(4,max-content);gap:12px 64px;font-size:18px;line-height:26px}
+.tw .more{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);font-size:16px;line-height:24px;color:rgba(255,255,255,.85);max-width:760px}
+.tw .more a{color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(34,180,185,.9)}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:140px;padding:0 80px}
+.acc{margin:60px auto 0;max-width:1280px;display:flex;flex-direction:column;gap:24px}
+.row{border:1px solid var(--line);border-radius:16px;background:#fff;transition:background-color .5s cubic-bezier(.83,.01,.56,1),border-color .5s}
+.row button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 24px;background:none;border:0;cursor:pointer;text-align:left;font-size:18px;line-height:25.2px;letter-spacing:-.36px;color:var(--ink)}
+.row .pm{position:relative;width:14px;height:14px;flex:none}
+.row .pm::before,.row .pm::after{content:"";position:absolute;left:0;top:6.25px;width:14px;height:1.5px;background:var(--ink);transition:transform .4s}
+.row .pm::after{transform:rotate(90deg)}
+.row .ans{height:0;overflow:hidden;transition:height .5s cubic-bezier(.83,.01,.56,1)}
+.row .ans p{padding:0 24px 24px;max-width:700px;font-size:16px;line-height:24px;color:var(--grey);opacity:0;transform:translateY(8px);transition:opacity .6s .2s,transform .6s .2s}
+.row.open{background:var(--p1);border-color:#dbe5f2}
+.row.open .pm::after{transform:rotate(0)}
+.row.open .ans p{opacity:1;transform:none}
+
+/* ---------- FOOTER ---------- */
+.foot{margin-top:140px;padding:0 80px 40px}
+.foot .top{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:64px;border-bottom:1px solid var(--line)}
+.mailp{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 12px;border-radius:100px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px}
+.mailp .mi{width:24px;height:24px;border-radius:6px;background:var(--teal);color:#10233d;display:grid;place-items:center}
+.mailp .mi .ic{width:14px;height:14px}
+.foot .tel{font-size:16px;line-height:24px;color:var(--grey);text-align:right}
+.foot .tel a{display:block;color:var(--ink);font-size:20px;font-weight:500}
+.foot .mid{max-width:1280px;margin:60px auto 0;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot .brand img{height:92px;width:auto}
+.foot .brand p{margin-top:16px;font-size:16px;line-height:24px;color:var(--grey);max-width:330px}
+.foot h4{font-weight:500;font-size:16px;line-height:24px}
+.foot ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:22px;color:var(--grey)}
+.foot ul a:hover{color:var(--ink)}
+.word{max-width:1280px;margin:56px auto 0;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:calc(min(100vw - 160px,1280px) * .2);line-height:.82;letter-spacing:-.04em;color:var(--navy);text-align:center;white-space:nowrap;
+  -webkit-mask:linear-gradient(180deg,#000 45%,rgba(0,0,0,.12) 100%);mask:linear-gradient(180deg,#000 45%,rgba(0,0,0,.12) 100%)}
+.legal{max-width:1280px;margin:28px auto 0;display:flex;justify-content:space-between;gap:20px;font-size:12px;line-height:18px;color:var(--grey)}
+
+/* ---------- TABLET (810-1199) ---------- */
+@media (max-width:1199.98px){
+  .nav{padding:32px 40px}.nav .links{gap:28px}
+  .btn-call .l{display:none}.btn-call .s{display:inline}
+  .benefits{padding:100px 40px 0}.features,.reviews,.about,.pricing,.towns,.faq,.foot{padding-left:40px;padding-right:40px}
+  .ben-grid{grid-template-columns:1fr 400px 1fr;gap:24px}
+  .ben-fig .ph{left:20px}
+  .fcard{padding:56px 40px}.frame{width:340px;height:320px}
+  .bento{grid-template-columns:1fr 1fr}
+  .q-tall{grid-column:1;grid-row:1/3}.pcard{grid-column:2;grid-row:1}.q-sm{grid-column:2;grid-row:2}
+  .cnt-w{grid-column:1;grid-row:3}.cnt-g{grid-column:2;grid-row:3}.q-dark{grid-column:1/3;grid-row:4}.q-w1{grid-column:1;grid-row:5}.q-w2{grid-column:2;grid-row:5}
+  .pr-grid{grid-template-columns:1fr}
+  .cta-in{padding:0 40px}.cta-ph{right:30px}
+  .tlist{grid-template-columns:repeat(3,max-content)}
+}
+@media (max-width:1023.98px){
+  .nav .links{display:none}
+}
+
+/* ---------- PHONE (<810) ---------- */
+@media (max-width:809.98px){
+  .nav{height:82px;padding:0 16px}
+  .nav .logo img{height:34px}
+  .nav .acts{gap:8px}
+  .btn-call,.btn-book{height:40px;padding:0 14px;font-size:15px;gap:7px}
+  .btn-call .ic{width:16px;height:16px}
+  .burger{display:flex;margin-left:2px;width:34px}
+  .menu{display:flex;visibility:hidden}.menu.open{visibility:visible}
+  .hero{padding:118px 20px 20px}
+  .hero .col{width:100%;max-width:353px}
+  .rating{height:auto;gap:10px}
+  .gdisc{width:36px;height:36px}
+  .rating .meta{font-size:12px;line-height:14px}
+  h1{margin-top:20px;font-size:40px;line-height:41px;letter-spacing:-.6px}
+  .sub{margin-top:16px}
+  .sub .ln{display:inline}
+  .btn-grad{margin-top:22px;height:44px;padding:10px 20px}
+  .phone{margin-top:46px;width:353px;height:330px}
+  .phone .cap{top:-26px}
+  .phone .clip{inset:0 -20px}
+  .phone .tilt{top:20px;transform:rotateX(34deg) rotateY(-8deg) rotateZ(7deg) scale(.74)}
+  .hero .fade{width:393px;height:110px;bottom:20px;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 75%);mask:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 75%)}
+  .float{width:214px;height:56px}
+  .float .card{border-radius:14px;padding:9px 10px;gap:8px}
+  .float img{width:36px;height:36px}
+  .float b{font-size:12.5px;line-height:15px;letter-spacing:-.2px}
+  .float small{margin-top:5px;font-size:10.5px;line-height:11px;letter-spacing:-.2px}
+  .float .r b{line-height:15px}.float .r small{margin-top:5px}
+  .f-one{left:-8px;top:140px}
+  .f-two{left:auto;right:-8px;top:250px}
+  .logos{margin-top:60px;padding:0 20px;gap:24px}
+  .logos p{font-size:18px;line-height:22px}
+  .ticker ul{gap:32px}
+  .ticker li{font-size:21px;line-height:26px}
+  .sec-head{padding:0}
+  .sec-head h2{margin-top:13px;font-size:30px;line-height:35px;letter-spacing:-1.1px}
+  .sec-head p{margin-top:12px}
+  .benefits{margin-top:60px;padding:60px 20px 20px}
+  .ben-grid{margin-top:40px;grid-template-columns:1fr;gap:20px}
+  .ben-col{padding-top:0;gap:20px}
+  .bcard{padding:22px 22px 30px}
+  .bcard h3{font-size:18px;line-height:27px}
+  .ben-fig{height:450px;border-radius:24px 24px 0 0;max-width:353px;width:100%;margin:0 auto}
+  .ben-fig .ph{left:50%;margin-left:-125px;top:55px;width:250px;height:395px}
+  .ben-fig .ph .dev{transform:scale(.6944)}
+  .ben-fig .cap{top:22px}
+  .features{margin-top:80px;padding:0 20px}
+  .stack{margin-top:40px;gap:20px}
+  .fcard,.fcard:nth-child(2),.fcard:nth-child(4){height:532px;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:30px 20px 20px;gap:20px;border-radius:24px}
+  .fcard .frame{margin-top:auto;flex:1 1 150px;height:auto;min-height:150px}
+  .fcard:nth-child(1){top:96px}.fcard:nth-child(2){top:116px}.fcard:nth-child(3){top:136px}.fcard:nth-child(4){top:156px}
+  .fcard h3{font-size:30px;line-height:36px;letter-spacing:-1.2px}
+  .svc{margin-top:14px}
+  .svc div{padding:10px 0}
+  .svc b{font-size:16px;line-height:22px}
+  .svc span{font-size:14.5px;line-height:21px}
+  .frame{width:100%;height:150px;border-radius:20px 14px 14px 20px;padding:1px 1px 1px 12px}
+  .frame .in{border-radius:13px}
+  .frame .mini{width:100%;padding:0 14px;flex-direction:row;gap:8px}
+  .mini .mh,.mini .note{display:none}
+  .mini .mrow{flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:10px}
+  .mini .mrow b{font-size:12.5px;line-height:16px}
+  .mini .mrow small{font-size:11px;line-height:14px}
+  .reviews{margin-top:80px;padding:0 20px}
+  .bento{margin-top:40px;grid-template-columns:1fr 1fr;gap:14px}
+  .q-tall,.pcard,.q-sm,.q-dark,.q-w1,.q-w2{grid-column:1/3;grid-row:auto}
+  .cnt-w{grid-column:1;grid-row:auto}.cnt-g{grid-column:2;grid-row:auto}
+  .q{padding:22px}
+  .q h3{margin-top:20px;font-size:20px;line-height:24px}
+  .q p,.q-tall p{margin-top:14px;font-size:16px;line-height:24px}
+  .q .st{padding-top:18px}
+  .q .st svg,.cnt .st svg{width:17px;height:17px}
+  .av{width:44px;height:44px;font-size:15px}
+  .qm{font-size:56px;line-height:32px;height:32px}
+  .pcard{min-height:300px}
+  .q-sm p{font-size:16px;line-height:24px}
+  .cnt{min-height:200px;padding:18px}
+  .cnt .num{font-size:42px;line-height:52px}
+  .cnt .lbl{font-size:13.5px;line-height:19px}
+  .cnt-w .ib .ic{width:24px;height:24px}
+  .q-dark p{font-size:17px;line-height:23.8px}
+  .q-dark .qbig{font-size:110px;right:18px}
+  .q-w1 p,.q-w2 p{font-size:16px;line-height:24px}
+  .about{margin-top:80px;padding:0 20px}
+  .about figure{margin-top:32px;height:260px;border-radius:24px}
+  .pricing{margin-top:80px;padding:0 20px}
+  .pr-grid{margin-top:40px;gap:16px}
+  .pr-left{padding:28px 22px 24px;border-radius:20px}
+  .checks{gap:14px}
+  .plans{gap:12px}
+  .plan{padding:20px 18px;gap:14px;border-radius:20px;flex-wrap:wrap}
+  .plan .rd{width:26px;height:26px}
+  .plan b{font-size:18px;line-height:22px;letter-spacing:-.3px}
+  .plan .nm span{font-size:14.5px;line-height:21px;margin-top:6px}
+  .plan .fig{width:auto;font-size:16px;line-height:22px;margin-left:40px;text-align:left;order:3;flex-basis:100%;padding-left:0}
+  .cta{margin-top:80px}
+  .cta::before{background:linear-gradient(180deg,#172b47 0%,#172b47 55%,rgba(23,43,71,.6) 75%,rgba(23,43,71,.2) 100%)}
+  .cta-in{height:auto;padding:64px 20px 0;flex-direction:column;align-items:stretch}
+  .cta-txt{width:100%}
+  .cta h2{font-size:34px;line-height:38px;letter-spacing:-.8px}
+  .cta p.l{margin-top:16px;font-size:16px;line-height:24px}
+  .cta .pills{margin-top:28px;gap:12px}
+  .cta .btn-grad,.btn-ghost{height:46px;padding:10px 20px}
+  .pts{grid-template-columns:1fr;gap:12px;margin-top:26px}
+  .pts li{font-size:15px}
+  .cta-ph{position:relative;right:auto;top:auto;margin:70px auto 0;width:288px;height:380px;overflow:hidden}
+  .cta-ph .dev{transform:scale(.8) rotate(-4deg);transform-origin:50% 0;margin-left:-36px}
+  .cta-ph .cap{top:auto;bottom:auto;position:relative;margin-bottom:12px}
+  .towns{margin-top:80px;padding:0 20px}
+  .tw{padding:44px 22px 36px;border-radius:24px}
+  .tw::before{background:linear-gradient(180deg,rgba(16,35,61,.88),rgba(16,35,61,.8))}
+  .tw h2{font-size:30px;line-height:35px;letter-spacing:-1.1px;margin-top:13px}
+  .tw .l{font-size:16px;line-height:24px}
+  .tlist{margin-top:26px;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:15.5px;line-height:22px}
+  .tw .more{margin-top:26px;font-size:15px;line-height:22px}
+  .faq{margin-top:80px;padding:0 20px}
+  .acc{margin-top:40px;gap:14px}
+  .row button{padding:18px;font-size:16.5px;line-height:23px}
+  .row .ans p{padding:0 18px 18px;font-size:15px;line-height:23px}
+  .foot{margin-top:80px;padding:0 20px 28px}
+  .foot .top{flex-direction:column;align-items:flex-start;padding-bottom:36px}
+  .foot .tel{text-align:left}
+  .foot .mid{margin-top:36px;grid-template-columns:1fr 1fr;gap:30px 20px}
+  .foot .brand{grid-column:1/3}
+  .foot .brand img{height:76px}
+  .word{margin-top:40px;font-size:calc((100vw - 40px) * .2)}
+  .legal{flex-direction:column;gap:6px}
+}
+/* SSR-style initial states (Framer writes these inline before hydration). Removed if the motion library cannot load. */
+.pre [data-a=title]{opacity:.001;transform:translateY(-20px) scale(1.2)}
+.pre [data-a=rate]{opacity:.001;transform:translateY(24px)}
+.pre [data-a=lines] .ln{opacity:.001;transform:translateY(20px)}
+.pre [data-a=btn]{opacity:0;transform:scale(.5)}
+.pre [data-a=float]{opacity:.001;transform:scale(.8)}
+.pre #stars svg{opacity:0;transform:scale(.1)}
+[data-a=rate]{display:inline-block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-check2" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Benjamin Home Service, home"><img src="../img/atoks-logo.webp" alt="Benjamin Home Service LLC, Heating & Air Conditioning"></a>
+  <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#financing">Financing</a><a href="#towns">Towns</a></nav>
+  <div class="acts">
+    <a class="btn-call" href="tel:+18609222477" data-cta="call"><svg class="ic"><use href="#i-phone"/></svg><span class="l">Call (860) 922-2477</span><span class="s">Call</span></a>
+    <a class="btn-book" href="book/" data-cta="book">Book online</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" aria-label="Menu"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#financing">Financing</a><a href="#towns">Towns</a></nav>
+
+<main id="top">
+<section class="hero">
+  <div class="col">
+    <div class="rating">
+      <span class="gdisc" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+      <div class="meta">
+        <div class="stars-row"><div class="stars" id="stars" aria-hidden="true"></div><span data-a="rate"><b>5.0</b> on Google · 71 reviews</span></div>
+        <span>Heating &amp; air conditioning · Wethersfield, CT</span>
+      </div>
+    </div>
+    <h1 data-a="title">Warm again, with a crew that shows up on time.</h1>
+    <p class="sub" data-a="lines"><span class="ln">Furnace, boiler or heat pump acting up? Call, text or book online in about a minute.</span> <span class="ln">Estimates are free on every project.</span></p>
+    <a class="btn-grad" data-a="btn" href="sms:+18609222477">Text us <svg class="ic"><use href="#i-arrow"/></svg></a>
+
+    <a class="phone" href="book/" aria-label="Booking demo: open Benjamin's own booking page">
+      <span class="cap">Booking demo · tap the phone to try it</span>
+      <span class="clip"><span class="tilt">
+        <span class="dev" style="display:block"><span class="scr" style="display:block">
+          <span class="isl"></span>
+          <span class="sb"><span>9:41</span><span class="bat"><span class="bars"><u style="height:4px"></u><u style="height:6px"></u><u style="height:8px"></u><u style="height:11px"></u></span><i></i></span></span>
+          <span class="ab"><img src="../img/atoks-logo.webp" alt=""><span>Step 1 of 5</span></span>
+          <span class="pg"><u class="on"></u><u></u><u></u><u></u><u></u></span>
+          <span class="ttl" style="display:block">What do you need?</span>
+          <span class="tiles">
+            <span class="tile"><span class="ib"><svg class="ic"><use href="#i-alert"/></svg></span><span><b>No heat / not cooling</b><small>The system has stopped</small></span></span>
+            <span class="tile"><span class="ib"><svg class="ic"><use href="#i-wrench"/></svg></span><span><b>Repair</b><small>Something isn’t working right</small></span></span>
+            <span class="tile on"><span class="ib"><svg class="ic"><use href="#i-clip"/></svg></span><span><b>Tune-up</b><small>Yearly heating or cooling check</small></span></span>
+            <span class="tile"><span class="ib"><svg class="ic"><use href="#i-receipt"/></svg></span><span><b>New system estimate</b><small>Free visit and written price</small></span></span>
+            <span class="tile"><span class="ib"><svg class="ic"><use href="#i-drop"/></svg></span><span><b>Water heater</b><small>Repair or replacement</small></span></span>
+            <span class="tile"><span class="ib"><svg class="ic"><use href="#i-wind"/></svg></span><span><b>Dryer vent cleaning</b><small>Less fire risk</small></span></span>
+          </span>
+          <span class="cbtn">Continue</span>
+          <span class="hbar"></span>
+        </span></span>
+      </span></span>
+      <span class="float f-one" data-a="float" data-loop="20"><span class="card"><img src="../img/buderus-boiler.webp" alt="Buderus boiler installed by Benjamin" style="object-position:50% 12%"><span class="t"><span><b>Boiler tune-up</b><small>Arrival window</small></span><span class="r"><b>Tue</b><small>8–10 AM</small></span></span></span></span>
+      <span class="float f-two" data-a="float" data-loop="-25"><span class="card"><img src="../img/bosch-boiler.webp" alt="New Bosch wall-hung boiler" style="object-position:15% 22%"><span class="t"><span><b>Free estimate</b><small>New furnace</small></span><span class="r"><b>$0</b><small>Price in writing</small></span></span></span></span>
+    </a>
+  </div>
+  <div class="fade"></div>
+</section>
+
+<section class="logos" aria-label="Equipment and programs">
+  <p>Equipment we install and the programs we work with</p>
+  <div class="ticker"><ul id="tick"></ul></div>
+</section>
+
+<section class="benefits" id="why">
+  <div class="sec-head"><span class="tag">Why Benjamin</span><h2>What you can count on</h2><p>A small local team that looks after heating and cooling across Hartford County, and is easy to reach whichever way suits you.</p></div>
+  <div class="ben-grid">
+    <div class="ben-col">
+      <div class="bcard" data-a="rise" data-d="0"><div class="ib"><svg class="ic"><use href="#i-msg"/></svg></div><h3>Call or text, or book online</h3><p>Pick the way that suits you. Online booking takes about a minute.</p></div>
+      <div class="bcard" data-a="rise" data-d="0.2"><div class="ib"><svg class="ic"><use href="#i-receipt"/></svg></div><h3>Free estimates on every project</h3><p>Someone looks at your system and you see the price before any work starts.</p></div>
+    </div>
+    <a class="ben-fig" href="book/" aria-label="Booking demo: pick a two-hour window">
+      <span class="bg"></span>
+      <span class="cap">Booking demo · step 3, pick a window</span>
+      <span class="ph" data-a="phone"><span class="dev" style="display:block"><span class="scr" style="display:block">
+        <span class="isl"></span>
+        <span class="sb"><span>9:41</span><span class="bat"><span class="bars"><u style="height:4px"></u><u style="height:6px"></u><u style="height:8px"></u><u style="height:11px"></u></span><i></i></span></span>
+        <span class="ab"><img src="../img/atoks-logo.webp" alt=""><span>Step 3 of 5</span></span>
+        <span class="pg"><u class="on"></u><u class="on"></u><u class="on"></u><u></u><u></u></span>
+        <span class="ttl" style="display:block">When works for you?</span>
+        <span class="days" id="days">
+          <span class="day"><span>Mon</span><b>21</b><span>2 open</span></span><span class="day on"><span>Tue</span><b>22</b><span>3 open</span></span><span class="day"><span>Wed</span><b>23</b><span>1 open</span></span><span class="day"><span>Thu</span><b>24</b><span>3 open</span></span>
+        </span>
+        <span class="wins"><span class="win">8–10 AM</span><span class="win on">10 AM–12 PM</span><span class="win off">12–2 PM</span><span class="win">2–4 PM</span></span>
+        <span class="snote" style="display:block">Two-hour arrival windows, Monday to Friday. Sample openings for this demo.</span>
+        <span class="sofar" style="display:block">Your visit so far<b>Tune-up · Boiler · Oil</b></span>
+        <span class="cbtn">Continue</span>
+        <span class="hbar"></span>
+      </span></span></span>
+    </a>
+    <div class="ben-col">
+      <div class="bcard" data-a="rise" data-d="0"><div class="ib"><svg class="ic"><use href="#i-badge"/></svg></div><h3>Licensed in Connecticut</h3><p>A heating &amp; cooling S-1 contractor, the licence this work calls for.</p></div>
+      <div class="bcard" data-a="rise" data-d="0.2"><div class="ib"><svg class="ic"><use href="#i-home"/></svg></div><h3>One team that knows your system</h3><p>The same local people, year after year, so nobody starts from scratch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="services">
+  <div class="sec-head"><span class="tag">Services</span><h2>Heating, cooling and hot water, looked after</h2><p>Eight services in four groups, for homes and businesses across Hartford County.</p></div>
+  <div class="stack">
+    <article class="fcard"><div class="txt"><h3>Heating</h3>
+      <div class="svc"><div><b>Furnace &amp; boiler repair</b><span>Gas, oil or electric, diagnosed and fixed with the cause explained.</span></div><div><b>New furnaces &amp; boilers</b><span>A free estimate, then a clean install sized to your home.</span></div><div><b>Heat pumps</b><span>Installs through the Energize CT program, with heating and cooling in one system.</span></div></div></div>
+      <figure class="frame"><div class="in"><img data-a="chart" src="../img/thermostat-honeywell.webp" alt="A technician's hand beside a Honeywell Home thermostat set to heat, 74 degrees" style="object-position:62% 40%"></div></figure></article>
+    <article class="fcard"><div class="txt"><h3>Cooling</h3>
+      <div class="svc"><div><b>A/C repair</b><span>Warm air, leaks or a unit that won’t drain, sorted.</span></div><div><b>A/C installs</b><span>A new condenser and coil, set level and tested.</span></div><div><b>Yearly tune-ups</b><span>Filters, coils, drains and thermostat checked before the season.</span></div></div></div>
+      <figure class="frame"><div class="in"><img data-a="chart" src="../img/ac-condenser.webp" alt="New outdoor A/C condenser on a fresh pad beside a house" style="object-position:40% 45%"></div></figure></article>
+    <article class="fcard"><div class="txt"><h3>Water heaters</h3>
+      <div class="svc"><div><b>Tank, tankless and heat-pump</b><span>Water heaters replaced or repaired, so the hot water comes back.</span></div></div></div>
+      <figure class="frame"><div class="in"><img data-a="chart" src="../img/ruud-heat-pump-water-heater.webp" alt="Ruud heat-pump water heater with its display lit at 120 degrees" style="object-position:50% 30%"></div></figure></article>
+    <article class="fcard"><div class="txt"><h3>Dryer vents &amp; businesses</h3>
+      <div class="svc"><div><b>Dryer vent cleaning</b><span>Less fire risk and a dryer that doesn’t overwork.</span></div><div><b>Commercial HVAC</b><span>Installs and yearly A/C maintenance for businesses.</span></div></div></div>
+      <figure class="frame"><div class="in"><div class="mini" data-a="chart">
+        <div class="mh"><b>What do you need?</b><span>Step 1 of 5</span></div>
+        <div class="mrow on"><span class="ib"><svg class="ic"><use href="#i-wind"/></svg></span><span><b>Dryer vent cleaning</b><small>Less fire risk</small></span></div>
+        <div class="mrow"><span class="ib"><svg class="ic"><use href="#i-clip"/></svg></span><span><b>Tune-up</b><small>Homes or businesses</small></span></div>
+        <div class="note">Booking demo</div>
+      </div></div></figure></article>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="sec-head"><span class="tag">Reviews</span><h2>What customers say</h2><p>Five-star Google reviews, quoted word for word.</p></div>
+  <div class="bento">
+    <article class="q q-tall" data-a="speech">
+      <div class="who"><span class="av">WH</span><span><b>Walter H.</b><small>Google · 5 months ago</small></span><span class="qm" aria-hidden="true">”</span></div>
+      <h3>A/C down in a hot spell</h3>
+      <p>“Our HVAC shut down during a hot spell. I called Benjamin Home Services at 11:00 a.m. They arrived by 12:30, diagnosed and fixed the problem by 1:15. Courteous and extremely competent. I recommend them highly.”</p>
+      <div class="st" data-st></div>
+    </article>
+    <figure class="pcard" data-a="video"><img src="../img/boiler-piping-expansion-tank.webp" alt="New copper boiler piping with a brass air separator and expansion tank"><figcaption class="lab"><b>Boiler piping</b><small>Benjamin's own work</small></figcaption></figure>
+    <article class="q q-sm" data-a="stat" data-d=".1"><p>“Awesome experience with Benjamin Home Service for installing new combo boiler. Nick and team came sharp on time as communicated and did amazing job to install the new system.”</p><div class="st" data-st></div></article>
+    <div class="cnt cnt-w" data-a="stat" data-d=".2"><span class="ib"><svg class="ic"><use href="#i-shield"/></svg></span><span class="num">A+</span><span class="lbl">BBB rating, accredited since 2017</span></div>
+    <div class="cnt cnt-g" data-a="stat" data-d=".3"><span class="wash"></span><span class="num" data-count="4.94" data-dec="2">4.94</span><span class="lbl">from 17 BBB reviews</span><div class="st" data-st></div></div>
+    <article class="q q-dark" data-a="dark">
+      <p>“Nick was professional, responsive, and patient in answering all my questions about replacing our furnace and AC system. He took the time to review the Manual J calculation, which I really appreciated. … I also appreciated the competitive pricing and the willingness to answer my questions before moving forward.”</p>
+      <div class="who"><span class="av">SP</span><span><b>Shweta P.</b><small>Google · a month ago · furnace and A/C replacement</small></span></div>
+      <span class="qbig" data-a="qicon" aria-hidden="true">”</span>
+    </article>
+    <article class="q q-w1" data-a="speech">
+      <div class="who"><span class="av">SH</span><span><b>Stacey H.</b><small>Google · 3 months ago · tankless water heater</small></span><span class="qm" aria-hidden="true">”</span></div>
+      <p>“From the first call until the install, everything was professional and smooth. They called back timely to give us a quote (no charge for quote) and worked with us to get a tankless water heater that we were comfortable with … Nick and team are professional, curteous, and make sure when they are gone, everything is spic and span.”</p>
+      <div class="st" data-st></div>
+    </article>
+    <article class="q q-w2" data-a="speech">
+      <div class="who"><span class="av">L</span><span><b>Lynzee</b><small>Google · 3 weeks ago · furnace cleaning, dryer vent</small></span><span class="qm" aria-hidden="true">”</span></div>
+      <p>“I have used Benjamin Home Services several times for cleaning my oil furnace, and three years ago they also installed a gas furnace at another property I own. This time around, I added dryer vent cleaning at my second property. Every visit has been a great experience—their team is prompt, knowledgeable, and offers the best customer service.”</p>
+      <div class="st" data-st></div>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="sec-head"><span class="tag">About</span><h2>On time, honest and tidy</h2><p>Benjamin Home Service is a small Wethersfield company that looks after heating and cooling across Hartford County. Many customers have used it for years, for a yearly tune-up, a new furnace or a water heater, and they say the same things: on time, honest about what you need, and tidy when they leave.</p></div>
+  <figure data-a="aboutimg"><img src="../img/copper-piping-strut.webp" alt="A clean copper pipe run clamped to a strut rail in a basement, Benjamin's own work"></figure>
+  <figcaption>Benjamin’s own work: a copper run clamped to a strut rail, tee fittings squared up.</figcaption>
+</section>
+
+<section class="pricing" id="financing">
+  <div class="sec-head"><span class="tag">Financing</span><h2>What it costs</h2><p>Every estimate is free, and you see the price before any work starts.</p></div>
+  <div class="pr-grid">
+    <div class="pr-left">
+      <ul class="checks">
+        <li data-a="slide"><svg class="ic"><use href="#i-check2"/></svg>A free estimate on every project, new system or repair</li>
+        <li data-a="slide"><svg class="ic"><use href="#i-check2"/></svg>We explain your options plainly and put the price in writing</li>
+        <li data-a="slide"><svg class="ic"><use href="#i-check2"/></svg>Nothing starts until you say so</li>
+        <li data-a="slide"><svg class="ic"><use href="#i-check2"/></svg>Help applying for Energize CT and Smart-E financing</li>
+      </ul>
+      <p class="lic" data-a="slide">CT heating &amp; cooling contractor S1-0406315 · CT HIC 0665167</p>
+      <p class="terms" data-a="slide">Program terms are set by Energize CT and CT Green Bank; we’ll help you apply.</p>
+      <a class="btn-ink" href="sms:+18609222477">Ask about financing by text <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="plans" role="radiogroup" aria-label="Financing options">
+      <button class="plan" role="radio" aria-checked="false" data-a="plan" data-x="100" data-d=".1"><span class="rd"><svg class="ic"><use href="#i-check"/></svg></span><span class="nm"><b>Energize CT</b><span>Financing up to $15,000 at 0.99% for eligible energy-saving heating equipment.</span></span><span class="fig">0.99%</span></button>
+      <button class="plan on" role="radio" aria-checked="true" data-a="plan" data-x="200" data-d=".3"><span class="rd"><svg class="ic"><use href="#i-check"/></svg></span><span class="nm"><b>Smart-E Loan <small>CT Green Bank</small></b><span>Long-term, low-interest financing with no money down for home energy upgrades.</span></span><span class="fig">$0 down</span></button>
+      <button class="plan" role="radio" aria-checked="false" data-a="plan" data-x="300" data-d=".4"><span class="rd"><svg class="ic"><use href="#i-check"/></svg></span><span class="nm"><b>Monthly payments</b><span>Consumer financing so you can pay for a new system in low monthly payments.</span></span><span class="fig">Monthly</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="app">
+  <span class="plus" style="left:62%;top:9%"></span><span class="plus" style="left:91%;top:17%"></span><span class="plus" style="left:59%;top:57%"></span><span class="plus" style="left:96%;top:80%"></span>
+  <div class="cta-in">
+    <div class="cta-txt">
+      <span class="tag" data-a="ctat">Book in about a minute</span>
+      <h2 data-a="ctat">Book a visit like you’d order a ride.</h2>
+      <p class="l" data-a="ctat">Pick the job, pick a two-hour window, done. No login and nothing to download: Benjamin’s booking lives right here, on your phone.</p>
+      <div class="pills" data-a="ctat"><a class="btn-grad" href="sms:+18609222477">Text us <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn-ghost" href="#services">See the services <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <ul class="pts" data-a="ctat">
+        <li><svg class="ic"><use href="#i-check2"/></svg>Choose what’s wrong</li>
+        <li><svg class="ic"><use href="#i-check2"/></svg>Pick a time that suits you</li>
+        <li><svg class="ic"><use href="#i-check2"/></svg><span>Get it confirmed by text <small>(coming with the full site)</small></span></li>
+        <li><svg class="ic"><use href="#i-check2"/></svg><a href="sms:+18609222477">Rather talk? Call or text</a></li>
+      </ul>
+    </div>
+    <a class="cta-ph" href="book/" data-a="ctaph" aria-label="Booking demo: your visit summary">
+      <span class="cap" style="display:block">Booking demo · tap to try it</span>
+      <span class="dev" style="display:block"><span class="scr" style="display:block">
+        <span class="isl"></span>
+        <span class="sb"><span>9:41</span><span class="bat"><span class="bars"><u style="height:4px"></u><u style="height:6px"></u><u style="height:8px"></u><u style="height:11px"></u></span><i></i></span></span>
+        <span class="ab"><img src="../img/atoks-logo.webp" alt=""><span>Step 5 of 5</span></span>
+        <span class="pg"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></span>
+        <span class="ttl" style="display:block">Your visit</span>
+        <dl class="vcard">
+          <div><dt>Service</dt><dd>Boiler tune-up</dd><i>Edit</i></div>
+          <div><dt>System</dt><dd>Boiler · Oil</dd><i>Edit</i></div>
+          <div><dt>Arrival</dt><dd>Tuesday, 8–10 AM</dd><i>Edit</i></div>
+          <div><dt>Where</dt><dd>Wethersfield</dd><i>Edit</i></div>
+        </dl>
+        <span class="vnote" style="display:block">You see the price before any work starts.</span>
+        <span class="cbtn">Book this visit</span>
+        <span class="hbar"></span>
+      </span></span>
+    </a>
+  </div>
+</section>
+
+<section class="towns" id="towns">
+  <div class="tw">
+    <img src="../img/copper-valves.webp" alt="" loading="lazy">
+    <span class="tag" data-a="tw">Service area</span>
+    <h2 data-a="tw">Where we work</h2>
+    <p class="l" data-a="tw">All of Hartford County, from our base in Wethersfield.</p>
+    <ul class="tlist" data-a="tw">
+      <li>Wethersfield</li><li>Hartford</li><li>West Hartford</li><li>Newington</li><li>Rocky Hill</li><li>Glastonbury</li><li>Manchester</li><li>East Hartford</li><li>New Britain</li><li>Berlin</li><li>Farmington</li><li>Avon</li><li>Simsbury</li><li>Bloomfield</li><li>Windsor</li><li>Windsor Locks</li><li>South Windsor</li><li>Enfield</li><li>Southington</li><li>Bristol</li><li>Plainville</li><li>Canton</li><li>Granby</li><li>Suffield</li>
+    </ul>
+    <p class="more" data-a="tw">Not on the list? <a href="sms:+18609222477">Call or text (860) 922-2477</a> and we’ll tell you straight away.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="sec-head"><span class="tag">FAQ</span><h2>Your questions answered</h2><p>Quick answers before you call, text or book.</p></div>
+  <div class="acc">
+    <div class="row open" data-a="faq"><button aria-expanded="true">Do you charge for estimates?<span class="pm"></span></button><div class="ans"><p>No. Estimates are free on every project, and you get the price before any work starts.</p></div></div>
+    <div class="row" data-a="faq"><button aria-expanded="false">Are you licensed?<span class="pm"></span></button><div class="ans"><p>Yes. Benjamin holds Connecticut heating and cooling contractor licence S1-0406315 and home-improvement registration HIC 0665167.</p></div></div>
+    <div class="row" data-a="faq"><button aria-expanded="false">Can I pay over time?<span class="pm"></span></button><div class="ans"><p>Yes. There are low monthly payments, and as an Energize CT and Smart-E participating contractor we can help you apply for those programs.</p></div></div>
+    <div class="row" data-a="faq"><button aria-expanded="false">Can I book without calling?<span class="pm"></span></button><div class="ans"><p>Yes. Book online in about a minute and pick a two-hour window. If it’s urgent, like no heat, calling is fastest: (860) 922-2477.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="top" data-a="foot">
+    <a class="mailp" href="mailto:benjaminhomeservice@gmail.com"><span class="mi"><svg class="ic"><use href="#i-mail"/></svg></span>benjaminhomeservice@gmail.com<svg class="ic"><use href="#i-chev"/></svg></a>
+    <div class="tel">Call or text<a href="tel:+18609222477">(860) 922-2477</a></div>
+  </div>
+  <div class="mid" data-a="foot">
+    <div class="brand"><img src="../img/logo-full-color.png" alt="Benjamin Home Service LLC, Heating & Air Conditioning"><p>Benjamin Home Service LLC · Heating &amp; air conditioning · Wethersfield, Connecticut</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#financing">Financing</a></li><li><a href="#towns">Towns</a></li><li><a href="book/">Book online</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+18609222477">(860) 922-2477, call or text</a></li><li><a href="mailto:benjaminhomeservice@gmail.com">Email us</a></li><li>Wethersfield, CT</li></ul></div>
+    <div><h4>Licences</h4><ul><li>CT S1-0406315</li><li>CT HIC 0665167</li><li>BBB A+</li></ul></div>
+  </div>
+  <div class="word" data-a="foot" aria-hidden="true">BENJAMIN</div>
+  <div class="legal"><span>© Benjamin Home Service LLC</span><span>Design demo for review. The booking demo sends nothing.</span></div>
+</footer>
+
+<script>
+/* safety: if the motion library never loads, show everything */
+setTimeout(() => { if (!window.__motion) document.documentElement.classList.remove('pre'); }, 3500);
+</script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const isMobile = () => innerWidth < 810;
+
+/* stars (teal) */
+const star = '<svg viewBox="0 0 24 24"><path fill="#22b4b9" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+$('#stars').innerHTML = star.repeat(5);
+$$('[data-st]').forEach(el => el.innerHTML = star.repeat(5));
+
+/* sample weekdays for the time-picker phone (Mon–Fri only, like the booking demo) */
+(() => { const box = $('#days'); if (!box) return; const out = []; const d = new Date(); d.setHours(0,0,0,0);
+  const opens = [2, 3, 1, 3]; while (out.length < 4) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(new Date(d)); }
+  box.innerHTML = out.map((x, i) => `<span class="day${i === 1 ? ' on' : ''}"><span>${x.toLocaleDateString('en-US',{weekday:'short'})}</span><b>${x.getDate()}</b><span>${opens[i]} open</span></span>`).join(''); })();
+
+/* menu (burger morphs to X) */
+const burger = $('.burger'), menu = $('.menu');
+burger.addEventListener('click', () => { const on = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', on); const [a, b] = $$('i', burger);
+  a.style.transform = on ? 'translateY(4.25px) rotate(45deg)' : ''; b.style.transform = on ? 'translateY(-4.25px) rotate(-45deg)' : ''; });
+$$('.menu a').forEach(a => a.addEventListener('click', () => burger.click()));
+
+/* FAQ: single-open accordion, tween .5s ease [.83,.01,.56,1] (CSS), open row tints pastel */
+const rows = $$('.acc .row');
+const setRow = (r, on) => { r.classList.toggle('open', on); r.querySelector('button').setAttribute('aria-expanded', on); const a = r.querySelector('.ans'); a.style.height = on ? a.scrollHeight + 'px' : '0px'; };
+rows.forEach(r => { setRow(r, r.classList.contains('open')); r.querySelector('button').addEventListener('click', () => { const on = !r.classList.contains('open'); rows.forEach(x => setRow(x, x === r ? on : false)); }); });
+addEventListener('resize', () => rows.forEach(r => r.classList.contains('open') && setRow(r, true)));
+
+/* pricing: radio-style plan cards; the selected one takes the gradient */
+$$('.plan').forEach(p => p.addEventListener('click', () => $$('.plan').forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-checked', x === p); })));
+
+/* ticker: speed 60px/s, gap 80 (32 phone), hover 0.6x; runs only while on screen */
+const words = ['Buderus', 'Bosch', 'Honeywell Home', 'Ruud', 'Energize CT', 'Smart-E', 'BBB Accredited'];
+const tick = $('#tick');
+tick.innerHTML = Array(4).fill(words.map(w => `<li>${w}</li>`).join('')).join('');
+let tx = 0, factor = 1, last = 0, tickOn = false, tickRaf = 0;
+tick.addEventListener('mouseenter', () => factor = 0.6); tick.addEventListener('mouseleave', () => factor = 1);
+function tickLoop(now) { const dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now; const setW = tick.scrollWidth / 4;
+  tx -= 60 * factor * dt; if (-tx >= setW) tx += setW; tick.style.transform = `translateX(${tx}px)`; if (tickOn) tickRaf = requestAnimationFrame(tickLoop); }
+new IntersectionObserver(([e]) => { tickOn = e.isIntersecting; if (tickOn) { last = 0; cancelAnimationFrame(tickRaf); tickRaf = requestAnimationFrame(tickLoop); } }).observe(tick);
+
+/* ---------- motion (Atoks measured values; runs for everyone, Reduce Motion included) ---------- */
+let animate, inView;
+try { ({ animate, inView } = await import('https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm')); window.__motion = true; }
+catch (e) { document.documentElement.classList.remove('pre'); throw e; }
+try { const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm');
+  const lenis = new Lenis({ duration: 1.6 }); (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = a.getAttribute('href'); if (t.length > 1 && $(t)) { e.preventDefault(); lenis.scrollTo(t, { offset: isMobile() ? -90 : -120 }); } }));
+} catch (e) {}
+
+/* HERO appear */
+const title = $('[data-a=title]'), rate = $('[data-a=rate]'), btn = $('[data-a=btn]'), sub = $('[data-a=lines]');
+function splitLines(el) { // Framer text effect tokenization "line"
+  const ws = el.textContent.trim().split(/\s+/); el.innerHTML = ws.map(w => `<span class="w">${w} </span>`).join('');
+  const lines = []; let top = null;
+  $$('.w', el).forEach(w => { if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; } lines[lines.length - 1].push(w.textContent); });
+  el.innerHTML = lines.map(l => `<span class="ln" style="display:block">${l.join('')}</span>`).join(''); return $$('.ln', el); }
+await document.fonts.ready;
+const lines = isMobile() ? splitLines(sub) : $$('.ln', sub);
+title.style.opacity = .001; title.style.transform = 'translateY(-20px) scale(1.2)';
+rate.style.opacity = .001; rate.style.transform = 'translateY(24px)';
+lines.forEach(l => { l.style.opacity = .001; l.style.transform = 'translateY(20px)'; });
+btn.style.opacity = 0; btn.style.transform = 'scale(.5)';
+$$('[data-a=float]').forEach(f => { f.style.opacity = .001; f.style.transform = 'scale(.8)'; });
+$$('#stars svg').forEach(s => { s.style.opacity = 0; s.style.transform = 'scale(.1)'; });
+document.documentElement.classList.remove('pre');
+animate(rate, { opacity: 1, y: [24, 0] }, { type: 'spring', duration: .6, bounce: 0, delay: .4 });
+$$('#stars svg').forEach((s, i) => animate(s, { opacity: 1, scale: [.1, 1] }, { type: 'spring', stiffness: 500, damping: 50, mass: 5, delay: .1 * (i + 1) }));
+animate(title, { opacity: [.001, 1], y: [-20, 0], scale: [1.2, 1] }, { duration: 1.5, ease: [.12, .23, .5, 1], delay: .7 });
+lines.forEach((l, i) => animate(l, { opacity: [.001, 1], y: [20, 0] }, { type: 'spring', stiffness: 164, damping: 50, mass: 1, delay: 1 + .1 * (i + 1) }));
+animate(btn, { opacity: [0, 1], scale: [.5, 1] }, { type: 'spring', duration: 1, bounce: .1, delay: 1 });
+/* floating cards: appear, then mirrored 2s bob (+20 / -25px), paused when the hero is off screen */
+const bobs = $$('[data-a=float]').map(f => {
+  animate(f, { opacity: [.001, 1], scale: [.8, 1] }, { type: 'spring', stiffness: 400, damping: 58, mass: 1, delay: .8 });
+  return animate(f, { y: [0, +f.dataset.loop * (isMobile() ? .6 : 1)] }, { duration: 2, ease: [.54, .01, .51, 1], repeat: Infinity, repeatType: 'mirror' }); });
+new IntersectionObserver(([e]) => bobs.forEach(c => e.isIntersecting ? c.play() : c.pause())).observe($('.phone'));
+
+/* BENEFITS: four cards rise 200px together (once); phone rises 400px out of the gradient tile (replays) */
+const rise = $$('[data-a=rise]');
+rise.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(200px)'; });
+inView($('.ben-grid'), () => { rise.forEach(el => animate(el, { opacity: 1, y: [200, 0] }, { type: 'spring', duration: 1, bounce: 0, delay: +el.dataset.d })); }, { margin: '0px 0px -436px 0px', amount: 0 });
+const ph = $('[data-a=phone]'); ph.style.opacity = 0; ph.style.transform = 'translateY(400px)';
+inView($('.ben-fig'), () => { animate(ph, { opacity: [0, 1], y: [400, 0] }, { type: 'spring', duration: .6, bounce: 0 });
+  return () => { ph.style.opacity = 0; ph.style.transform = 'translateY(400px)'; }; }, { margin: `0px 0px -${isMobile() ? 20 : 552}px 0px`, amount: 0 });
+
+/* SERVICES: framed photo rises 200px inside its frame (once, threshold .5) */
+$$('[data-a=chart]').forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(200px)';
+  inView(el.closest('.frame'), () => { animate(el, { opacity: 1, y: [200, 0] }, { type: 'spring', duration: 1, bounce: 0 }); }, { amount: .5 }); });
+
+/* REVIEWS bento */
+const once = (el, fn, o = { amount: .3 }) => inView(el, fn, o);
+$$('[data-a=speech]').forEach(el => { el.style.opacity = 0; el.style.transform = 'scale(.8)'; once(el, () => { animate(el, { opacity: 1, scale: [.8, 1] }, { type: 'spring', duration: .8, bounce: 0, delay: .1 }); }); });
+$$('[data-a=video]').forEach(el => { el.style.opacity = 0; el.style.transform = 'scale(.9)'; once(el, () => { animate(el, { opacity: 1, scale: [.9, 1] }, { type: 'spring', duration: .8, bounce: 0, delay: .2 }); }); });
+$$('[data-a=stat]').forEach(el => { const kids = [...el.children].filter(k => !k.classList.contains('wash')); kids.forEach(k => { k.style.opacity = 0; k.style.transform = 'translateY(150px)'; });
+  once(el, () => { kids.forEach(k => animate(k, { opacity: 1, y: [150, 0] }, { duration: 1, ease: [.44, 0, .56, 1], delay: +el.dataset.d })); }); });
+$$('[data-a=dark]').forEach(el => { el.style.opacity = 0; el.style.transform = 'scale(.9)'; once(el, () => { animate(el, { opacity: 1, scale: [.9, 1] }, { type: 'spring', duration: .8, bounce: 0, delay: .2 }); }); });
+$$('[data-a=qicon]').forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(85px)'; once(el.parentElement, () => { animate(el, { opacity: 1, y: [85, 0] }, { type: 'spring', duration: .6, bounce: .2, delay: .2 }); }); });
+$$('.q .st, .cnt .st').forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(45px) scale(.9)'; once(el, () => { animate(el, { opacity: 1, y: [45, 0], scale: [.9, 1] }, { type: 'spring', duration: .8, bounce: 0, delay: .4 }); }, { amount: 0 }); });
+/* AnimatedNumberCounter (replays when it comes back into view) */
+$$('[data-count]').forEach(el => { const to = +el.dataset.count, dec = +el.dataset.dec || 0;
+  inView(el, () => { animate(0, to, { type: 'spring', duration: 3, bounce: 0, onUpdate: v => el.textContent = v.toFixed(dec) }); return () => { el.textContent = (0).toFixed(dec); }; }, { amount: .5 }); });
+
+/* ABOUT photo: rises like the feature frames */
+$$('[data-a=aboutimg]').forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(120px)'; once(el, () => { animate(el, { opacity: 1, y: [120, 0] }, { type: 'spring', duration: 1, bounce: 0 }); }, { amount: .2 }); });
+
+/* PRICING: checklist x -80 -> 0 (tween 1s), plan cards x +100/+200/+300 -> 0 (spring 400/60/1.2) */
+$$('[data-a=slide]').forEach(el => { el.style.opacity = 0; el.style.transform = 'translateX(-80px)'; once(el, () => { animate(el, { opacity: 1, x: [-80, 0] }, { duration: 1, ease: [.44, 0, .56, 1] }); }, { amount: .5 }); });
+$$('[data-a=plan]').forEach(el => { const x = isMobile() ? +el.dataset.x / 3 : +el.dataset.x; el.style.opacity = 0; el.style.transform = `translateX(${x}px)`;
+  once(el, () => { animate(el, { opacity: 1, x: [x, 0] }, { type: 'spring', stiffness: 400, damping: 60, mass: 1.2, delay: +el.dataset.d }); }, { amount: 0 }); });
+
+/* CTA: text rows y 75 -> 0 (spring 220/60), phone y 300 -> 0 (spring .8, delay .2) */
+const ctat = $$('[data-a=ctat]'); ctat.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(75px)'; });
+once($('.cta-txt'), () => { ctat.forEach((el, i) => animate(el, { opacity: 1, y: [75, 0] }, { type: 'spring', stiffness: 220, damping: 60, delay: Math.min(.1 * i, .5) })); }, { amount: .4 });
+const cph = $('[data-a=ctaph]'); cph.style.opacity = 0; cph.style.transform = 'translateY(300px)';
+once($('.cta'), () => { animate(cph, { opacity: 1, y: [300, 0] }, { type: 'spring', duration: .8, bounce: 0, delay: .2 }); }, { amount: .3 });
+
+/* TOWNS: rows rise in place like the CTA rows */
+const tw = $$('[data-a=tw]'); tw.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(60px)'; });
+once($('.tw'), () => { tw.forEach((el, i) => animate(el, { opacity: 1, y: [60, 0] }, { type: 'spring', stiffness: 220, damping: 60, delay: Math.min(.08 * i, .4) })); }, { amount: .25 });
+
+/* FAQ rows: x 100 -> 0, spring 400/60/1.2, staggered (capped at .5s) */
+$$('[data-a=faq]').forEach((el, i) => { el.style.opacity = 0; el.style.transform = 'translateX(100px)';
+  once(el, () => { animate(el, { opacity: 1, x: [100, 0] }, { type: 'spring', stiffness: 400, damping: 60, mass: 1.2, delay: Math.min(.1 + .1 * i, .5) }); }, { amount: 0 }); });
+
+/* FOOTER blocks: y 50 -> 0, spring 350/60 */
+$$('[data-a=foot]').forEach((el, i) => { el.style.opacity = 0; el.style.transform = 'translateY(50px)';
+  once(el, () => { animate(el, { opacity: 1, y: [50, 0] }, { type: 'spring', stiffness: 350, damping: 60, delay: .1 * (i + 1) }); }, { amount: 0 }); });
+</script>
+</body>
+</html>

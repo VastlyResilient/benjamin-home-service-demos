@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit | Benjamin Home Service</title>
+<meta name="description" content="Book a heating or cooling visit with Benjamin Home Service in about a minute. This is a booking demo: nothing is sent.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Benjamin's own 5-step booking flow, drawn in the Atoks language (white page, Inter, 16px radius cards,
+   56px hairline icon boxes, pill only on the main action, pastel tint on the chosen option). */
+:root{--ink:#213a5d;--teal:#22b4b9;--teal-d:#178f93;--grey:#5e5f5c;--line:#e5e5e5;--p1:#eef3fa;--p2:#e9f7f7;--warn:#b4442f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* header (same as home) */
+.nav{position:fixed;inset:0 0 auto 0;height:112px;padding:32px 80px;display:flex;align-items:center;justify-content:space-between;z-index:50;
+  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border-bottom:1px solid rgba(33,58,93,.09)}
+.nav .logo img{height:38px;width:auto}
+.nav .links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:40px}
+.nav .links a{font-size:16px;line-height:24px;color:var(--grey)}
+.nav .links a:hover{color:var(--ink)}
+.acts{display:flex;align-items:center;gap:10px}
+.btn-call,.btn-book{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border-radius:100px;font-size:16px;white-space:nowrap}
+.btn-call{background:linear-gradient(178.8deg,rgba(26,47,77,.9),rgba(58,90,134,.86));color:#fff;box-shadow:inset 0 17.5px 35px rgba(255,255,255,.08)}
+.btn-book{background:rgba(34,180,185,.9);color:#10233d;font-weight:500}
+.btn-call .s{display:none}
+/* page head (Atoks section head) */
+.head{padding:176px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tag{display:flex;align-items:center;gap:8px;font-size:12px;line-height:12px;color:var(--grey);text-transform:uppercase}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.head h1{margin-top:16px;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:64px;line-height:68px;letter-spacing:-.6px;max-width:900px}
+.head p{margin-top:18px;max-width:560px;font-size:16px;line-height:24px;color:var(--grey)}
+.back{margin-top:22px;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--grey)}
+.back .ic{width:16px;height:16px}
+/* booking */
+.bk{padding:56px 80px 120px}
+.bk-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;max-width:1280px;margin:0 auto;align-items:start}
+.bk-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:0 12px 30px rgba(33,58,93,.05)}
+.bk-steps{list-style:none;margin:0 0 34px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.bk-steps li{padding-top:12px;border-top:2px solid #e4e8ee;font-size:13px;line-height:18px;color:var(--grey);transition:border-color .4s,color .4s}
+.bk-steps li span{display:block;font-size:12px;opacity:.8}
+.bk-steps li.on{border-color:var(--teal);color:var(--ink);font-weight:500}
+.bk-steps li.ok{border-color:#9fdadd}
+.bk-step{border:0;min-width:0}
+.bk-step legend{font-weight:600;font-size:40px;line-height:48px;letter-spacing:-1.6px;color:var(--ink);margin-bottom:24px;outline:none}
+.bk input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.bk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bk-tile,.bk-row{position:relative;display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .3s,background-color .3s}
+.bk-tile{flex-direction:column;align-items:flex-start;gap:16px;min-height:168px;padding:22px}
+.bk .bi{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;border:1px solid var(--line);color:var(--ink);flex:none;background:#fff}
+.bk .bi svg{width:24px;height:24px;stroke-width:1.8}
+.bk-row .bi{width:44px;height:44px;border-radius:10px}
+.bk-row .bi svg{width:20px;height:20px}
+.bk .tx{display:flex;flex-direction:column;gap:4px}
+.bk .tx b{font-weight:400;font-size:18px;line-height:24px;color:var(--ink)}
+.bk .tx small{font-size:14px;line-height:20px;color:var(--grey)}
+.bk-tile:has(input:checked),.bk-row:has(input:checked){border-color:var(--teal);background:var(--p2)}
+.bk-tile:has(input:checked) .bi,.bk-row:has(input:checked) .bi{border-color:#9fdadd;color:var(--teal-d)}
+.bk-tile:has(input:focus-visible),.bk-row:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+@media (hover:hover){.bk-tile:hover,.bk-row:hover{border-color:#b9c6d6}}
+.bk-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk-list.four{grid-template-columns:repeat(4,1fr)}
+.bk-row .rd{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid #b6bcc4;flex:none;transition:border .2s}
+.bk-row:has(input:checked) .rd{border:6px solid var(--teal)}
+.bk-sub{margin:30px 0 12px;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--grey)}
+.bk-sub em{font-style:normal;text-transform:none;letter-spacing:0}
+.bk-urgent{display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--p1);color:var(--ink)}
+.bk-urgent svg{width:20px;height:20px;color:var(--teal-d);flex:none;margin-top:2px}
+.bk-urgent p{font-size:15px;line-height:23px}
+.bk-urgent a{color:var(--teal-d);font-weight:600;white-space:nowrap}
+.bk-dates-wrap{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;align-items:center}
+.bk-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.bk-arrow svg{width:16px;height:16px}
+.bk-dates{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.bk-dates::-webkit-scrollbar{display:none}
+.bk-dates button{flex:0 0 86px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;font-size:13px;line-height:18px}
+.bk-dates .dn{font-weight:600;font-size:26px;line-height:32px;letter-spacing:-.6px}
+.bk-dates .do{font-size:11px;color:var(--grey)}
+.bk-dates button[aria-checked=true]{border-color:var(--teal);background:var(--teal);color:#10233d}
+.bk-dates button[aria-checked=true] .do{color:#10233d}
+.bk-dates button:disabled{opacity:.4;cursor:default}
+.bk-times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.bk-times button{padding:16px 6px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:500;font-size:15px;line-height:18px;cursor:pointer}
+.bk-times button[aria-checked=true]{border-color:var(--teal);background:var(--p2)}
+.bk-times button:disabled{opacity:.4;text-decoration:line-through;cursor:default;background:#f6f7f9}
+.bk-pick{grid-column:1/-1;font-size:14px;line-height:20px;color:var(--grey)}
+.bk-note{margin-top:20px;font-size:13px;line-height:20px;color:var(--grey)}
+.bk-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bk-fields label{display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:14px;line-height:18px;color:var(--ink)}
+.bk-fields .wide{grid-column:1/-1}
+.bk-fields input:not([type=file]),.bk-fields textarea{width:100%;padding:14px 16px;border:1px solid #d9dde3;border-radius:12px;background:#fff;font:400 16px/22px Inter,sans-serif;color:var(--ink)}
+.bk-fields input:focus,.bk-fields textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.bk-fields small,.bk .opt{font-weight:400;font-size:12px;line-height:16px;color:var(--grey)}
+.bk-photo{cursor:pointer}
+.bk-photo input{position:absolute;opacity:0;width:1px;height:1px}
+.bk-photo>span{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px dashed #c6ccd4;border-radius:12px;color:var(--grey);font-weight:400;font-size:14px;line-height:20px}
+.bk-photo svg{width:18px;height:18px;color:var(--teal-d)}
+.bk-thumbs{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.bk-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.bk-review{display:grid}
+.bk-review>div{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:15px 0;border-top:1px solid var(--line);align-items:baseline}
+.bk-review dt{font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--grey)}
+.bk-review dd{font-size:16px;line-height:23px;color:var(--ink);overflow-wrap:anywhere}
+.bk-edit,.bk-again{border:0;background:none;padding:0;font-weight:600;font-size:14px;color:var(--teal-d);cursor:pointer}
+.bk-warn{margin-top:12px;font-size:14px;line-height:20px;color:var(--warn)}
+.bk-err{margin-top:20px;font-weight:500;font-size:14px;line-height:20px;color:var(--warn)}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.bk-back{display:inline-flex;align-items:center;gap:8px;border:0;background:none;font-size:16px;color:var(--ink);cursor:pointer}
+.bk-back svg{width:16px;height:16px}
+.bk-back[hidden]+.bk-next{margin-left:auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 32px;border:0;border-radius:107px;cursor:pointer;font-size:16px}
+.pill.acc{background:var(--teal);color:#10233d;font-weight:500}
+.bk-done{outline:none}
+.bk-check{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:var(--p2);border:1px solid #9fdadd;color:var(--teal-d);margin-bottom:22px}
+.bk-check svg{width:26px;height:26px}
+.bk-done h2{font-weight:600;font-size:40px;line-height:48px;letter-spacing:-1.6px}
+.bk-done p{margin-top:12px;font-size:16px;line-height:25px;color:var(--grey);max-width:620px}
+.bk-done p b{color:var(--ink);font-weight:500}
+.bk-done .bk-when{color:var(--ink);font-weight:500}
+.bk-done .acts{display:flex;gap:24px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.bk-side{position:sticky;top:136px;background:var(--p1);border-radius:24px;padding:32px}
+.bk-side h2{font-weight:600;font-size:28px;line-height:34px;letter-spacing:-1px}
+.bk-sum{margin-top:14px}
+.bk-sum>div{padding:13px 0;border-top:1px solid rgba(33,58,93,.12)}
+.bk-sum dt{font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:var(--grey)}
+.bk-sum dd{margin-top:4px;font-size:16px;line-height:22px;color:var(--ink)}
+.bk-trust{list-style:none;margin-top:22px;padding-top:20px;border-top:1px solid rgba(33,58,93,.12);display:grid;gap:12px}
+.bk-trust li{display:flex;gap:10px;align-items:center;font-size:14px;line-height:20px;color:var(--ink)}
+.bk-trust svg{width:18px;height:18px;color:var(--teal-d);flex:none}
+.bk-talk{margin-top:20px;font-size:14px;line-height:21px;color:var(--grey)}
+.bk-talk a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--teal)}
+.foot{border-top:1px solid var(--line);padding:28px 80px;display:flex;justify-content:space-between;gap:16px;font-size:13px;line-height:19px;color:var(--grey)}
+@media (max-width:1199.98px){.nav{padding:32px 40px}.btn-call .l{display:none}.btn-call .s{display:inline}.bk{padding:48px 40px 100px}.bk-grid{grid-template-columns:1fr}.bk-side{position:static}}
+@media (max-width:1023.98px){.nav .links{display:none}}
+@media (max-width:809.98px){
+  .nav{height:82px;padding:0 16px}.nav .logo img{height:34px}
+  .btn-call,.btn-book{height:40px;padding:0 14px;font-size:15px;gap:7px}.btn-call .ic{width:16px;height:16px}
+  .head{padding:116px 20px 0}
+  .head h1{font-size:38px;line-height:40px;letter-spacing:-.6px}
+  .head p{margin-top:12px}
+  .back{margin-top:14px}
+  .bk{padding:28px 14px 80px}
+  .bk-panel{padding:22px 16px;border-radius:20px}
+  .bk-steps{gap:6px;margin-bottom:24px}
+  .bk-steps li{font-size:11px;line-height:14px}
+  .bk-step legend{font-size:28px;line-height:34px;letter-spacing:-1px;margin-bottom:18px}
+  .bk-tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .bk-tile{min-height:150px;padding:14px;gap:12px}
+  .bk .bi{width:44px;height:44px;border-radius:10px}.bk .bi svg{width:20px;height:20px}
+  .bk .tx b{font-size:16px;line-height:21px}.bk .tx small{font-size:13px;line-height:18px}
+  .bk-row{padding:14px}
+  .bk-list{grid-template-columns:1fr}.bk-list.four{grid-template-columns:1fr 1fr}
+  .bk-dates-wrap{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px}.bk-arrow{width:34px;height:34px}
+  .bk-dates button{flex-basis:74px}
+  .bk-times{grid-template-columns:1fr 1fr}
+  .bk-fields{grid-template-columns:1fr}
+  .bk-review>div{grid-template-columns:1fr auto;gap:4px 12px}.bk-review dt{grid-column:1/-1}
+  .pill{height:48px;padding:0 26px}
+  .bk-done h2{font-size:30px;line-height:36px}
+  .bk-side{padding:24px 20px;border-radius:20px}
+  .foot{padding:24px 20px;flex-direction:column}
+}
+.bk [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-heater" viewBox="0 0 24 24"><path d="M11 8c2-3-2-3 0-6M15.5 8c2-3-2-3 0-6M6 10h.01M6 14h.01M10 16v-4M14 16v-4M18 16v-4M20 6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3M5 20v2M19 20v2"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20m8-6-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+  <symbol id="i-chl" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chr" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="logo" href="../" aria-label="Benjamin Home Service, home"><img src="../../img/atoks-logo.webp" alt="Benjamin Home Service LLC, Heating & Air Conditioning"></a>
+  <nav class="links" aria-label="Main"><a href="../#services">Services</a><a href="../#reviews">Reviews</a><a href="../#financing">Financing</a><a href="../#towns">Towns</a></nav>
+  <div class="acts">
+    <a class="btn-call" href="tel:+18609222477"><svg class="ic"><use href="#i-phone"/></svg><span class="l">Call (860) 922-2477</span><span class="s">Call</span></a>
+    <a class="btn-book" href="./" aria-current="page">Book online</a>
+  </div>
+</header>
+
+<main>
+<div class="head">
+  <span class="tag">Booking demo</span>
+  <h1>Book a visit in about a minute.</h1>
+  <p>Pick the job, pick a two-hour window, done. No login and nothing to download. This demo shows how Benjamin’s own booking would work; nothing is sent.</p>
+  <a class="back" href="../"><svg class="ic"><use href="#i-left"/></svg>Back to the home page</a>
+</div>
+
+<section class="bk" aria-label="Book a visit">
+  <div class="bk-grid">
+  <form class="bk-panel" novalidate data-phone="(860) 922-2477" data-brand="Benjamin Home Service"
+    data-towns='["Wethersfield","Hartford","West Hartford","Newington","Rocky Hill","Glastonbury","Manchester","East Hartford","New Britain","Berlin","Farmington","Avon","Simsbury","Bloomfield","Windsor","Windsor Locks","South Windsor","Enfield","Southington","Bristol","Plainville","Canton","Granby","Suffield"]'
+    data-windows='[["8–10 AM",8],["10 AM–12 PM",10],["12–2 PM",12],["2–4 PM",14]]' data-closed='[0,6]'>
+    <ol class="bk-steps" aria-label="Booking steps"><li class="on"><span>01</span>Service</li><li><span>02</span>System</li><li><span>03</span>Time</li><li><span>04</span>Details</li><li><span>05</span>Review</li></ol>
+
+    <fieldset class="bk-step" data-step="0"><legend>What do you need?</legend>
+      <div class="bk-tiles">
+        <label class="bk-tile"><input type="radio" name="need" value="No heat or cooling"><span class="bi"><svg class="ic"><use href="#i-alert"/></svg></span><span class="tx"><b>No heat / not cooling</b><small>The system has stopped</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Repair"><span class="bi"><svg class="ic"><use href="#i-wrench"/></svg></span><span class="tx"><b>Repair</b><small>Something isn’t working right</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Tune-up"><span class="bi"><svg class="ic"><use href="#i-clip"/></svg></span><span class="tx"><b>Tune-up</b><small>Yearly heating or cooling check</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="New system estimate"><span class="bi"><svg class="ic"><use href="#i-receipt"/></svg></span><span class="tx"><b>New system estimate</b><small>Free visit and a written price</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Water heater"><span class="bi"><svg class="ic"><use href="#i-drop"/></svg></span><span class="tx"><b>Water heater</b><small>Tank, tankless or heat pump</small></span></label>
+        <label class="bk-tile"><input type="radio" name="need" value="Dryer vent cleaning"><span class="bi"><svg class="ic"><use href="#i-wind"/></svg></span><span class="tx"><b>Dryer vent cleaning</b><small>Less fire risk, less strain on the dryer</small></span></label>
+      </div>
+      <div class="bk-urgent" hidden><svg class="ic"><use href="#i-phone"/></svg><p><b>No heat in freezing weather, or no cooling in a heat wave?</b> Calling is fastest: <a href="tel:+18609222477">(860) 922-2477</a>. You can still pick a time below.</p></div>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="1" hidden><legend>Which system is it?</legend>
+      <div class="bk-list">
+        <label class="bk-row"><input type="radio" name="system" value="Furnace"><span class="bi"><svg class="ic"><use href="#i-flame"/></svg></span><span class="tx"><b>Furnace</b><small>Warm air through vents</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Boiler"><span class="bi"><svg class="ic"><use href="#i-heater"/></svg></span><span class="tx"><b>Boiler</b><small>Radiators or baseboard heat</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Central air"><span class="bi"><svg class="ic"><use href="#i-snow"/></svg></span><span class="tx"><b>Central air</b><small>Outdoor unit with a fan on top</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Heat pump or ductless"><span class="bi"><svg class="ic"><use href="#i-fan"/></svg></span><span class="tx"><b>Heat pump or ductless</b><small>Heats and cools in one system</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Water heater"><span class="bi"><svg class="ic"><use href="#i-drop"/></svg></span><span class="tx"><b>Water heater</b><small>Tank, tankless or heat pump</small></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="system" value="Not sure"><span class="bi"><svg class="ic"><use href="#i-search"/></svg></span><span class="tx"><b>Not sure</b><small>The technician will check</small></span><span class="rd" aria-hidden="true"></span></label>
+      </div>
+      <p class="bk-sub">Fuel <em>(optional)</em></p>
+      <div class="bk-list four">
+        <label class="bk-row"><input type="radio" name="fuel" value="Gas"><span class="tx"><b>Gas</b></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="fuel" value="Oil"><span class="tx"><b>Oil</b></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="fuel" value="Propane"><span class="tx"><b>Propane</b></span><span class="rd" aria-hidden="true"></span></label>
+        <label class="bk-row"><input type="radio" name="fuel" value="Electric"><span class="tx"><b>Electric</b></span><span class="rd" aria-hidden="true"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="2" hidden><legend>When works for you?</legend>
+      <div class="bk-dates-wrap"><button type="button" class="bk-arrow prev" aria-label="Earlier dates"><svg class="ic"><use href="#i-chl"/></svg></button><div class="bk-dates" role="radiogroup" aria-label="Day"></div><button type="button" class="bk-arrow next" aria-label="Later dates"><svg class="ic"><use href="#i-chr"/></svg></button></div>
+      <div class="bk-times" role="radiogroup" aria-label="Arrival window"></div>
+      <p class="bk-note">Two-hour arrival windows, Monday to Friday. Sample openings for this demo; the live version will show Benjamin’s real calendar.</p>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="3" hidden><legend>Where should we come?</legend>
+      <div class="bk-fields">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(860) 555-0123"><small>The live version texts your confirmation here.</small></label>
+        <label class="wide">Street address<input name="street" autocomplete="street-address" required></label>
+        <label>Town<input name="town" list="bk-towns" autocomplete="address-level2" required><datalist id="bk-towns"><option value="Wethersfield"><option value="Hartford"><option value="West Hartford"><option value="Newington"><option value="Rocky Hill"><option value="Glastonbury"><option value="Manchester"><option value="East Hartford"><option value="New Britain"><option value="Berlin"><option value="Farmington"><option value="Avon"><option value="Simsbury"><option value="Bloomfield"><option value="Windsor"><option value="Windsor Locks"><option value="South Windsor"><option value="Enfield"><option value="Southington"><option value="Bristol"><option value="Plainville"><option value="Canton"><option value="Granby"><option value="Suffield"></datalist></label>
+        <label class="wide">Anything the technician should know? <span class="opt">(optional)</span><textarea name="notes" rows="3" placeholder="Noises, error codes, when it started"></textarea></label>
+        <label class="bk-photo wide"><input type="file" name="photos" accept="image/*" multiple><span><svg class="ic"><use href="#i-cam"/></svg>Add photos of the unit or the problem <span class="opt">(optional)</span></span></label>
+        <div class="bk-thumbs" aria-live="polite"></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="bk-step" data-step="4" hidden><legend>Check and book</legend>
+      <dl class="bk-review"></dl>
+      <p class="bk-note">By booking, you agree Benjamin Home Service may call or text you about this visit. You see the price before any work starts.</p>
+    </fieldset>
+
+    <div class="bk-done" hidden tabindex="-1">
+      <div class="bk-check"><svg class="ic"><use href="#i-check"/></svg></div>
+      <h2>Demo booking complete.</h2>
+      <p class="bk-when"></p>
+      <p><b>Nothing was sent: this is a demo.</b> In the live version, Benjamin receives the booking right away and you get a text confirming your arrival window, then a reminder the day before.</p>
+      <div class="acts"><button type="button" class="pill acc bk-ics">Add to calendar</button><button type="button" class="bk-again">Book another visit</button></div>
+    </div>
+    <p class="bk-err" role="alert" hidden></p>
+    <div class="bk-nav"><button type="button" class="bk-back" hidden><svg class="ic"><use href="#i-left"/></svg>Back</button><button type="button" class="pill acc bk-next">Continue</button></div>
+  </form>
+
+  <aside class="bk-side">
+    <h2>Your visit</h2>
+    <dl class="bk-sum"><div><dt>Service</dt><dd data-sum="need">Not chosen yet</dd></div><div><dt>System</dt><dd data-sum="system">Not chosen yet</dd></div><div><dt>Arrival</dt><dd data-sum="time">Not chosen yet</dd></div><div><dt>Where</dt><dd data-sum="where">Not entered yet</dd></div></dl>
+    <ul class="bk-trust">
+      <li><svg class="ic"><use href="#i-star"/></svg>5.0 on Google · 71 reviews</li>
+      <li><svg class="ic"><use href="#i-badge"/></svg>CT licence S1-0406315</li>
+      <li><svg class="ic"><use href="#i-receipt"/></svg>Free estimates on every project</li>
+    </ul>
+    <p class="bk-talk">Rather talk? <a href="tel:+18609222477">Call</a> or <a href="sms:+18609222477">text (860) 922-2477</a></p>
+  </aside>
+  </div>
+</section>
+</main>
+<footer class="foot"><span>Benjamin Home Service LLC · Heating &amp; air conditioning · Wethersfield, Connecticut</span><span>CT S1-0406315 · CT HIC 0665167</span></footer>
+<script src="../../img/book.js"></script>
+</body>
+</html>

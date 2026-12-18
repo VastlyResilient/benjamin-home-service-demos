@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Home Service | Heating & Air Conditioning in Wethersfield, CT</title>
+<meta name="description" content="Heating and air conditioning across Hartford County from Wethersfield, CT. Call, text or book online in about a minute. Estimates are free on every project.">
+<meta name="robots" content="noindex">
+<!-- Reference-pick demo (Drospecta layout, framer21-drospecta). Benjamin Home Service content and photos. Demo only. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#213a5d; --navy-2:#1a2f4c; --teal:#22b4b9; --teal-hi:#6fd3d6; --ink:#0e0f0c; --ink-12:#0e0f0c1f;
+  --body:#454745; --mute:#6a6c6a; --page:#f9f9f9; --sand:#edefeb; --white:#fff; --white-70:#ffffffb3;
+  --c1:#e9f7f7; --c2:#eef3fa; --c3:#f3efe8; --c4:#eef0f5;
+  --display:"Inter",system-ui,sans-serif; --text:"Inter",system-ui,sans-serif;
+  --wrap:1072px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-optical-sizing:auto}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;position:relative}
+h1,h2,h3,h5,.disp{font-family:var(--display);font-variation-settings:"opsz" 32}
+h1,h2,h3,.balance{text-wrap:balance}
+[data-rv]{opacity:.001}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- HEADER (Drospecta layout, frosted material; dark over navy sections, light elsewhere) ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:72px;z-index:50;
+  background:rgba(33,58,93,.55);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.14);transition:background-color .3s ease,box-shadow .3s ease}
+.nav.light{background:rgba(255,255,255,.66);box-shadow:0 1px 0 rgba(14,15,12,.08)}
+.nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{position:relative;display:block;height:36px;width:120px}
+.brand img{position:absolute;inset:0;height:36px;width:auto;transition:opacity .3s}
+.brand .lc{opacity:0}.nav.light .brand .lc{opacity:1}.nav.light .brand .lw{opacity:0}
+.links{display:flex;position:absolute;left:50%;transform:translateX(-50%)}
+.links a{height:40px;padding:0 20px;border-radius:100px;display:flex;align-items:center;transition:background-color .25s}
+.links a:hover{background:rgba(255,255,255,.08)}
+.nav.light .links a:hover{background:rgba(14,15,12,.05)}
+.roll{height:21px;overflow:hidden;display:block}
+.roll span{display:block;font:600 15px/21px var(--text);letter-spacing:-.2px;color:#fff;transition:transform .35s cubic-bezier(.44,0,.2,1),color .3s}
+.nav.light .roll span{color:var(--ink)}
+a:hover>.roll span,.btn:hover .roll span{transform:translateY(-21px)}
+.acts{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:100px;background:rgba(34,180,185,.9);transition:background-color .25s}
+.btn .roll span{color:var(--navy)!important}
+.btn:hover{background:var(--teal-hi)}
+.btn.glass{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn.glass .roll span{color:#fff!important}
+.btn.glass svg{color:#fff}
+.nav.light .btn.glass{background:rgba(33,58,93,.08);box-shadow:inset 0 0 0 1px rgba(33,58,93,.16)}
+.nav.light .btn.glass .roll span,.nav.light .btn.glass svg{color:var(--navy)!important}
+.btn svg.i{width:16px;height:16px;color:var(--navy)}
+.call-s{display:none}
+.burger{display:none;width:40px;height:40px;border-radius:100px;position:relative;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.nav.light .burger{background:rgba(33,58,93,.08);box-shadow:inset 0 0 0 1px rgba(33,58,93,.16)}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,top .3s}
+.burger i:first-child{top:16px}.burger i:last-child{top:22px}
+.nav.light .burger i{background:var(--navy)}
+.nav.open .burger i:first-child{top:19px;transform:rotate(45deg)}.nav.open .burger i:last-child{top:19px;transform:rotate(-45deg)}
+.menu{position:fixed;top:64px;left:12px;right:12px;z-index:49;border-radius:20px;padding:12px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 0 0 1px rgba(14,15,12,.08),0 20px 50px rgba(14,15,12,.12);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.menu.on{opacity:1;transform:none;pointer-events:auto}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 12px;font:600 18px/24px var(--text);color:var(--navy);border-bottom:1px solid rgba(14,15,12,.08)}
+.menu a:last-child{border-bottom:0}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--navy);padding:160px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{display:flex;gap:140px;height:662px}
+.hero-left{width:494px;flex:none;display:flex;flex-direction:column;justify-content:space-between}
+.eyebrow{display:flex;align-items:center;gap:8px;font:600 15px/20.25px var(--display);letter-spacing:.1px;color:#fff;margin-bottom:20px}
+.eyebrow::before,.lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
+.hero h1{font:600 60px/63px var(--display);letter-spacing:-.2px;color:#fff;font-variation-settings:"opsz" 32}
+.hero .lede{margin-top:20px;font:400 18px/27px var(--text);color:var(--white-70)}
+.hero .ctas{margin-top:32px;display:flex;align-items:center;gap:16px}
+.see{display:inline-flex;align-items:center;gap:6px;height:40px;font:600 15px/21px var(--text);letter-spacing:-.2px;color:#fff}
+.see svg{width:18px;height:18px;transition:transform .3s}
+.see:hover svg{transform:translateX(3px)}
+.see .n{color:var(--teal-hi)}
+.rating .stars{display:flex;gap:3px;margin-bottom:10px;color:var(--teal)}
+.stars svg{width:18px;height:18px;fill:currentColor}
+.rating .shimmer p{font:400 18px/27px var(--text);letter-spacing:-.3px;color:#fff}
+.rating .who{margin-top:6px;font:400 15px/21px var(--text);color:var(--white-70)}
+.media{width:max(720px,calc(50vw - 40px));height:740px;flex:none;align-self:flex-start;border-radius:16px;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 75%,#000000a1 104%);mask:linear-gradient(#000 75%,#000000a1 104%)}
+.media img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.rating-m{display:none}
+
+/* ---------- TEXT SHIMMER (Framer code component, measured) ---------- */
+.shimmer{position:relative}
+.shimmer p{margin:0}
+.shimmer p+p{position:absolute;inset:0;z-index:1;pointer-events:none;color:transparent!important;user-select:none;
+  background:linear-gradient(90deg,transparent 0%,transparent 44.6%,var(--teal-hi) 50%,transparent 55.4%,transparent 100%);
+  background-size:200% 200%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;
+  animation:shimmer var(--dur,4.5s) linear infinite;animation-play-state:paused}
+.shimmer.on p+p{animation-play-state:running}
+.shimmer.dark p+p{background-image:linear-gradient(90deg,transparent 0%,transparent 44.6%,var(--teal) 50%,transparent 55.4%,transparent 100%)}
+.shimmer.nohold p+p{animation-name:shimmer-nohold}
+@keyframes shimmer{0%,33.333%{background-position:200%}100%{background-position:-100%}}
+@keyframes shimmer-nohold{0%{background-position:200%}100%{background-position:-100%}}
+
+/* ---------- BRANDS TICKER ---------- */
+.logos{padding:80px 0}
+.eyebrow-c{text-align:center;font:400 16px/22.4px var(--text);color:var(--body)}
+.ticker{margin-top:32px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+.ticker ul{display:flex;gap:56px;list-style:none;width:max-content;will-change:transform}
+.ticker li{font:600 24px/30px var(--display);letter-spacing:-.4px;color:#5f6461;white-space:nowrap;font-variation-settings:"opsz" 32}
+.ticker li:nth-child(7n+2){font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:21px}
+.ticker li:nth-child(7n+4){font-weight:800;letter-spacing:1.4px;font-size:20px;text-transform:uppercase}
+.ticker li:nth-child(7n+6){font-style:italic;font-weight:600}
+
+/* ---------- LABELS + HEADINGS ---------- */
+.lbl{display:inline-flex;align-items:center;gap:8px;font:600 15px/20.25px var(--display);letter-spacing:.1px;color:var(--navy)}
+.lbl.on-dark{color:#fff}
+.h2{font:600 48px/60px var(--display);letter-spacing:-.3px;color:var(--navy)}
+.center{text-align:center}
+
+/* ---------- PERSONAS ---------- */
+.personas{padding:40px 0 80px}
+.personas .head{display:flex;flex-direction:column;align-items:center;gap:20px}
+.personas .grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{background:var(--sand);border-radius:24px;padding:32px;min-height:299px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;box-shadow:0 4px 50px 0 rgba(14,15,12,.05),0 1px 0 5px #fff}
+.ico{width:64px;height:64px;flex:none;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:var(--navy)}
+.ico svg.i{width:28px;height:28px}
+.pcard h5{font:600 20px/28px var(--display);letter-spacing:-.4px;color:var(--navy)}
+.pcard p{margin-top:12px;font:400 16px/22.4px var(--text);color:var(--body)}
+
+/* ---------- SERVICES (sticky deck) ---------- */
+.products{padding:80px 0}
+.prod-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.prod-head .h2{width:504px}
+.prod-head p{width:476px;font:400 18px/27px var(--text);color:var(--body)}
+.stack{margin-top:40px;display:flex;flex-direction:column;gap:40px}
+.slot{position:sticky;top:120px;z-index:1;transform-origin:50% 50%}
+.card{position:relative;height:478px;border-radius:24px;padding:56px;display:flex;justify-content:space-between;gap:40px;box-shadow:0 4px 50px 0 rgba(14,15,12,.05)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;border:5px solid #fff;pointer-events:none}
+.card .txt{width:390px;display:flex;flex-direction:column;justify-content:space-between}
+.card h3{margin-top:16px;font:600 32px/41.6px var(--display);letter-spacing:-.64px;color:var(--navy)}
+.card .intro{margin-top:16px;font:400 18px/27px var(--text);color:var(--body)}
+.svc{list-style:none}
+.svc li{padding:12px 0;border-top:1px solid rgba(33,58,93,.12);font:400 16px/22.4px var(--text);color:var(--body)}
+.svc li:last-child{padding-bottom:0}
+.svc b{font-weight:600;color:var(--navy)}
+.card .vis{width:446px;height:366px;flex:none;align-self:center;border-radius:16px;overflow:hidden;position:relative}
+.card .vis.photo-v{box-shadow:0 1px 0 5px #fff,0 2px 30px rgba(14,15,12,.08)}
+.card .vis img{width:100%;height:100%;object-fit:cover}
+/* cooling card: a UI vignette in Drospecta's own manner (white cards on the pastel), words from the service list */
+.vg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px 12px}
+.vg .panel-ui{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 4px 30px rgba(14,15,12,.06)}
+.vg .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.vg .top .d{width:36px;height:36px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:var(--navy)}
+.vg .top .d svg{width:18px;height:18px}
+.vg .top b{display:block;font:600 16px/20px var(--text);color:var(--navy)}
+.vg .top small{font:400 13px/18px var(--text);color:var(--mute)}
+.vg .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #edefeb;font:500 15px/20px var(--text);color:var(--ink)}
+.vg .row .ok{display:flex;align-items:center;gap:6px;font:500 13px/18px var(--text);color:#127f83}
+.vg .row .ok svg{width:14px;height:14px;stroke-width:2.6}
+.vg .mini{align-self:flex-end;width:78%;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 30px rgba(14,15,12,.06);font:400 14px/20px var(--text);color:var(--body)}
+.vg .mini b{color:var(--navy);font-weight:600}
+
+/* ---------- TESTIMONIAL HIGHLIGHT ---------- */
+.highlight{padding:80px 0}
+.hl{width:822px;max-width:100%;margin:0 auto;display:flex;gap:40px;align-items:flex-start}
+.hl-photo{width:186px;height:166px;flex:none;border-radius:20px;overflow:hidden;position:relative}
+.hl-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 55%}
+.hl-txt{width:596px;display:flex;flex-direction:column;gap:20px}
+.hl-txt .shimmer p{font:500 26px/39px var(--display);letter-spacing:-.26px;color:var(--ink);font-variation-settings:"opsz" 32}
+.hl-txt .who{font:600 14px/19.6px var(--text);color:var(--mute)}
+.hl-txt .who span{font-weight:400}
+
+/* ---------- BENEFITS ---------- */
+.benefits{padding:80px 0}
+.benefits .head{display:flex;flex-direction:column;align-items:center;gap:20px}
+.bgrid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px}
+.ben .d{width:48px;height:48px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:var(--navy)}
+.ben .d svg.i{width:22px;height:22px}
+.ben h5{margin-top:20px;font:600 20px/28px var(--display);letter-spacing:-.4px;color:var(--navy)}
+.ben p{margin-top:8px;font:400 16px/22.4px var(--text);color:var(--body)}
+
+/* ---------- BOOKING STORY (Drospecta integrations block) ---------- */
+.integ{padding:80px 0 120px}
+.integ .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.integ .txt{width:504px}
+.integ .txt .h2{margin-top:20px}
+.integ .txt>p{margin-top:16px;font:400 18px/27px var(--text);color:var(--body);max-width:420px}
+.points{list-style:none;margin-top:28px;max-width:440px}
+.points li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid rgba(33,58,93,.12);font:500 16px/22px var(--text);color:var(--navy)}
+.points li .d{width:28px;height:28px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:var(--navy);flex:none}
+.points li .d svg{width:14px;height:14px;stroke-width:2.6}
+.points small{display:block;font:400 13px/18px var(--text);color:var(--mute)}
+.points a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(33,58,93,.35)}
+.panel-wrap{width:504px;flex:none}
+.panel{display:block;width:504px;height:400px;border-radius:24px;background:var(--sand);overflow:hidden;position:relative;border:5px solid #fff;box-shadow:0 4px 50px 0 rgba(14,15,12,.05)}
+.tilt-in{position:absolute;inset:0;display:grid;place-items:center}
+.tilt{display:grid;grid-template-columns:repeat(2,196px);gap:12px;transform:rotate(-7deg)}
+.bt{height:80px;border-radius:18px;background:#fff;border:4.37px solid var(--sand);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.bt .d{width:36px;height:36px;border-radius:50%;background:var(--c1);display:grid;place-items:center;color:var(--navy);flex:none}
+.bt .d svg{width:18px;height:18px}
+.bt b{display:block;font:600 14px/18px var(--text);color:var(--navy)}
+.bt small{display:block;margin-top:2px;font:400 12px/16px var(--text);color:var(--mute)}
+.bt.sel{border-color:var(--teal);background:#f3fbfb}
+.bt.sel .d{background:var(--teal)}
+.cap{margin-top:14px;display:flex;justify-content:space-between;font:500 13px/18px var(--text);color:var(--mute)}
+.cap b{color:var(--navy);font-weight:600}
+
+/* ---------- FEATURED JOB (Drospecta case study, navy) ---------- */
+.case{background:var(--navy);padding:80px 0}
+.case .wrap{display:flex;justify-content:space-between;align-items:stretch;gap:40px;min-height:620px}
+.case .txt{width:500px;display:flex;flex-direction:column;justify-content:space-between}
+.case .src{font:600 15px/20px var(--display);color:#dff3f3;letter-spacing:.1px}
+.case h2{margin-top:24px;color:#fff;width:480px;max-width:100%}
+.case .q{margin-top:24px;font:400 18px/27px var(--text);color:var(--white-70)}
+.case .by{margin-top:14px;font:600 14px/20px var(--text);color:#fff}
+.case .by span{font-weight:400;color:var(--white-70)}
+.case .see{margin-top:24px}
+.stats{display:flex;margin-top:64px}
+.stat{width:262px}
+.stat b{display:block;font:600 72px/90px var(--display);color:#fff;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 32}
+.stat span{font:400 16px/22.4px var(--text);color:var(--white-70)}
+.photo{width:525px;height:637px;flex:none;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 5px var(--teal),0 2px 50px 0 #0e0f0c1a;align-self:flex-start;margin-top:-4px}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+
+/* ---------- WHAT IT COSTS + REVIEWS (sand band) ---------- */
+.band{background:var(--sand);padding:120px 0 80px}
+.band .head{display:flex;flex-direction:column;align-items:center;gap:20px}
+.band .sub{max-width:520px;text-align:center;font:400 18px/27px var(--text);color:var(--body)}
+.plans{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+.plan{background:#fff;border-radius:24px;padding:28px;box-shadow:0 0 0 5px rgba(255,255,255,.6),0 4px 50px rgba(14,15,12,.05);display:flex;flex-direction:column}
+.plan .nm{display:flex;align-items:center;gap:10px;font:500 16px/22px var(--text);color:var(--body)}
+.plan .nm svg{color:var(--navy);width:20px;height:20px}
+.plan .big{margin-top:24px;font:600 32px/40px var(--display);letter-spacing:-.3px;color:var(--navy);font-variation-settings:"opsz" 32}
+.plan p{margin-top:12px;padding-bottom:4px;font:400 16px/24px var(--text);color:var(--body)}
+.plan-hi{border-radius:28px;background:var(--teal);padding:0 5px 5px}
+.plan-hi .tag{display:block;text-align:center;padding:12px 0 10px;font:600 14px/20px var(--text);color:var(--navy)}
+.plan-hi .plan{box-shadow:none;border-radius:22px}
+.fine{margin-top:32px;text-align:center;font:400 15px/22px var(--text);color:var(--body)}
+.fine b{display:block;margin-top:6px;font-weight:600;color:var(--navy)}
+.reviews-h{margin-top:120px}
+.cols{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px}
+.rcard{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:20px;box-shadow:0 4px 30px rgba(14,15,12,.04)}
+.rcard .stars{display:flex;gap:2px;color:var(--teal)}
+.rcard .stars svg{width:16px;height:16px}
+.rcard p{font:400 16px/24px var(--text);color:var(--ink)}
+.rcard .who b{display:block;font:600 16px/22.4px var(--text);color:var(--navy)}
+.rcard .who span{display:block;font:400 14px/19.6px var(--text);color:var(--mute)}
+
+/* ---------- BLOG (titles only) ---------- */
+.blog{padding:80px 0}
+.blog .head{display:flex;flex-direction:column;align-items:center;gap:20px}
+.posts{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-top:20px;border-top:2px solid var(--navy)}
+.post small{font:500 14px/19.6px var(--text);color:var(--mute)}
+.post h3{margin-top:10px;font:600 22px/30px var(--display);letter-spacing:-.4px;color:var(--navy)}
+.post .see{color:var(--navy);height:auto}
+.post:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- TOWNS (slim, on a frosted job photo) ---------- */
+.towns{padding:40px 0}
+.tframe{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 5px #fff,0 4px 50px rgba(14,15,12,.05);min-height:400px;display:flex;align-items:center}
+.tframe>img{position:absolute;z-index:0;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:60% 45%;filter:blur(3px) saturate(.95)}
+.tframe::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(26,47,76,.9) 0%,rgba(26,47,76,.8) 58%,rgba(26,47,76,.66) 100%)}
+.tin{position:relative;z-index:2;padding:56px;display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start;width:100%}
+.tin .h2{color:#fff;margin-top:16px}
+.tin .line{margin-top:16px;font:400 18px/27px var(--text);color:rgba(255,255,255,.82)}
+.tlist{font:500 17px/30px var(--text);color:#fff}
+.tlist span{white-space:nowrap}
+.tlist span:not(:last-child)::after{content:"\00a0·";color:var(--teal-hi)}
+.tnote{margin-top:20px;font:400 16px/24px var(--text);color:rgba(255,255,255,.82)}
+.tnote a{white-space:nowrap;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--teal-hi)}
+
+/* ---------- FAQ ---------- */
+.faq{padding:120px 0 80px}
+.faq .wrap{display:flex;justify-content:space-between;gap:40px}
+.faq .left{width:400px}
+.faq .left .h2{margin-top:20px}
+.faq .left p{margin-top:16px;font:400 18px/27px var(--text);color:var(--body)}
+.acc{width:600px;list-style:none}
+.acc li{border-bottom:1px solid rgba(33,58,93,.12)}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;text-align:left;font:500 18px/27px var(--text);color:var(--navy)}
+.acc .pl{width:32px;height:32px;border-radius:50%;border:1px solid var(--ink-12);display:grid;place-items:center;flex:none;transition:transform .35s cubic-bezier(.44,0,.2,1),background-color .3s}
+.acc .pl svg{width:16px;height:16px}
+.acc li.open .pl{transform:rotate(45deg);background:var(--teal);border-color:var(--teal)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.44,0,.2,1)}
+.acc li.open .ans{grid-template-rows:1fr}
+.acc .ans>div{overflow:hidden}
+.acc .ans p{padding:0 56px 22px 0;font:400 16px/24px var(--text);color:var(--body);visibility:hidden;transition:visibility .4s}
+.acc li.open .ans p{visibility:visible}
+.acc .ans a{color:var(--navy);font-weight:600}
+
+/* ---------- CTA BANNER ---------- */
+.cta{background:var(--sand);padding:96px 0 0;overflow:hidden}
+.cta .head{text-align:center}
+.cta h2{font:600 60px/63px var(--display);letter-spacing:-.2px;color:var(--navy);max-width:640px;margin:0 auto}
+.cta .sub{margin:20px auto 0;max-width:460px;font:400 18px/27px var(--text);color:var(--body)}
+.cta .see{color:var(--navy);margin-top:20px}
+.cta .see .n{color:#127f83}
+.demo-cap{margin-top:48px;text-align:center;font:500 13px/18px var(--text);color:var(--mute)}
+.bp{display:block;margin:12px auto 0;width:100%;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.7),0 4px 50px rgba(14,15,12,.06);padding:28px 32px 40px;display:grid;grid-template-columns:1fr 300px;gap:32px}
+.bp-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin-bottom:24px}
+.bp-steps li{padding-top:10px;border-top:2px solid #e3e6e1;font:500 13px/18px var(--text);color:var(--mute)}
+.bp-steps li span{display:block;font-size:12px}
+.bp-steps li.ok{border-color:rgba(33,58,93,.45);color:var(--body)}
+.bp-steps li.on{border-color:var(--teal);color:var(--navy)}
+.bp h4{font:600 24px/30px var(--display);letter-spacing:-.3px;color:var(--navy);margin-bottom:16px;font-variation-settings:"opsz" 32}
+.bp-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bp-days div{border:1px solid #e3e6e1;border-radius:14px;padding:10px 4px;text-align:center;font:400 12px/16px var(--text);color:var(--mute)}
+.bp-days b{display:block;font:600 22px/28px var(--display);color:var(--navy)}
+.bp-days .sel{border-color:var(--teal);background:var(--teal)}
+.bp-days .sel,.bp-days .sel b{color:var(--navy)}
+.bp-wins{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bp-wins div{border:1px solid #e3e6e1;border-radius:12px;padding:12px 4px;text-align:center;font:500 14px/18px var(--text);color:var(--navy)}
+.bp-wins .sel{border-color:var(--teal);background:#f3fbfb}
+.bp-wins .off{color:#b3b7b2;text-decoration:line-through}
+.bp-note{margin-top:14px;font:400 13px/18px var(--text);color:var(--mute)}
+.bp-side{background:var(--sand);border-radius:16px;padding:22px}
+.bp-side h5{font:600 18px/24px var(--display);color:var(--navy)}
+.bp-side dl div{padding:11px 0;border-top:1px solid rgba(33,58,93,.12)}
+.bp-side dl div:first-child{margin-top:12px}
+.bp-side dt{font:600 11px/15px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.bp-side dd{margin-top:3px;font:500 15px/20px var(--text);color:var(--navy)}
+.bp-side .btn{width:100%;margin-top:14px;pointer-events:none}
+.bp-side .btn .roll span{font-size:15px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--navy);color:#fff;padding:80px 0 40px}
+.fwrap{display:flex;justify-content:space-between;gap:40px}
+.fbrand img{height:76px;width:auto}
+.fbrand p{margin-top:20px;font:400 16px/24px var(--text);color:var(--white-70);max-width:300px}
+.fcols{display:flex;gap:72px}
+.fcol h6{font:600 15px/21px var(--text);color:#fff;margin-bottom:16px}
+.fcol a,.fcol span{display:block;font:400 15px/21px var(--text);color:var(--white-70);margin-bottom:12px}
+.fcol a:hover{color:#fff}
+.fbot{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:20px;font:400 14px/20px var(--text);color:var(--white-70)}
+
+/* ---------- TABLET ---------- */
+@media (max-width:1199.98px){
+  .wrap{padding:0 40px}
+  .links a{padding:0 12px}
+  .hero .wrap{gap:64px}
+  .hero-left{width:440px}
+  .card .txt{width:340px}.card .vis{width:380px;height:320px}
+  .integ .wrap{flex-direction:column;align-items:flex-start}
+  .faq .wrap{flex-direction:column}.faq .left,.acc{width:100%}
+}
+@media (max-width:1023.98px){
+  .links{display:none}.burger{display:block}
+}
+/* ---------- PHONE ---------- */
+@media (max-width:809.98px){
+  .wrap{padding:0 20px}
+  .nav,.nav .wrap{height:56px}
+  .brand{height:30px;width:100px}.brand img{height:30px}
+  .acts{gap:6px}
+  .btn{height:38px;padding:0 13px}
+  .call-l{display:none}.call-s{display:block}
+  .burger{width:38px;height:38px}
+  .burger i{left:11px;right:11px}.burger i:first-child{top:15px}.burger i:last-child{top:21px}
+  .nav.open .burger i:first-child,.nav.open .burger i:last-child{top:18px}
+  .menu{top:62px}
+  .hero{padding:96px 0 0}
+  .hero .wrap{flex-direction:column;gap:32px;height:auto}
+  .hero-left{width:100%;text-align:center;align-items:center}
+  .eyebrow{justify-content:center;font-size:14px}
+  .hero h1{font-size:36px;line-height:45px}
+  .hero .lede{font-size:16px;line-height:24px}
+  .hero .ctas{justify-content:center;margin-top:20px}
+  .hero-left>.rating{display:none}
+  .rating-m{display:block;margin-top:16px}
+  .rating-m .stars{justify-content:center;margin-bottom:6px}
+  .rating-m .shimmer p{font-size:16px;line-height:24px}
+  .media{width:calc(100% + 60px);height:430px;margin-right:-60px;border-radius:16px 0 0 0}
+  .media img{object-position:30% 30%}
+  .logos{padding:64px 0}
+  .ticker li{font-size:20px}
+  .h2{font-size:28px;line-height:35px}
+  .personas{padding:16px 0 64px}
+  .personas .grid{grid-template-columns:1fr;gap:20px}
+  .pcard{min-height:0;padding:22px;gap:16px;flex-direction:row;align-items:flex-start}
+  .pcard .ico{width:48px;height:48px}.pcard .ico svg.i{width:22px;height:22px}
+  .pcard p{margin-top:6px;font-size:15px;line-height:21px}
+  .products{padding:64px 0}
+  .prod-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .prod-head .h2,.prod-head p{width:100%}
+  .prod-head p{font-size:16px;line-height:24px}
+  .stack{gap:20px;margin-top:32px}
+  .slot{top:68px}
+  .card{height:auto;flex-direction:column;padding:24px;gap:20px}
+  .card .txt{width:100%}
+  .card h3{font-size:24px;line-height:32px;letter-spacing:-.48px;margin-top:12px}
+  .card .intro{font-size:16px;line-height:24px;margin-top:10px}
+  .svc{margin-top:12px}
+  .svc li{font-size:15px;line-height:21px;padding:9px 0}
+  .card .vis{width:100%;height:auto;aspect-ratio:16/10}
+  .card .vis.vg-wrap{aspect-ratio:auto;height:auto}
+  .vg{position:relative;inset:auto;padding:0;gap:10px}
+  .vg .panel-ui{padding:14px 16px}
+  .vg .row{padding:8px 0;font-size:14px}
+  .vg .mini{display:none}
+  .highlight{padding:64px 0}
+  .hl{flex-direction:column-reverse;align-items:center;gap:28px}
+  .hl-photo{width:146px;height:129px}
+  .hl-txt{width:100%}
+  .hl-txt .shimmer p{font:400 22px/33px var(--text);letter-spacing:-.6px;text-align:center}
+  .hl-txt .who{text-align:center}
+  .benefits{padding:64px 0}
+  .bgrid{grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:40px}
+  .ben h5{font-size:17px;line-height:23px;margin-top:14px}
+  .ben p{font-size:14px;line-height:20px}
+  .integ{padding:64px 0}
+  .integ .txt,.panel-wrap{width:100%}
+  .integ .txt>p{font-size:16px;line-height:24px}
+  .panel{width:100%;height:330px}
+  .tilt{grid-template-columns:repeat(2,142px);gap:9px}
+  .bt{height:72px;padding:8px 10px;gap:8px;border-radius:14px}
+  .bt .d{width:28px;height:28px}.bt .d svg{width:14px;height:14px}
+  .bt{height:64px}.bt b{font-size:13.5px;line-height:17px}.bt small{display:none}
+  .case{padding:64px 0}
+  .case .wrap{flex-direction:column;gap:40px;min-height:0}
+  .case .txt,.case h2{width:100%}
+  .case .q{font-size:16px;line-height:24px}
+  .stat{width:50%}.stat b{font-size:52px;line-height:65px}
+  .stats{margin-top:40px}
+  .photo{width:100%;height:auto;aspect-ratio:1.1}
+  .band{padding:64px 0}
+  .band .sub{font-size:16px;line-height:24px}
+  .plans{grid-template-columns:1fr;gap:20px;margin-top:32px}
+  .plan{padding:24px}.plan .big{font-size:26px;line-height:32px;margin-top:16px}
+  .reviews-h{margin-top:72px}
+  .cols{grid-template-columns:1fr;margin-top:32px}
+  .blog{padding:64px 0}
+  .posts{grid-template-columns:1fr;gap:20px;margin-top:28px}
+  .post{gap:12px;padding-top:16px}
+  .post h3{font-size:19px;line-height:26px}
+  .towns{padding:24px 0}
+  .tin{grid-template-columns:1fr;padding:28px 22px;gap:20px}
+  .tin .line{font-size:16px;line-height:24px}
+  .tlist{font-size:15px;line-height:26px}
+  .tframe::before{background:linear-gradient(180deg,rgba(26,47,76,.88),rgba(26,47,76,.84))}
+  .faq{padding:64px 0}
+  .faq .left p{font-size:16px;line-height:24px}
+  .acc button{font-size:17px;line-height:24px;padding:18px 0}
+  .acc .ans p{padding-right:0}
+  .cta{padding:64px 0 0}
+  .cta h2{font-size:36px;line-height:45px}
+  .cta .sub{font-size:16px;line-height:24px}
+  .demo-cap{margin-top:36px}
+  /* on phones the booking panel becomes a phone frame showing the same screens */
+  .bp{width:300px;grid-template-columns:1fr;gap:16px;padding:22px 16px 28px;border-radius:40px 40px 0 0;box-shadow:0 0 0 9px var(--navy),0 20px 60px rgba(14,15,12,.18);margin-top:22px}
+  .bp-steps{display:none}
+  .bp h4{font-size:19px;line-height:24px;margin-bottom:12px;padding-top:10px}
+  .bp-days{grid-template-columns:repeat(4,1fr);gap:6px}
+  .bp-days div:nth-child(5){display:none}
+  .bp-days b{font-size:18px;line-height:22px}
+  .bp-wins{grid-template-columns:1fr 1fr;gap:6px}
+  .bp-wins div{padding:10px 4px;font-size:13px}
+  .bp-side{padding:16px}
+  .bp-note{display:none}
+  .bp-side dl div:nth-child(4){display:none}
+  .bp-side dl div{padding:8px 0}
+  .fwrap{flex-direction:column}
+  .fcols{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px}
+  .fcols .fcol:nth-child(2){grid-column:1/-1;order:3}
+  .fbrand img{height:60px}
+  .fbot{flex-direction:column;margin-top:40px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Benjamin Home Service, home"><img class="lw" src="../img/drospecta-logo-white.webp" alt="Benjamin Home Service"><img class="lc" src="../img/drospecta-logo-color.webp" alt="" aria-hidden="true"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="#reviews"><span class="roll"><span>Reviews</span><span>Reviews</span></span></a>
+      <a href="#financing"><span class="roll"><span>Financing</span><span>Financing</span></span></a>
+      <a href="#towns"><span class="roll"><span>Towns</span><span>Towns</span></span></a>
+    </nav>
+    <div class="acts">
+      <a class="btn glass" href="tel:+18609222477" data-cta="call"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="roll call-l"><span>Call (860) 922-2477</span><span>Call (860) 922-2477</span></span><span class="roll call-s"><span>Call</span><span>Call</span></span></a>
+      <a class="btn" href="book/" data-cta="book"><span class="roll"><span>Book online</span><span>Book online</span></span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#financing">Financing</a><a href="#towns">Towns</a>
+</nav>
+
+<main>
+<section class="hero dark" aria-label="Benjamin Home Service">
+  <div class="wrap">
+    <div class="hero-left">
+      <div>
+        <p class="eyebrow" data-intro="h1">Heating &amp; air conditioning · Wethersfield, CT</p>
+        <h1 data-intro="h1">Warm again, with a crew that shows up on time.</h1>
+        <p class="lede" data-intro="p">Furnace, boiler or heat pump acting up? Call, text or book online in about a minute. Estimates are free on every project.</p>
+        <div class="ctas" data-intro="cta">
+          <a class="see" href="sms:+18609222477">Text us <span class="n">(860) 922-2477</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="rating rating-m" data-intro="cta">
+          <div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <div class="shimmer nohold" style="--dur:4s"><p>5.0 on Google · 71 reviews</p><p aria-hidden="true">5.0 on Google · 71 reviews</p></div>
+        </div>
+      </div>
+      <div class="rating" data-intro="quote">
+        <div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <div class="shimmer nohold" style="--dur:4s"><p>5.0 on Google · 71 reviews</p><p aria-hidden="true">5.0 on Google · 71 reviews</p></div>
+      </div>
+    </div>
+    <div class="media" data-intro="dash" data-inview-m="32"><img src="../img/thermostat-honeywell.webp" alt="A Benjamin technician's hand beside a Honeywell Home thermostat set to heat, reading 74 degrees" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="logos" aria-label="Equipment and programs">
+  <div class="wrap" data-rv="40">
+    <p class="eyebrow-c">Equipment we install and the programs we work with</p>
+    <div class="ticker" id="tick"><ul id="logoRow"></ul></div>
+  </div>
+</section>
+
+<section class="personas">
+  <div class="wrap">
+    <div class="head" data-rv="64"><span class="lbl">Who we help</span><h2 class="h2 center" style="width:780px;max-width:100%">Heating and cooling for homes, rentals and businesses</h2></div>
+    <div class="grid">
+      <div class="pcard" data-rv="64"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><h5>Homeowners</h5><p>Furnace, boiler, A/C or water heater: one local team for the whole house, and a free estimate first.</p></div></div>
+      <div class="pcard" data-rv="72" data-delay=".1"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></div><div><h5>Landlords &amp; property managers</h5><p>Tune-ups, repairs and dryer vent cleaning across your properties, booked online or by text.</p></div></div>
+      <div class="pcard" data-rv="80" data-delay=".2"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div><div><h5>Businesses</h5><p>Commercial HVAC installs and yearly A/C maintenance, so your space stays comfortable.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="services">
+  <div class="wrap">
+    <div class="prod-head" data-rv="64"><h2 class="h2">Heating, cooling and hot water, looked after</h2><p>Benjamin Home Service is a small Wethersfield company that looks after heating and cooling across Hartford County. Customers say the same things: on time, honest about what you need, and tidy when they leave.</p></div>
+    <div class="stack" id="stack">
+      <div class="slot"><article class="card" style="background:var(--c1)">
+        <div class="txt"><div><span class="lbl">Heating</span><h3>Furnaces, boilers and heat pumps</h3></div>
+          <ul class="svc"><li><b>Furnace &amp; boiler repair.</b> Gas, oil or electric, diagnosed and fixed with the cause explained.</li><li><b>New furnaces &amp; boilers.</b> A free estimate, then a clean install sized to your home.</li><li><b>Heat pumps.</b> Installs through the Energize CT program, with heating and cooling in one system.</li></ul></div>
+        <div class="vis photo-v" data-inview="40" data-inview-m="24"><img src="../img/buderus-boiler.webp" alt="A bright blue Buderus Logano G124 boiler installed by Benjamin in a basement" loading="lazy" style="object-position:50% 6%"></div>
+      </article></div>
+      <div class="slot"><article class="card" style="background:var(--c2)">
+        <div class="txt"><div><span class="lbl">Cooling</span><h3>Air conditioning, ready before the heat</h3></div>
+          <ul class="svc"><li><b>A/C repair.</b> Warm air, leaks or a unit that won't drain, sorted.</li><li><b>A/C installs.</b> A new condenser and coil, set level and tested.</li><li><b>Yearly tune-ups.</b> Filters, coils, drains and thermostat checked before the season.</li></ul></div>
+        <div class="vis vg-wrap" data-inview="40" data-inview-m="24"><div class="vg" aria-label="What a yearly tune-up checks">
+          <div class="panel-ui"><div class="top"><span class="d"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><div><b>Yearly A/C tune-up</b><small>Checked before the season</small></div></div>
+            <div class="row">Filters<span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Checked</span></div>
+            <div class="row">Coils<span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Checked</span></div>
+            <div class="row">Drains<span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Checked</span></div>
+            <div class="row">Thermostat<span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Checked</span></div></div>
+          <div class="mini"><b>Warm air, leaks or no draining?</b> That's an A/C repair visit.</div>
+        </div></div>
+      </article></div>
+      <div class="slot"><article class="card" style="background:var(--c3)">
+        <div class="txt"><div><span class="lbl">Water heaters</span><h3>Hot water, every kind of heater</h3><p class="intro">Tank, tankless and heat-pump water heaters, replaced or repaired.</p></div></div>
+        <div class="vis photo-v" data-inview="40" data-inview-m="24"><img src="../img/ruud-heat-pump-water-heater.webp" alt="A Ruud heat-pump water heater with its display lit at 120 degrees, copper lines beside it" loading="lazy" style="object-position:50% 30%"></div>
+      </article></div>
+      <div class="slot"><article class="card" style="background:var(--c4)">
+        <div class="txt"><div><span class="lbl">Dryer vents &amp; businesses</span><h3>Dryer vents and commercial HVAC</h3></div>
+          <ul class="svc"><li><b>Dryer vent cleaning.</b> Less fire risk, and a dryer that doesn't overwork.</li><li><b>Commercial HVAC.</b> Installs and yearly A/C maintenance for businesses.</li></ul></div>
+        <div class="vis vg-wrap" data-inview="40" data-inview-m="24"><div class="vg" aria-label="What dryer vent cleaning does">
+          <div class="panel-ui"><div class="top"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></span><div><b>Dryer vent cleaning</b><small>What you get</small></div></div>
+            <div class="row">Less fire risk<span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+            <div class="row">A dryer that doesn't overwork<span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div></div>
+          <div class="mini"><b>Commercial HVAC:</b> installs and yearly A/C maintenance for businesses.</div>
+        </div></div>
+      </article></div>
+    </div>
+  </div>
+</section>
+
+<section class="highlight" aria-label="Featured review">
+  <div class="wrap">
+    <figure class="hl">
+      <div class="hl-photo"><img src="../img/ac-condenser.webp" alt="A new outdoor A/C condenser on a fresh pad beside white siding" loading="lazy"></div>
+      <figcaption class="hl-txt"><div class="shimmer dark"><p>"Our HVAC shut down during a hot spell. I called Benjamin Home Services at 11:00 a.m. They arrived by 12:30, diagnosed and fixed the problem by 1:15. Courteous and extremely competent. I recommend them highly."</p><p aria-hidden="true">"Our HVAC shut down during a hot spell. I called Benjamin Home Services at 11:00 a.m. They arrived by 12:30, diagnosed and fixed the problem by 1:15. Courteous and extremely competent. I recommend them highly."</p></div><p class="who">Walter H. <span>· Google review, 5 months ago · A/C down in a hot spell</span></p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap">
+    <div class="head" data-rv="64"><span class="lbl">Why Benjamin</span><h2 class="h2 center" style="width:560px;max-width:100%">What you can count on</h2></div>
+    <div class="bgrid">
+      <div class="ben" data-rv="64"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><h5>Free estimates on every project</h5><p>Know what the job involves before you decide anything.</p></div>
+      <div class="ben" data-rv="72" data-delay=".02"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h5>Call or text, or book online</h5><p>Reach the team whichever way suits your day.</p></div>
+      <div class="ben" data-rv="80" data-delay=".1"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><h5>Licensed in Connecticut</h5><p>Heating and cooling work under a state S-1 contractor licence.</p></div>
+      <div class="ben" data-rv="88" data-delay=".2"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h5>Low monthly payments available</h5><p>Spread the cost of a new system instead of paying at once.</p></div>
+      <div class="ben" data-rv="96" data-delay=".4"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><h5>All of Hartford County</h5><p>Based in Wethersfield, working in towns across the county.</p></div>
+      <div class="ben" data-rv="104" data-delay=".5"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h5>One local team, year after year</h5><p>The same small company that knows your system from the last visit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="integ" aria-label="Booking">
+  <div class="wrap">
+    <div class="txt" data-rv="64"><span class="lbl">Booking</span><h2 class="h2">Book a visit like you'd order a ride.</h2><p>Pick the job, pick a two-hour window, done. No login and nothing to download: Benjamin's booking lives right here, on your phone.</p>
+      <ul class="points">
+        <li><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Choose what's wrong</li>
+        <li><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Pick a time that suits you</li>
+        <li><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Get it confirmed by text<small>Coming with the full site</small></span></li>
+        <li><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Rather talk? Call or <a href="sms:+18609222477">text (860) 922-2477</a></span></li>
+      </ul>
+    </div>
+    <div class="panel-wrap" data-rv="64">
+      <a class="panel" href="book/" aria-label="Open the booking demo: step 1, choose a service"><div class="tilt-in" data-inview="24" data-inview-m="16"><div class="tilt">
+        <div class="bt"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span><b>No heat / not cooling</b><small>The system has stopped</small></span></div>
+        <div class="bt"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span><b>Repair</b><small>Something isn't right</small></span></div>
+        <div class="bt sel"><span class="d"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span><b>Tune-up</b><small>Yearly heating or cooling check</small></span></div>
+        <div class="bt"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><span><b>New system estimate</b><small>Free on every project</small></span></div>
+        <div class="bt"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></span><span><b>Water heater</b><small>Repair or replacement</small></span></div>
+        <div class="bt"><span class="d"><svg class="i" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></span><span><b>Dryer vent cleaning</b><small>Less fire risk</small></span></div>
+      </div></div></a>
+      <p class="cap"><span><b>Booking demo</b> · step 1 of 5</span><span>Tap to try it</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="case dark" aria-label="A customer's story">
+  <div class="wrap">
+    <div class="txt">
+      <div data-rv="64">
+        <p class="src">Customer story · Furnace and A/C replacement</p>
+        <h2 class="h2">A new furnace and A/C, with every question answered first.</h2>
+        <p class="q">"Nick was professional, responsive, and patient in answering all my questions about replacing our furnace and AC system. He took the time to review the Manual J calculation, which I really appreciated. … I also appreciated the competitive pricing and the willingness to answer my questions before moving forward."</p>
+        <p class="by">Shweta P. <span>· Google review, a month ago</span></p>
+        <a class="see" href="#reviews">More reviews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="stats" id="stats" data-rv="0" data-delay=".4">
+        <div class="stat"><b>A+</b><span>BBB rating, accredited since 2017</span></div>
+        <div class="stat"><b data-count="17">0</b><span>BBB reviews, averaging 4.94</span></div>
+      </div>
+    </div>
+    <div class="photo" data-rv="64" data-rot="-2"><img src="../img/boiler-piping-expansion-tank.webp" alt="New copper boiler piping with a brass air separator and a grey expansion tank, installed by Benjamin" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="financing">
+  <div class="wrap">
+    <div class="head" data-rv="64"><span class="lbl">Financing</span><h2 class="h2 center">What it costs</h2><p class="sub">Every estimate is free, and you see the price before any work starts.</p></div>
+    <div class="plans">
+      <div class="plan" data-rv="64"><p class="nm"><svg class="i" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Energize CT</p><p class="big">Up to $15,000 at 0.99%</p><p>Financing for eligible energy-saving heating equipment.</p></div>
+      <div class="plan-hi" data-rv="72" data-delay=".1"><span class="tag">CT Green Bank</span><div class="plan"><p class="nm"><svg class="i" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Smart-E Loan</p><p class="big">No money down</p><p>Long-term, low-interest financing for home energy upgrades.</p></div></div>
+      <div class="plan" data-rv="80" data-delay=".2"><p class="nm"><svg class="i" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Monthly payments</p><p class="big">Low monthly payments</p><p>Consumer financing so you can pay for a new system over time.</p></div>
+    </div>
+    <p class="fine" data-rv="40">Program terms are set by Energize CT and CT Green Bank; we'll help you apply.<b>CT heating &amp; cooling contractor S1-0406315 · CT HIC 0665167</b></p>
+
+    <div class="head reviews-h" id="reviews" data-rv="64"><span class="lbl">Reviews</span><h2 class="h2 center balance" style="width:600px;max-width:100%">In their own words</h2></div>
+    <div class="cols">
+      <div class="col">
+        <figure class="rcard" data-rv="64"><div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>"From the first call until the install, everything was professional and smooth. They called back timely to give us a quote (no charge for quote) and worked with us to get a tankless water heater that we were comfortable with … Nick and team are professional, curteous, and make sure when they are gone, everything is spic and span."</p><figcaption class="who"><b>Stacey H.</b><span>Google · 3 months ago · Tankless water heater</span></figcaption></figure>
+      </div>
+      <div class="col">
+        <figure class="rcard" data-rv="72" data-delay=".1"><div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>"Awesome experience with Benjamin Home Service for installing new combo boiler. Nick and team came sharp on time as communicated and did amazing job to install the new system."</p><figcaption class="who"><b>Sujaya K.</b><span>Google · a year ago · Combo boiler</span></figcaption></figure>
+        <figure class="rcard" data-rv="80" data-delay=".2"><div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>"Very professional technicians. When asked a question about the service performed, I got an honest answer. There was no pressure put on me to address a potential issue immediately."</p><figcaption class="who"><b>Linda S.</b><span>Google · 4 months ago</span></figcaption></figure>
+      </div>
+      <div class="col">
+        <figure class="rcard" data-rv="80" data-delay=".2"><div class="stars" aria-label="5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><p>"I have used Benjamin Home Services several times for cleaning my oil furnace, and three years ago they also installed a gas furnace at another property I own. This time around, I added dryer vent cleaning at my second property. Every visit has been a great experience—their team is prompt, knowledgeable, and offers the best customer service."</p><figcaption class="who"><b>Lynzee</b><span>Google · 3 weeks ago · Furnace cleaning, dryer vent</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" aria-label="From the blog">
+  <div class="wrap">
+    <div class="head" data-rv="64"><span class="lbl">Blog</span><h2 class="h2 center">From the blog</h2></div>
+    <div class="posts">
+      <a class="post" href="#" data-rv="64"><div><small>Heat pumps</small><h3>CT heat pump rebates: save on your upgrade</h3></div><span class="see">Read the article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="post" href="#" data-rv="72" data-delay=".1"><div><small>Cooling</small><h3>5 warning signs your AC needs service</h3></div><span class="see">Read the article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="post" href="#" data-rv="80" data-delay=".2"><div><small>Maintenance</small><h3>Preventative AC maintenance plans</h3></div><span class="see">Read the article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="towns" id="towns" aria-label="Where we work">
+  <div class="wrap">
+    <div class="tframe" data-rv="64">
+      <img src="../img/copper-valves.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="tin">
+        <div><span class="lbl on-dark">Towns</span><h2 class="h2">Where we work</h2><p class="line">All of Hartford County, from our base in Wethersfield.</p></div>
+        <div>
+          <p class="tlist"><span>Wethersfield</span> <span>Hartford</span> <span>West Hartford</span> <span>Newington</span> <span>Rocky Hill</span> <span>Glastonbury</span> <span>Manchester</span> <span>East Hartford</span> <span>New Britain</span> <span>Berlin</span> <span>Farmington</span> <span>Avon</span> <span>Simsbury</span> <span>Bloomfield</span> <span>Windsor</span> <span>Windsor Locks</span> <span>South Windsor</span> <span>Enfield</span> <span>Southington</span> <span>Bristol</span> <span>Plainville</span> <span>Canton</span> <span>Granby</span> <span>Suffield</span></p>
+          <p class="tnote">Not on the list? Call or <a href="sms:+18609222477">text (860) 922-2477</a> and we'll tell you straight away.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-label="Questions">
+  <div class="wrap">
+    <div class="left" data-rv="64"><span class="lbl">FAQ</span><h2 class="h2">Questions, answered</h2><p>The four things people ask most before they book.</p></div>
+    <ul class="acc" data-rv="64">
+      <li><button aria-expanded="false">Do you charge for estimates?<span class="pl"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button><div class="ans"><div><p>No. Estimates are free on every project, and you get the price before any work starts.</p></div></div></li>
+      <li><button aria-expanded="false">Are you licensed?<span class="pl"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button><div class="ans"><div><p>Yes. Benjamin holds Connecticut heating and cooling contractor licence S1-0406315 and home-improvement registration HIC 0665167.</p></div></div></li>
+      <li><button aria-expanded="false">Can I pay over time?<span class="pl"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button><div class="ans"><div><p>Yes. There are low monthly payments, and as an Energize CT and Smart-E participating contractor we can help you apply for those programs.</p></div></div></li>
+      <li><button aria-expanded="false">Can I book without calling?<span class="pl"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button><div class="ans"><div><p>Yes. Book online in about a minute and pick a two-hour window. If it's urgent, like no heat, calling is fastest: (860) 922-2477.</p></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta" aria-label="Book a visit">
+  <div class="wrap">
+    <div class="head" data-rv="64">
+      <h2>Book a visit in about a minute</h2>
+      <p class="sub">Tap the screen below to try Benjamin's booking demo. Rather not? Send a text instead.</p>
+      <a class="see" href="sms:+18609222477">Text us <span class="n">(860) 922-2477</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="demo-cap">Booking demo · sample openings</p>
+    <a class="bp" href="book/" id="bp" data-rise="40" aria-label="Open the booking demo">
+      <div>
+        <ol class="bp-steps"><li class="ok"><span>01</span>Service</li><li class="ok"><span>02</span>System</li><li class="on"><span>03</span>Time</li><li><span>04</span>Details</li><li><span>05</span>Review</li></ol>
+        <h4>When works for you?</h4>
+        <div class="bp-days" id="bpDays"></div>
+        <div class="bp-wins"><div class="off">8–10 AM</div><div class="sel">10 AM–12 PM</div><div>12–2 PM</div><div>2–4 PM</div></div>
+        <p class="bp-note">Two-hour arrival windows, Monday to Friday.</p>
+      </div>
+      <div class="bp-side">
+        <h5>Your visit</h5>
+        <dl><div><dt>Service</dt><dd>Tune-up</dd></div><div><dt>System</dt><dd>Furnace · Gas</dd></div><div><dt>Arrival</dt><dd id="bpWhen">10 AM–12 PM</dd></div><div><dt>Where</dt><dd>Not entered yet</dd></div></dl>
+        <span class="btn" aria-hidden="true"><span class="roll"><span>Continue</span><span>Continue</span></span></span>
+      </div>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="fwrap">
+      <div class="fbrand"><img src="../img/drospecta-logo-full-white.webp" alt="Benjamin Home Service LLC, Heating & Air Conditioning" loading="lazy"><p>Benjamin Home Service LLC · Heating &amp; air conditioning · Wethersfield, Connecticut</p></div>
+      <div class="fcols">
+        <div class="fcol"><h6>Pages</h6><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#financing">Financing</a><a href="#towns">Towns</a><a href="book/">Book online</a></div>
+        <div class="fcol"><h6>Contact</h6><a href="sms:+18609222477">(860) 922-2477, call or text</a><a href="mailto:benjaminhomeservice@gmail.com">benjaminhomeservice@gmail.com</a></div>
+        <div class="fcol"><h6>Licences</h6><span>CT S1-0406315</span><span>CT HIC 0665167</span><span>BBB A+</span></div>
+      </div>
+    </div>
+    <div class="fbot"><span>© 2026 Benjamin Home Service LLC</span><span>Demo website for review. Not yet live.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const isMobile=()=>innerWidth<810;
+/* ---------- spring solver (Framer-style physical spring, from the library rebuild) ---------- */
+function spring(o){
+  let x=o.from,v=0,last=null; const k=o.stiffness,c=o.damping,m=o.mass||1;
+  const start=performance.now()+(o.delay||0)*1000;
+  function tick(t){
+    if(t<start){requestAnimationFrame(tick);return}
+    if(last===null)last=t;
+    const dt=Math.min(.064,(t-last)/1000); last=t;
+    for(let i=0;i<8;i++){const h=dt/8; const a=(-k*(x-o.to)-c*v)/m; v+=a*h; x+=v*h;}
+    o.onUpdate(x);
+    if(Math.abs(x-o.to)<.0005&&Math.abs(v)<.001){o.onUpdate(o.to);o.done&&o.done();return}
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function appear(el,{x=0,y=0,rot=0,delay=0,s={stiffness:350,damping:100,mass:3}}){
+  el.style.opacity=.001;
+  el.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+  spring({from:0,to:1,...s,delay,onUpdate:p=>{
+    el.style.opacity=Math.min(1,Math.max(0,p));
+    el.style.transform=`translate(${x*(1-p)}px,${y*(1-p)}px) rotate(${rot*(1-p)}deg)`;
+  },done:()=>{el.style.transform='none'}});
+}
+/* ---------- HERO intro (measured Drospecta load stagger) ---------- */
+const BASE=.55;
+const intro={h1:[0,40,.1],p:[0,40,.3],cta:[0,40,.5],quote:[0,40,1.4],dash:[150,0,.85]};
+document.querySelectorAll('[data-intro]').forEach(el=>{
+  const [x,y,d]=intro[el.dataset.intro];
+  if(el.dataset.intro==='dash'&&isMobile()){el.style.opacity=1;return;}
+  el.style.opacity=.001; el.style.transform=`translate(${x}px,${y}px)`;
+  setTimeout(()=>appear(el,{x,y}),Math.max(0,(BASE+d)*1000-performance.now()));
+});
+/* ---------- in-view reveals (spring 150/30, y 64+8n) ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; io.unobserve(e.target);
+  const el=e.target, y=+el.dataset.rv||0, rot=+(el.dataset.rot||0), delay=Math.min(.5,+(el.dataset.delay||0));
+  appear(el,{y,rot,delay,s:{stiffness:150,damping:30,mass:1}});
+  if(el.id==='stats')countUp();
+}),{rootMargin:'0px 0px -60px 0px',threshold:0});
+document.querySelectorAll('[data-rv]').forEach(el=>{el.style.transform=`translateY(${+el.dataset.rv||0}px) rotate(${+(el.dataset.rot||0)}deg)`;io.observe(el)});
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(b=>{
+    const to=+b.dataset.count,t0=performance.now()+400,D=1300;
+    (function f(t){const p=Math.min(1,Math.max(0,(t-t0)/D));b.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+  });
+}
+/* ---------- shimmer + ticker only run while on screen ---------- */
+const vis=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting); if(e.target.id==='tick'){tickOn=e.isIntersecting; if(tickOn){lastT=performance.now();requestAnimationFrame(runTicker)}}}),{threshold:0});
+document.querySelectorAll('.shimmer').forEach(s=>vis.observe(s));
+/* brands ticker: plain wordmarks in text, 75px/s to the left (measured) */
+const words=['Buderus','Bosch','Honeywell Home','Ruud','Energize CT','Smart-E','BBB A+'];
+const lr=document.getElementById('logoRow');
+for(let r=0;r<4;r++)words.forEach(w=>{const li=document.createElement('li');li.textContent=w;if(r)li.setAttribute('aria-hidden','true');lr.appendChild(li)});
+let tickOn=false,off=0,lastT=performance.now();
+function runTicker(t){ if(!tickOn)return; const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  const size=lr.scrollWidth/4; off=(off-75*dt)%size; lr.style.transform=`translateX(${off.toFixed(2)}px)`; requestAnimationFrame(runTicker);}
+vis.observe(document.getElementById('tick'));
+/* ---------- booking panel dates (sample openings, Mon–Fri) ---------- */
+(function(){const box=document.getElementById('bpDays');const d=new Date();d.setHours(0,0,0,0);const out=[];
+  while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)out.push(new Date(d));}
+  out.forEach((x,i)=>{const el=document.createElement('div');if(i===1)el.className='sel';el.innerHTML=`${x.toLocaleDateString('en-US',{weekday:'short'})}<b>${x.getDate()}</b>${x.toLocaleDateString('en-US',{month:'short'})}`;box.appendChild(el)});
+  document.getElementById('bpWhen').textContent=out[1].toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', 10 AM–12 PM';})();
+/* ---------- FAQ ---------- */
+document.querySelectorAll('.acc button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement;const on=!li.classList.contains('open');li.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}));
+/* ---------- menu ---------- */
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
+burger.addEventListener('click',()=>{const on=!menu.classList.contains('on');menu.classList.toggle('on',on);nav.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);if(on)nav.classList.add('light');else frame(performance.now())});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('on');nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}));
+/* ---------- scroll-linked pieces: nav colour swap, sticky deck scale, in-view offsets, CTA rise.
+   One loop that runs only while the page is scrolling or a spring is still settling (idle = 0 frames). ---------- */
+const darks=[...document.querySelectorAll('.dark')];
+const slots=[...document.querySelectorAll('.slot')], st=slots.map(()=>({x:1,v:0}));
+const inview=[...document.querySelectorAll('[data-inview],[data-inview-m]')].map(el=>({el,x:null,v:0}));
+const bp=document.getElementById('bp'); const rise={x:null,v:0};
+const stack=document.getElementById('stack');
+function docTop(el){let t=0;while(el){t+=el.offsetTop;el=el.offsetParent}return t}
+let running=false,lastF=0,lastScroll=0;
+function kick(){lastScroll=performance.now(); if(!running){running=true;lastF=performance.now();requestAnimationFrame(frame)}}
+function step(o,target,k,c,m,dt){ if(o.x===null){o.x=target;o.v=0;return false}
+  for(let i=0;i<4;i++){const a=(-k*(o.x-target)-c*o.v)/m;o.v+=a*dt/4;o.x+=o.v*dt/4;}
+  if(Math.abs(o.x-target)<.002&&Math.abs(o.v)<.002){o.x=target;o.v=0;return false} return true;}
+function frame(t){
+  const dt=Math.min(.05,Math.max(.001,(t-lastF)/1000)); lastF=t;
+  const y=scrollY, vh=innerHeight, m=isMobile(); let busy=false;
+  /* nav: dark glass over navy sections, light glass elsewhere */
+  if(!menu.classList.contains('on')){const mid=m?28:36; nav.classList.toggle('light',!darks.some(s=>{const r=s.getBoundingClientRect();return r.top<=mid&&r.bottom>mid}));}
+  /* sticky deck: scale_i = 1 - .05*clamp((y-(top_{i+1}-.5vh))/pitch, 0, N-1-i), spring k422 c69 m2.3 */
+  let acc=docTop(stack); const gap=m?20:40; const tops=slots.map(s=>{const tt=acc;acc+=s.offsetHeight+gap;return tt});
+  slots.forEach((s,i)=>{let target=1;
+    if(i<slots.length-1){const pitch=tops[i+1]-tops[i];target=1-.05*Math.min(slots.length-1-i,Math.max(0,(y-(tops[i+1]-.5*vh))/pitch));}
+    if(st[i].x===null)st[i].x=1; busy=step(st[i],target,422,69,2.3,dt)||busy;
+    s.style.transform=st[i].x===1?'':`scale(${st[i].x.toFixed(5)})`;});
+  /* Framer "transform on in view": y = Y0*clamp((top-(vh-h))/h,0,1), spring k150 c37 */
+  inview.forEach(o=>{const raw=m?(o.el.dataset.inviewM??o.el.dataset.inview):o.el.dataset.inview;
+    if(raw===undefined){o.el.style.translate='';o.x=null;return;}
+    const Y0=+raw,h=o.el.offsetHeight,top=o.el.getBoundingClientRect().top-(o.x||0);
+    const target=window.__still?0:Y0*Math.min(1,Math.max(0,(top-(vh-h))/h));
+    busy=step(o,target,150,37,1,dt)||busy; o.el.style.translate=`0 ${o.x.toFixed(2)}px`;});
+  /* CTA booking panel rises 40 -> 0 as it scrolls in (scroll-linked) */
+  {const r=bp.getBoundingClientRect(),top=r.top-(rise.x||0);const target=window.__still?0:40*Math.min(1,Math.max(0,(top-(vh-r.height*.6))/(r.height*.6)));
+    busy=step(rise,target,150,37,1,dt)||busy; bp.style.translate=`0 ${rise.x.toFixed(2)}px`;}
+  if(busy||performance.now()-lastScroll<120) requestAnimationFrame(frame); else running=false;
+}
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',kick);
+addEventListener('load',kick);
+kick();
+})();
+</script>
+</body>
+</html>

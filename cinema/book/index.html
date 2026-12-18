@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a visit (demo) | Benjamin Home Service</title>
+<meta name="description" content="Book a heating or air-conditioning visit with Benjamin Home Service in about a minute. This is a demo: nothing is sent.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1d31">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,300..500&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cinema.css">
+<link rel="stylesheet" href="book.css">
+<style>
+body{background:var(--deep)}
+.hdr.solid .hact{opacity:1;visibility:visible}
+.bp{position:relative;min-height:100svh;padding:calc(var(--hdr) + 56px) 0 96px;color:var(--paper);overflow:hidden}
+.bp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.bp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,29,49,.72),rgba(15,29,49,.94) 60%,var(--deep))}
+.bp .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(280px,4fr) minmax(0,7fr);grid-template-areas:"intro form" "side form";gap:0 72px;align-items:start}
+.bp-intro{grid-area:intro;display:flex;flex-direction:column;gap:18px}
+.bp-back{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);color:rgba(245,241,234,.8);text-decoration:none;margin-bottom:10px}
+.bp-back:hover{color:#fff}
+.bp-back .i{width:16px;height:16px;color:var(--copper-l)}
+.bp .kick{color:var(--copper-l)}
+.bp h1{font-size:clamp(40px,4.4vw,64px);line-height:1;color:#fff}
+.bp-lede{font-size:18px;line-height:1.5;color:rgba(245,241,234,.82);max-width:26em}
+.bp-form{grid-area:form}
+.bp-form .bk-panel{box-shadow:0 30px 80px rgba(3,8,16,.45)}
+.bp-side{grid-area:side;margin-top:40px}
+.bp-side h2{font:700 15px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(245,241,234,.7)}
+.bp-sum{margin:12px 0 0}
+.bp-sum div{padding:12px 0;border-top:1px solid var(--rule-l)}
+.bp-sum dt{font:italic 400 15px/1.2 var(--serif);color:var(--copper-l)}
+.bp-sum dd{margin:4px 0 0;font:500 16px/1.4 var(--sans);color:#fff}
+.bp-trust{margin-top:26px;display:grid;gap:10px;font-size:15px;color:rgba(245,241,234,.82)}
+.bp-trust b{color:#fff}
+.bp-talk{margin-top:22px;font-size:16px;color:rgba(245,241,234,.82)}
+.bp-talk a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:4px}
+.bp-foot{position:relative;z-index:2;border-top:1px solid var(--rule-l);padding:24px 0 36px;font-size:14px;color:rgba(245,241,234,.6)}
+.bp-foot .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+@media (max-width:900px){
+  .bp .wrap{grid-template-columns:1fr;grid-template-areas:"intro" "form" "side"}
+  .bp-intro{margin-bottom:28px}
+}
+@media (max-width:760px){
+  .bp{padding-top:calc(var(--hdr) + 28px)}
+  .bp h1{font-size:38px}
+  .bp-lede{font-size:16.5px}
+  .bp-form .bk-panel{border-radius:12px}
+}
+</style>
+</head>
+<body>
+<header class="hdr solid" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../" aria-label="Benjamin Home Service, home"><img class="lg-c" src="../media/logo-c.png" alt="" width="953" height="340"><img class="lg-w" src="../media/logo-w.png" alt="Benjamin Home Service LLC" width="953" height="340"></a>
+    <nav class="hnav" aria-label="Main"><a href="../#services">Services</a><a href="../#reviews">Reviews</a><a href="../#cost">Cost</a><a href="../#area">Area</a></nav>
+    <div class="hact"><a class="tcall" href="tel:8609222477"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cl">Call 860-922-2477</span><span class="cs">Call</span></a></div>
+  </div>
+</header>
+<main>
+<section class="bp" aria-labelledby="bp-h">
+  <img class="bp-bg" src="../media/footer-street.webp" alt="" decoding="async">
+  <div class="wrap">
+    <div class="bp-intro">
+      <a class="bp-back" href="../"><svg class="i" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to home</a>
+      <p class="kick">Booking demo · nothing is sent</p>
+      <h1 id="bp-h">Book a visit in about a minute.</h1>
+      <p class="bp-lede">Five short steps: what’s wrong, your home, a time, your details, done. No app to install, no account.</p>
+    </div>
+    <div class="bp-form">
+      <div class="bk-mount" data-phone="860-922-2477" data-brand="Benjamin Home Service" data-windows='[["8–10 AM",8],["10 AM–12 PM",10],["12–2 PM",12],["2–4 PM",14],["4–6 PM",16]]' data-closed='[0,6]' data-towns='["Avon","Berlin","Bloomfield","Bristol","Broad Brook","Burlington","Canton","Canton Center","Collinsville","East Berlin","East Glastonbury","East Granby","East Hartford","East Hartland","East Windsor","Enfield","Farmington","Glastonbury","Granby","Hartford","Manchester","Marion","Marlborough","Milldale","New Britain","Newington","North Canton","North Granby","Plainville","Plantsville","Poquonock","Rocky Hill","Simsbury","South Glastonbury","South Windsor","Southington","Suffield","Tariffville","Unionville","Weatogue","West Granby","West Hartford","West Hartland","West Simsbury","West Suffield","Wethersfield","Windsor","Windsor Locks"]'></div>
+      <noscript><p>The booking form needs JavaScript. Call or text 860-922-2477.</p></noscript>
+    </div>
+    <aside class="bp-side" aria-labelledby="bp-sum-h">
+      <h2 id="bp-sum-h">Your visit</h2>
+      <dl class="bp-sum"><div><dt>Service</dt><dd data-sum="need">Not chosen yet</dd></div><div><dt>System</dt><dd data-sum="system">Not chosen yet</dd></div><div><dt>Arrival</dt><dd data-sum="time">Not chosen yet</dd></div><div><dt>Where</dt><dd data-sum="where">Not entered yet</dd></div></dl>
+      <div class="bp-trust"><p><b>5.0 on Google</b> · 71 reviews</p><p><b>Free estimates</b> on every project</p><p><b>CT licensed</b> · HTG.0406315-S1</p></div>
+      <p class="bp-talk">Rather talk? Call or text <a href="sms:+18609222477">860-922-2477</a></p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="bp-foot"><div class="wrap"><span>© 2026 Benjamin Home Service LLC · Wethersfield, CT</span><span>Booking demo for review. Nothing is sent; openings are sample data.</span></div></footer>
+<script src="book.js"></script>
+</body>
+</html>
