@@ -1,0 +1,88 @@
+/* "Ask Benjamin": the chat button and panel (built by assist.js), in the site's own look (site.css tokens).
+   Sentient Light heading, BDO Grotesk text, Geist Mono labels; cream, navy, teal, copper; 4px radius on the panel,
+   10px on the field; the only pills are buttons. The panel is frosted, not a boxed card: answers sit on the frost
+   behind a copper rule, like every section of the site. Icons are the Flow icons (media/icons); nothing is drawn.
+   Layers: button 45 (under the phone bar 50, the menu 55 and the header 60); panel 52 on desktop (under the menu and
+   header), 70 on phones where it fills the screen and carries its own Call and Book.
+   No animation at rest: the only loop is the three dots, and they exist only while an answer is loading. */
+.assist{--assist-lift:0px}
+
+/* ---------- the floating button: a frosted pill, quieter than Call and Book ---------- */
+.assist-fab{position:fixed;right:24px;bottom:24px;z-index:45;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 8px;border:0;border-radius:45px;cursor:pointer;
+  background:rgba(246,239,228,.8);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);color:var(--deep);
+  font:500 15px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;box-shadow:0 0 0 1px var(--rule),0 12px 30px rgba(15,29,49,.2);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(0,calc(14px - var(--assist-lift)));
+  transition:opacity .35s,visibility .35s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.assist-fab.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,calc(0px - var(--assist-lift)))}
+.assist-fab:hover{background:rgba(251,247,240,.96)}
+.assist.open .assist-fab,.menu-open .assist-fab{opacity:0;visibility:hidden;pointer-events:none}
+.assist-ico{display:block;flex:none;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--rule)}
+.assist-ico img{display:block;width:100%;height:100%;border-radius:50%}
+
+/* ---------- the panel ---------- */
+.assist-panel{position:fixed;right:24px;bottom:24px;z-index:52;width:400px;max-width:calc(100vw - 32px);height:min(640px,calc(100vh - var(--hdr) - 44px));display:flex;flex-direction:column;overflow:hidden;
+  border-radius:var(--r);background:rgba(246,239,228,.88);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);color:var(--ink);
+  box-shadow:0 0 0 1px var(--rule),0 30px 70px rgba(15,29,49,.3);font:400 16px/1.5 var(--sans);letter-spacing:-.01em}
+.assist-panel[hidden]{display:none}
+.assist-panel:focus{outline:0}
+.assist-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 12px 16px 22px;box-shadow:0 1px 0 var(--rule)}
+.assist-tag{display:flex;align-items:center;gap:10px;margin:0;font:400 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.assist-tag::before{content:'';width:6px;height:6px;background:var(--copper);flex:none}
+.assist-hd h2{margin:6px 0 0;font:300 30px/1.1 var(--serif);letter-spacing:-.045em;color:var(--navy)}
+.assist-x{flex:none;min-width:64px;min-height:44px;padding:0 10px;border:0;background:none;cursor:pointer;font:400 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule-c)}
+.assist-x:hover{text-decoration-color:currentColor}
+
+.assist-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;padding:20px 22px 12px}
+.assist-log .am{max-width:92%;overflow-wrap:anywhere}
+.assist-log .am p{margin:0}
+.assist-log .am p + p,.assist-log .am ul,.assist-log .am ol{margin-top:8px}
+.assist-log .am ul,.assist-log .am ol{margin-bottom:0;padding-left:18px;list-style:revert}
+.assist-log .am li + li{margin-top:4px}
+.assist-log .am b{font-weight:600}
+.assist-log .am.bot{align-self:flex-start;padding-left:14px;border-left:1px solid var(--rule-c)}
+.assist-log .am.user{align-self:flex-end;max-width:84%;padding:9px 14px;border-radius:var(--r);background:rgba(33,58,93,.1);color:var(--navy)}
+.assist-log .am a{color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--copper)}
+.assist-log .am a[href^="tel:"]{white-space:nowrap}
+.assist-log .dots{display:inline-flex;gap:5px;padding:8px 0}
+.assist-log .dots i{width:6px;height:6px;border-radius:50%;background:var(--copper);opacity:.3;animation:assist-dot 1s 30 steps(6,end)}
+.assist-log .dots i:nth-child(2){animation-delay:.16s}.assist-log .dots i:nth-child(3){animation-delay:.32s}
+@keyframes assist-dot{0%,100%{opacity:.3}40%{opacity:1}}
+
+/* suggested questions: ruled rows, like the site's lists */
+.assist-chips{display:grid;padding:0 22px 10px}
+.assist-chips[hidden]{display:none}
+.assist-chips button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:0;border:0;border-top:1px solid var(--rule);background:none;cursor:pointer;text-align:left;font:400 15px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.assist-chips button::after{content:'→';color:var(--copper);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.assist-chips button:hover::after{transform:translate(4px,0)}
+
+/* the question field: 16px so iPhones never zoom the page */
+.assist-form{display:flex;align-items:flex-end;gap:8px;margin:0 16px;padding:5px 5px 5px 14px;border-radius:10px;background:rgba(251,247,240,.92);box-shadow:0 0 0 1px var(--rule);transition:box-shadow .3s}
+.assist-form:focus-within{box-shadow:0 0 0 1.5px var(--teal-d)}
+.assist-form textarea{flex:1;min-width:0;max-height:120px;margin:0;padding:10px 0;border:0;outline:0;resize:none;background:none;font:400 16px/22px var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.assist-form textarea::placeholder{color:var(--mute);opacity:1}
+.assist-form button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:45px;cursor:pointer;background:var(--teal);color:var(--deep);font:500 14px/1 var(--sans);transition:background-color .3s,opacity .3s}
+.assist-form button:hover{background:#3fc7cb}
+.assist-form.busy button{opacity:.4;pointer-events:none}
+
+/* Call and Book: the same two pills as the site's phone bar */
+.assist-acts{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;padding:12px 16px 16px}
+.assist-acts a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border-radius:45px;font:500 15px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;color:var(--deep);transition:background-color .3s}
+.assist-acts .call{box-shadow:inset 0 0 0 1px var(--navy)}
+.assist-acts .call:hover{background:rgba(33,58,93,.08)}
+.assist-acts .book{background:var(--teal)}
+.assist-acts .book:hover{background:#3fc7cb}
+.assist-acts .assist-ico{width:28px;height:28px;box-shadow:none}
+
+/* ---------- phones and upright tablets (the site's own breakpoint) ---------- */
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){
+  .assist-fab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:48px;padding:0 18px 0 6px;font-size:14.5px}
+  .assist-panel{inset:0 0 auto 0;width:auto;max-width:none;height:100vh;height:100dvh;border-radius:0;z-index:70;background:rgba(246,239,228,.985);box-shadow:none} /* nearly solid: on a full screen the words must read even where a browser skips the blur */
+  .assist-hd{padding:calc(14px + env(safe-area-inset-top)) 8px 14px 18px}
+  .assist-hd h2{font-size:28px}
+  .assist-log{padding:18px 18px 10px}
+  .assist-chips{padding:0 18px 8px}
+  .assist-form{margin:0 12px}
+  .assist-acts{padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+  body.assist-on{overflow:hidden}
+}
+@media print{.assist{display:none}}

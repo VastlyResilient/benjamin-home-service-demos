@@ -1,0 +1,8 @@
+# TEST COPY: every crawler is kept out, and each page also carries <meta name="robots" content="noindex">.
+# (On the GitHub Pages test link this file sits in a sub-folder, where crawlers do not read it; the noindex line is what counts there.)
+# At launch on the real domain, run from site/:
+#   SITE_URL=https://<the real domain>/ LIVE=1 python3 -I tools/finish_pages.py
+# That rewrites this file to "Allow: /" with a Sitemap line, and every canonical, og: and sitemap address to the real domain.
+# The noindex line in each page is removed by the page builders, not by that script.
+User-agent: *
+Disallow: /

@@ -1,0 +1,1 @@
+window.BHS_SP={"icons":["furnace","hpindoor","dryervent","envelope","house","clock"],"standins":{},"real":["furnace-filter","furnace-register","heatpump-indoor","ac-cool-room","waterheater-tap","tuneup-dryer-vent","tuneup-autumn"],"films":{"heatpump":96},"parts_box":[0.2699,0.1,0.9699,0.9595],"parts_size":[1500,1036]};

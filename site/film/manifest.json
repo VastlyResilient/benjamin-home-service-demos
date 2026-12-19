@@ -1,0 +1,23 @@
+{
+ "home": {
+  "n": 56,
+  "d": "home-d/",
+  "m": "home-m/",
+  "placeholder": true,
+  "note": "Existing frames of mockups/boiler-room/film: 000-029, a 14-frame baked wipe from 029 to 100, then 100-111. No cover-off frames. Replace with the Omni film when approved: same folder names, update n."
+ },
+ "boiler": {
+  "n": 76,
+  "d": "boiler-d/",
+  "m": "boiler-m/",
+  "placeholder": true,
+  "note": "Frames 000-075 of mockups/boiler-room/film (closed, cover off, push in)."
+ },
+ "homeRecut": {
+  "n": 72,
+  "d": "home-recut-d/",
+  "m": "home-recut-m/",
+  "placeholder": true,
+  "note": "Optional branded re-cut from hero-boiler.jpg and hero-warm.jpg; preview with ?film=recut."
+ }
+}
