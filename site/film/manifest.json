@@ -13,11 +13,18 @@
   "placeholder": true,
   "note": "Frames 000-075 of mockups/boiler-room/film (closed, cover off, push in)."
  },
+ "house": {
+  "n": 96,
+  "d": "house-d/",
+  "m": "house-m/",
+  "placeholder": true,
+  "note": "Round 5 home page, second chapter: frames 000-095 of mockups/cinema/film (the house, then the warm room)."
+ },
  "homeRecut": {
   "n": 72,
   "d": "home-recut-d/",
   "m": "home-recut-m/",
   "placeholder": true,
-  "note": "Optional branded re-cut from hero-boiler.jpg and hero-warm.jpg; preview with ?film=recut."
+  "note": "Default home film: branded re-cut from hero-boiler.jpg and hero-warm.jpg. ?film=old shows the earlier frames."
  }
 }

@@ -1,21 +1,22 @@
-/* Benjamin Home Service: the three menu pages (Specials & Financing, Reviews / About, Contact).
+/* Benjamin Home Service: the three menu pages (Specials & Financing, Reviews / About, Contact). Round 5: the Reel look.
    Loaded after media/media.js, media/mn-media.js and site.js. Everything here is a small, user-led interaction with a job:
    - Specials:  "what do you need?" points to the way to pay worth asking about, and to the right booking link;
-   - Reviews:   three featured visits pick their picture; the full feed filters by kind of work; the work photos show their captions;
+   - Reviews:   the full feed filters by kind of work and brings that kind's picture; the work photos show their captions;
    - Contact:   pick your town and the Flow pin moves to it on the service-area map.
    Motion rules as in site.js: nothing runs at rest, no infinite animation, everything also runs with Reduce Motion on. */
 (() => {
   'use strict';
   const B = window.BHS; if (!B) return;
-  const { $, $$ } = B, R = B.ROOT, MN = window.BHS_MN || { icons: [], towns: {} };
+  const { $, $$ } = B, R = B.ROOT, MN = window.BHS_MN || { towns: {} };
   const mqPhone = matchMedia('(max-width:900px), (orientation:portrait) and (max-width:1100px)');
   const rise = (el, delay = 0, dy = 12) => el.animate([{ opacity: 0, transform: `translate(0,${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: 520, delay, easing: B.EASE, fill: 'backwards' });
 
-  /* ---------- the three extra Flow icons (envelope, house, clock): the real cell when it exists, else its stand-in ---------- */
-  $$('.ico[data-mn]').forEach((el) => { const id = el.dataset.mn; el.setAttribute('aria-hidden', 'true');
-    if (MN.icons && MN.icons.includes(id)) { const im = new Image(); im.width = 112; im.height = 112; im.alt = ''; im.decoding = 'async'; im.src = `${R}media/mn-ico-${id}.webp`; el.appendChild(im); }
-    else { el.dataset.ico = el.dataset.alt || 'pin'; } });
-  B.hydrate();
+  /* A block's entrance moves its Call link and form button a few pixels after the scroll that placed the "Ask Benjamin" button, so
+     the button could come to rest just over one of them. While an entrance runs and once it has settled, the page says "scroll" a few times and the
+     button (assist.js) and the header (site.js) check their places again. Nothing runs at rest. */
+  if (window.MutationObserver) { const again = () => [200, 450, 700, 1000, 1400].forEach((ms) => setTimeout(() => dispatchEvent(new Event('scroll')), ms));   /* while the entrance runs, and once it has settled */
+    const mo = new MutationObserver((ms) => { if (ms.some((m) => m.target.classList.contains('in'))) again(); });
+    $$('[data-group]').forEach((g) => mo.observe(g, { attributes: true, attributeFilter: ['class'] })); }
 
   /* ================= Specials: what do you need? ================= */
   const pick = $('.pick');
@@ -33,20 +34,13 @@
       txt.textContent = m.t; go.textContent = m.b; go.href = `${R}book/?${m.q}`; out.hidden = false; rise(out); }));
   }
 
-  /* ================= Reviews: three featured visits; the one you point at (phones: the one passing) brings its picture ================= */
-  const st = $('.st');
-  if (st) {
-    const rows = $$('.st-it', st), pics = $$('.svc-bgs picture', st), cap = $('.svc-cap', st); let cur = 0;
-    const show = (i) => { if (i < 0 || i === cur) return; cur = i; rows.forEach((a, k) => a.classList.toggle('on', k === i)); pics.forEach((x, k) => x.classList.toggle('on', k === i)); cap.textContent = rows[i].dataset.cap || ''; };
-    cap.textContent = rows[0].dataset.cap || '';
-    rows.forEach((a, i) => { a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); }); a.addEventListener('focus', () => show(i)); a.addEventListener('click', () => show(i)); });
-    B.spy(rows, (i) => { if (mqPhone.matches) show(i); }, 0.7);
-  }
-
   /* ================= Reviews: the full feed, filtered by kind of work; eight at a time until asked for all ================= */
   const feed = $('#feed');
   if (feed) {
     const items = $$(':scope > li', feed), btns = $$('.fd-pick button'), more = $('#feed-more'), stat = $('#feed-stat'), FIRST = 8; let kind = 'all', open = false;
+    /* the picture beside the feed follows the kind of work (their own job photo where one exists, with its true caption) */
+    const pics = B.$$('.fd-ph img'), pcap = B.$('.fd-cap');
+    const picture = (k) => { pics.forEach((im) => { const on = im.dataset.kind === k; im.classList.toggle('on', on); if (on && pcap) pcap.textContent = im.dataset.cap || ''; }); };
     /* long reviews open on their first sentences; the rest is one tap away (nothing is cut: every word is in the page) */
     items.forEach((li) => { const q = $('q', li), h = q.innerHTML; if (h.length < 330) return; let cut = -1; const re = /[.!?]["”)]?(\s+|<br>)/g; let m;
       while ((m = re.exec(h))) { const at = m.index + m[0].length; if (at > 250) break; if (at >= 90) cut = at; }
@@ -60,7 +54,7 @@
       more.hidden = n <= FIRST; more.textContent = open ? 'Show fewer' : `Show all ${n} reviews`; more.setAttribute('aria-expanded', String(open));
       stat.textContent = `Showing ${Math.min(n, open ? n : FIRST)} of ${n}`;
       if (anim) fresh.slice(0, 12).forEach((li, i) => rise(li, i * 45, 10)); };
-    btns.forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; open = false; btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); items.forEach((li) => { li.hidden = true; }); apply(true);
+    btns.forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; open = false; picture(kind); btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); items.forEach((li) => { li.hidden = true; }); apply(true);
       if (mqPhone.matches) { const y = feed.getBoundingClientRect().top; if (y < 0 || y > innerHeight * 0.7) feed.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }));
     more.addEventListener('click', () => { open = !open; apply(true); if (!open) $('.fd-main').scrollIntoView({ block: 'start' }); B.kick(); });
     apply(false);

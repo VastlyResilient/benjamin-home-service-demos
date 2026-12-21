@@ -2,7 +2,8 @@
    What this adds:
    - the map's own sequence, once, when it is reached: the picture settles, the county lights up, the markers arrive one
      by one from Wethersfield outward (Web Animations with a start and an end; nothing loops, nothing runs at rest);
-   - index: a type-to-find box over the 48 towns, and pointing at a name (or a marker) shows where it is;
+   - index: the answer box (type a town: the answer, its marker and its page), and pointing at a name (or a marker)
+     shows where it is;
    - town page: pointing at a nearby town lights its marker; the form's thank-you names the town.
    Motion rules as in site.js: native scroll, timed sequences, runs with Reduce Motion on, 2D transforms only. */
 (() => {
@@ -46,19 +47,28 @@
     return { hold(set) { held = set; show(held); } };
   };
 
-  /* ---------- index: find your town ---------- */
-  const find = $('.amap-find');
-  if (find) {
-    const links = $$('.towns a', find), W = wire($('.amap-pin'), links), q = $('#town-q'), n = $('.finder-n', find), none = $('.finder-none', find);
-    const norm = (s) => s.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
-    let hits = links;
-    const run = () => { const k = norm(q.value);
-      hits = links.filter((a) => { const hit = !k || a.dataset.k.includes(k) || a.dataset.k.replace(/ /g, '').includes(k.replace(/ /g, '')); a.hidden = !hit; return hit; });
-      none.hidden = hits.length > 0;
-      n.textContent = !k ? '48 towns, A to Z' : hits.length === 1 ? '1 town. Press Enter to open it.' : hits.length ? `${hits.length} towns` : 'No match';
-      if (W) W.hold(k && hits.length ? new Set(hits.map((a) => a.dataset.t)) : null); };
+  /* ---------- index: the answer first. Type a town: the answer sits under the box, its marker lights on the map, the A to Z
+     list marks it, and Enter (or the link) opens that town's page. ---------- */
+  const q = $('#town-q');
+  if (q) {
+    const list = $('.amap .towns'), links = $$('a', list), W = wire($('.amap-pin'), links), ans = $('.finder-a'), rest = ans.dataset.rest || ans.textContent;
+    const norm = (s) => s.toLowerCase().replace(/[^a-z]+/g, ' ').trim(), tel = (B.$('a[href^="tel:"]') || {}).href || 'tel:8609222477';
+    const say = (parts) => { ans.replaceChildren(...parts.map((x) => { if (typeof x === 'string') return d.createTextNode(x); const el = d.createElement(x.href ? 'a' : 'b'); if (x.href) el.href = x.href; el.textContent = x.t; return el; })); };
+    let hits = [], pick = null;
+    const run = () => { const k = norm(q.value), kk = k.replace(/ /g, '');
+      hits = !k ? [] : links.filter((a) => a.dataset.k.includes(k) || a.dataset.k.replace(/ /g, '').includes(kk));
+      hits.sort((a, c) => (c.dataset.k.startsWith(k) - a.dataset.k.startsWith(k)));           /* names that start with the letters first */
+      pick = hits.find((a) => a.dataset.k === k) || (hits.length === 1 ? hits[0] : null);       /* the town Enter opens: an exact name, or the only match */
+      links.forEach((a) => a.classList.toggle('hit', hits.includes(a))); list.classList.toggle('picked', hits.length > 0);
+      ans.dataset.n = hits.length;
+      if (!k) say([rest]);
+      else if (!hits.length) say(['No town by that name on our list. We cover all of Hartford County, so ', { t: 'call and ask', href: tel }, '.']);
+      else if (pick && hits.length === 1) say(['Yes, we come to ', { t: pick.textContent }, '. ', { t: 'Open its page', href: pick.href }]);
+      else if (hits.length <= 5) { const parts = ['Yes: ']; hits.forEach((a, i) => { if (i) parts.push(' · '); parts.push({ t: a.textContent, href: a.href }); }); say(parts); }
+      else say([{ t: hits.length + ' towns' }, ' match. Keep typing.']);
+      if (W) W.hold(hits.length ? new Set(hits.map((a) => a.dataset.t)) : null); };
     q.addEventListener('input', run);
-    q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && q.value.trim() && hits.length === 1) { e.preventDefault(); location.href = hits[0].href; } if (e.key === 'Escape' && q.value) { q.value = ''; run(); } });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && pick) { e.preventDefault(); location.href = pick.href; } if (e.key === 'Escape' && q.value) { q.value = ''; run(); } });
     q.addEventListener('search', run);
     addEventListener('pageshow', () => { if (q.value) run(); });   /* coming back from a town page with letters still in the box */
   }

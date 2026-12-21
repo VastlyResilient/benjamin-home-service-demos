@@ -1,6 +1,6 @@
 /* Benjamin Home Service: shared site runtime (every page loads media/media.js, then this file).
    What it gives a page (see SYSTEM.md):
-   - header, menu overlay, footer and the phone Call / Book bar, written into <div data-bhs="header|footer">;
+   - header (round 5: the Reel's glass pills), menu overlay, footer and the phone Call / Book bar, written into <div data-bhs="header|footer">;
    - the 3-field form (<div data-bhs="form">): checks, a thank-you by name, and the hand-off to /book (nothing is sent);
    - Flow icons (<i class="ico" data-ico="boiler">) and optional pictures (<img data-opt="review-tankless" data-src="…">):
      shown only when tools/make_media.py has made them, otherwise a clean empty slot;
@@ -35,41 +35,49 @@
 
   /* ---------- header, menu, footer, phone bar ---------- */
   const NAV = [['Services', '', SERVICES.map(([s, n]) => [n, `services/${s}/`])], ['Service Areas', 'areas/'], ['Specials & Financing', 'specials-financing/'], ['Reviews / About', 'reviews-about/']];
-  const logo = (white) => `<img src="${ROOT}media/logo-${white ? 'white' : 'color'}.png" alt="Benjamin Home Service LLC, heating and air conditioning" width="572" height="208">`;
+  const logo = (white, small) => `<img src="${ROOT}media/logo-${white ? (small ? 'white-s' : 'white') : 'color'}.png" alt="Benjamin Home Service LLC, heating and air conditioning" width="${small ? 286 : 572}" height="${small ? 104 : 208}">`;
+  const PHONE_SVG = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  /* Round 5: the Reel's glass pills. Logo pill; nav pill (live dot, then the round 4 labels in their order); menu button;
+     phone pill and Book Now once the first screen's own pair has gone (data-act-after). */
   const buildChrome = () => {
     const hm = $('[data-bhs="header"]');
     if (hm) {
       const tone = hm.dataset.tone || 'light';
-      hm.outerHTML = `<header class="hdr" id="hdr" data-top="${tone}">
-  <a class="hdr-logo" href="${ROOT}" aria-label="Benjamin Home Service, home"><span class="lg-c">${logo(false)}</span><span class="lg-w">${logo(true)}</span></a>
-  <nav class="hdr-nav" aria-label="Main">${NAV.map(([n, h, sub]) => sub
+      hm.outerHTML = `<header class="hdr" id="hdr" data-top="${tone}" data-tone="${tone}">
+  <a class="pill hdr-logo" href="${ROOT}" aria-label="Benjamin Home Service, home">${logo(true, true)}</a>
+  <div class="hdr-r">
+    <nav class="pill hdr-nav" aria-label="Main"><span class="live" data-live><span data-live-txt>Open 6:00 a.m. to 9:30 p.m.</span></span>${NAV.map(([n, h, sub]) => sub
     ? `<div class="has-sub"><button type="button" aria-haspopup="true" aria-expanded="false">${n}</button><div class="sub">${sub.map(([sn, sh]) => `<a href="${ROOT}${sh}">${sn}</a>`).join('')}</div></div>`
-    : `<a href="${ROOT}${h}">${n}</a>`).join('')}</nav>
-  <div class="hdr-act" aria-hidden="true"><a class="hdr-tel" href="tel:${TEL}" tabindex="-1">${TELTXT}</a><a class="btn btn-solid btn-s" href="${ROOT}book/" tabindex="-1">Book Now</a></div>
-  <button class="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+    : `<a href="${ROOT}${h}">${n.replace('&', '&amp;')}</a>`).join('')}</nav>
+    <button class="pill menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 9H21.75V10.5H7.5V9Z"/><path d="M2.25 13.5H21.75V15H2.25V13.5Z"/></svg></button>
+    <div class="hdr-act" aria-hidden="true"><a class="pill hdr-tel" href="tel:${TEL}" tabindex="-1" aria-label="Call ${TELTXT}">${PHONE_SVG}<span>${TELTXT}</span></a><a class="btn btn-solid btn-s" href="${ROOT}book/" tabindex="-1">Book Now</a></div>
+  </div>
 </header>
-<div class="menu" id="menu" hidden>
-  <img class="menu-bg" src="${ROOT}media/footer.webp" alt="" width="2000" height="1125" loading="lazy" decoding="async">
-  <nav class="menu-in" aria-label="Menu">
-    <ul class="menu-list">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <img class="menu-bg" src="${ROOT}media/navy.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+  <div class="menu-in">
+    <div class="menu-top">${logo(true, true)}<button class="pill menu-x" type="button">Close</button></div>
+    <nav aria-label="Menu"><ul class="menu-list">
       <li><span class="menu-h">Services</span><div class="menu-sub">${SERVICES.map(([s, n]) => `<a href="${ROOT}services/${s}/">${n}</a>`).join('')}</div></li>
-      <li><a class="menu-h" href="${ROOT}areas/">Service Areas</a></li>
-      <li><a class="menu-h" href="${ROOT}specials-financing/">Specials &amp; Financing</a></li>
-      <li><a class="menu-h" href="${ROOT}reviews-about/">Reviews / About</a></li>
-      <li><a class="menu-h" href="${ROOT}contact/">Contact</a></li>
-    </ul>
-    <div class="menu-foot"><a class="btn btn-solid" href="${ROOT}book/">Book Now</a><a class="btn btn-line" href="tel:${TEL}">Call ${TELTXT}</a><p class="live" data-live><span data-live-txt>Open 6:00 a.m. to 9:30 p.m.</span></p></div>
-  </nav>
+      <li><a class="menu-h" href="${ROOT}areas/"><span class="n">02</span>Service Areas</a></li>
+      <li><a class="menu-h" href="${ROOT}specials-financing/"><span class="n">03</span>Specials &amp; Financing</a></li>
+      <li><a class="menu-h" href="${ROOT}reviews-about/"><span class="n">04</span>Reviews / About</a></li>
+      <li><a class="menu-h" href="${ROOT}contact/"><span class="n">05</span>Contact</a></li>
+    </ul></nav>
+    <div class="menu-foot"><a class="btn btn-solid" href="${ROOT}book/">Book Now</a><a class="btn btn-line" href="tel:${TEL}">${PHONE_SVG}Call ${TELTXT}</a><p class="live" data-live><span data-live-txt>Open 6:00 a.m. to 9:30 p.m.</span></p></div>
+  </div>
 </div>`;
     }
     const fm = $('[data-bhs="footer"]');
-    if (fm) fm.outerHTML = `<footer class="ft" data-tone="dark">
+    if (fm) fm.outerHTML = `<footer class="ft" data-tone="dark" data-hide-bar>
   <img class="ft-bg" src="${ROOT}media/footer.webp" alt="" width="2000" height="1125" loading="lazy" decoding="async">
   <div class="wrap">
-    <div class="ft-top"><p class="ft-line">Benjamin Home Service LLC</p><div class="ft-cta"><a class="ft-tel" href="tel:${TEL}">${TELTXT}</a><a class="btn btn-cream" href="${ROOT}book/">Book Now</a></div></div>
+    <p class="tag">Heating &amp; cooling · Wethersfield, CT</p>
+    <p class="ft-name">Benjamin Home Service</p>
+    <div class="ft-cta"><a class="btn btn-line ft-tel" href="tel:${TEL}">${PHONE_SVG}Call ${TELTXT}</a><a class="btn btn-solid" href="${ROOT}book/">Book Now</a><p class="live" data-live><span data-live-txt></span></p></div>
     <div class="ft-grid">
       <div class="ft-id"><a class="ft-logo" href="${ROOT}" aria-label="Benjamin Home Service, home">${logo(true)}</a>
-        <p>Wethersfield, CT 06109</p><p>Calls answered 6:00 a.m. to 9:30 p.m.</p><p class="live" data-live><span data-live-txt></span></p>
+        <p><b>Benjamin Home Service LLC</b></p><p>Wethersfield, CT 06109</p><p>Calls answered 6:00 a.m. to 9:30 p.m.</p>
         <p><a href="mailto:benjaminhomeservice@gmail.com">benjaminhomeservice@gmail.com</a></p></div>
       <nav aria-label="Services"><p class="tag">Services</p>${SERVICES.map(([s, n]) => `<a href="${ROOT}services/${s}/">${n}</a>`).join('')}<a href="${ROOT}services/tune-ups/#thermostats">Thermostats</a><a href="${ROOT}services/tune-ups/#dryer-vents">Dryer vent cleaning</a></nav>
       <nav aria-label="Service areas"><p class="tag">Service areas</p><a href="${ROOT}areas/">All of Hartford County</a>${['Wethersfield', 'Hartford', 'West Hartford', 'Newington', 'Rocky Hill', 'Glastonbury', 'Farmington'].map((t) => `<a href="${ROOT}areas/${slug(t)}/">${t}</a>`).join('')}<a href="${ROOT}areas/">All 48 towns</a></nav>
@@ -77,21 +85,23 @@
     </div>
     <div class="ft-base"><p>CT heating and cooling contractor HTG.0406315-S1 · Home improvement contractor HIC.0665167</p><p>© 2026 Benjamin Home Service LLC. Preview site: forms and booking send nothing yet.</p></div>
   </div>
-  <p class="ft-word" aria-hidden="true">Benjamin</p>
 </footer>`;
     if (!$('.bar') && !d.body.hasAttribute('data-no-bar')) { const b = d.createElement('div'); b.className = 'bar'; b.setAttribute('aria-hidden', 'true');
-      b.innerHTML = `<a class="bar-call" href="tel:${TEL}" tabindex="-1">${icon('phone')}<span>Call</span></a><a class="bar-book" href="${ROOT}book/" tabindex="-1">${icon('calendar')}<span>Book</span></a>`; d.body.appendChild(b); }
+      b.innerHTML = `<a class="bar-call" href="tel:${TEL}" tabindex="-1">${PHONE_SVG}<span>Call</span></a><a class="bar-book" href="${ROOT}book/" tabindex="-1"><span>Book</span></a>`; d.body.appendChild(b); }
   };
 
-  /* ---------- menu ---------- */
-  const wireMenu = () => { const menu = $('#menu'), mb = $('.menu-b'); if (!menu || !mb) return;
-    const set = (on) => { menu.hidden = !on; mb.setAttribute('aria-expanded', String(on)); H.classList.toggle('menu-open', on);
-      if (on) { $$('.menu-list > li, .menu-foot', menu).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translate(0,14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 60 + i * 60, easing: EASE, fill: 'backwards' })); } };
-    mb.addEventListener('click', () => set(menu.hidden));
+  /* ---------- menu (its own top row with Close; it sits above every layer) ---------- */
+  let setMenu = () => {};
+  const wireMenu = () => { const menu = $('#menu'), mb = $('.menu-b'); if (!menu || !mb) return; const mx = $('.menu-x', menu);
+    const set = (on) => { if (menu.hidden === !on) return; menu.hidden = !on; mb.setAttribute('aria-expanded', String(on)); H.classList.toggle('menu-open', on);
+      if (on) { $$('.menu-list > li, .menu-foot', menu).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translate(0,14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 60 + i * 60, easing: EASE, fill: 'backwards' })); mx.focus({ preventScroll: true }); }
+      else mb.focus({ preventScroll: true }); };
+    setMenu = set;
+    mb.addEventListener('click', () => set(menu.hidden)); mx.addEventListener('click', () => set(false));
     $$('.has-sub').forEach((hs) => { const bt = $('button', hs), sw = (on) => { hs.classList.toggle('open', on); bt.setAttribute('aria-expanded', String(on)); };
       bt.addEventListener('click', () => sw(!hs.classList.contains('open'))); hs.addEventListener('mouseleave', () => sw(false)); hs.addEventListener('focusout', (e) => { if (!hs.contains(e.relatedTarget)) sw(false); }); });
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); mb.focus(); } }); };
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) { menu.hidden = true; mb.setAttribute('aria-expanded', 'false'); H.classList.remove('menu-open'); } });
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) set(false); }); };
 
   /* ---------- live open line (America/New_York; 6:00 am to 9:30 pm; days are not published, so "today") ---------- */
   const live = () => { let t;
@@ -154,7 +164,7 @@
         return m.s2; } }; })();
 
   /* ---------- timed reveal groups: reaching the group starts a clock; scrolling back above it rewinds so it replays.
-     data-ri kinds: ''  fade up · 'rule' fade up, then its .rule draws · 'img' the picture settles (scale 1.05 -> 1) · 'pop' icons
+     data-ri kinds: ''  fade up (and its .rule, if it has one, draws) · 'emerge' the Reel's mark and title · 'img' the picture settles (scale 1.05 -> 1) · 'pop' icons
      data-count="5.0" on any element inside counts up over 1.6 s when its group plays (resets when it rewinds). ---------- */
   const groups = [];
   const mkGroup = (el, o = {}) => { if (!el || el.__g) return el && el.__g; const g = Object.assign({ el, items: $$('[data-ri]', el).filter((x) => x.closest('[data-group]') === el), step: +(el.dataset.step || 0.09), on: false, auto: el.dataset.group !== 'manual', at: +(el.dataset.at || 0.86) }, o); el.__g = g; groups.push(g); return g; };
@@ -163,7 +173,9 @@
     const tick = (ts) => { if (el.__cg !== t0) return; const k = clamp((ts - t0) / 1600), e = 1 - Math.pow(1 - k, 3); const v = (end * e).toFixed(dec); if (el.textContent !== v) el.textContent = v; if (k < 1) requestAnimationFrame(tick); }; el.__cg = t0; requestAnimationFrame(tick); };
   const play = (g, base = 0) => { if (!g || g.on) return; g.on = true; g.el.classList.add('in');
     g.items.forEach((el, i) => { el.getAnimations().forEach((a) => a.cancel()); const k = el.dataset.ri, delay = base + (el.dataset.d != null ? +el.dataset.d : i * g.step) * 1000, rule = $('.rule', el);
-      if (k === 'img') { A(el, [{ opacity: 0, transform: 'scale(1.05)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay, easing: SOFT }); }
+      if (k === 'emerge') { A(el, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay, easing: 'cubic-bezier(.34,1.34,.64,1)' });   /* the Reel's mark and title: scale .4 -> 1 with a slight overshoot, blur 12 -> 0 */
+        A(el, [{ filter: 'blur(12px)' }, { filter: 'blur(0px)' }], { duration: 900, delay, easing: 'cubic-bezier(.33,1,.68,1)' }); }
+      else if (k === 'img') { A(el, [{ opacity: 0, transform: 'scale(1.05)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay, easing: SOFT }); }
       else if (k === 'pop') { A(el, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay, easing: 'cubic-bezier(.34,1.3,.64,1)' }); }
       else { A(el, [{ opacity: 0, transform: 'translate(0,16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay, easing: EASE });
         if (rule) { rule.getAnimations().forEach((a) => a.cancel()); A(rule, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 720, delay: delay + 200, easing: 'cubic-bezier(.6,0,.2,1)' }); } }
@@ -250,12 +262,17 @@
   const spies = [];
   /* BHS.spy(items, onChange, line = 0.5): the item crossing a line of the screen becomes active (native scroll, no pin) */
   const spy = (items, on, line = 0.5) => { const s = { items, on, line, i: -1 }; spies.push(s); kick(); return s; };
-  let raf = 0, lastTs = 0, hdr = null, bar = null, actAt = 0, isAct = null, isFrost = null, barHide = false;
+  let raf = 0, lastTs = 0, hdr = null, bar = null, actAt = 0, isAct = null, barHide = false;
   const kick = () => { if (!raf) raf = requestAnimationFrame(run); };
+  /* the pills take the tone of whatever is under them: the [data-tone] block crossing the header line, else the page's own top tone */
+  let toneEls = null, isTone = '', isHon = null;
   const chrome = () => { if (!hdr) return; const y = scrollY, vh = innerHeight;
-    const frost = y > Math.min(60, vh * 0.08), act = y >= actAt * vh;
-    if (frost !== isFrost) { isFrost = frost; hdr.classList.toggle('frost', frost); }
-    if (act !== isAct) { isAct = act; hdr.classList.toggle('act', act); const ha = $('.hdr-act', hdr); ha.setAttribute('aria-hidden', String(!act)); $$('a', ha).forEach((a) => (act ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'))); }
+    if (!toneEls) toneEls = $$('[data-tone]').filter((el) => !el.closest('.hdr, .menu'));
+    let tone = hdr.dataset.top || 'dark'; for (const el of toneEls) { const r = el.getBoundingClientRect(); if (r.top <= 36 && r.bottom > 36) { tone = el.dataset.tone; break; } }
+    const act = y >= actAt * vh;
+    if (tone !== isTone) { isTone = tone; hdr.dataset.tone = tone; }
+    isAct = act; const hon = act && !barHide;   /* like the phone bar, the header's Call and Book step aside wherever the page shows its own (data-hide-bar): one of each per screen */
+    if (hon !== isHon) { isHon = hon; hdr.classList.toggle('act', hon); const ha = $('.hdr-act', hdr); ha.setAttribute('aria-hidden', String(!hon)); $$('a', ha).forEach((a) => (hon ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'))); }
     if (bar) { const on = act && !barHide; if (bar.__on !== on) { bar.__on = on; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); $$('a', bar).forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'))); } } };
   function run(ts) { raf = 0; const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 1 / 60; let busy = false; const vh = innerHeight;
     const reads = stages.map((s) => { const r = s.sec.getBoundingClientRect(), len = Math.max(1, s.sec.offsetHeight - s.pin.offsetHeight);
@@ -271,7 +288,7 @@
     spies.forEach((s, k) => { const y = vh * s.line; let best = -1, bd = 1e9; sreads[k].forEach(([t, b], i) => { const dd = y < t ? t - y : y > b ? y - b : 0; if (dd < bd) { bd = dd; best = i; } }); if (best !== s.i) { s.i = best; s.on(best); } });
     chrome();
     lastTs = busy ? ts : 0; if (busy) raf = requestAnimationFrame(run); }
-  const relayout = () => { stages.forEach((s) => { s.p = -1; if (s.layout) s.layout(); }); films.forEach((f) => f.resize()); isAct = isFrost = null; kick(); };
+  const relayout = () => { stages.forEach((s) => { s.p = -1; if (s.layout) s.layout(); }); films.forEach((f) => f.resize()); isAct = isHon = null; isTone = ''; toneEls = null; kick(); };
 
   /* ---------- boot ---------- */
   buildChrome(); hydrate(); buildForms(); wireMenu();
@@ -286,6 +303,6 @@
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(relayout);
   kick();
 
-  window.BHS = { $, $$, clamp, lerp, seg, ROOT, MEDIA, PHONE, EASE, SOFT, SERVICES, TOWNS, slug, icon, hydrate, buildForms, mkGroup, play, rewind, gate, setExit, Film, geo, setRect, stage, spy, kick, relayout,
+  window.BHS = { $, $$, clamp, lerp, seg, ROOT, MEDIA, PHONE, EASE, SOFT, SERVICES, TOWNS, slug, icon, hydrate, buildForms, mkGroup, play, rewind, gate, setExit, Film, geo, setRect, stage, spy, kick, relayout, PACE, menu: (on) => setMenu(on), setAct: (n) => { actAt = n; isAct = isHon = null; kick(); },
     probe: () => ({ films: films.map((f) => ({ frame: f.frame, target: f.target, loaded: f.loaded, awake: f.awake, draws: f.draws, worst: +f.worst.toFixed(1), misses: f.misses, blank: f.blank })), stages: stages.map((s) => +(+s.p).toFixed(3)), groups: groups.map((g) => g.on), act: isAct, bar: bar && bar.__on }) };
 })();

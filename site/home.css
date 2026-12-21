@@ -1,0 +1,206 @@
+/* Benjamin Home Service: the home page (round 5, the Reel look). Shared tokens and components are in site.css.
+   Ported from mockups/reel/reel.css with the same geometry: the full-bleed film collapses into the centred thumbnail slot on
+   the cold stage, the corner mark sits on the slot's top-left corner and the Orbitron title hangs from its bottom-right corner.
+   Six short parts: 1 hero, 2 "what's going on at your house?" (inside the hero's stage, so it is the first thing a scroll
+   shows), 3 trust, 4 why this team (the second reel), 5 proof, 6 help now. The footer comes from site.js.
+   Rules: 2D transforms only inside the sticky stages, no infinite animation, no glass over pictures, no panel over the film. */
+:root{
+  --mw:clamp(150px,19vw,300px);--mh:calc(var(--mw)*.5596);--slot-top:calc(50% - var(--mh)/2 - 40px);
+  --lw:clamp(34px,3.1vw,46px);--lh:calc(var(--lw)*.539);
+}
+body[data-season="heat"] .s-cool,body[data-season="cool"] .s-heat{display:none}
+
+/* ================= the reels ================= */
+.reel{position:relative;background:var(--ink)}
+.r1{height:calc(100svh * 2.35)}
+.r2{height:calc(100svh * 2.35)}
+.reel .stage{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--off);background:#0e171d url('media/cold.webp') center/100% 100% no-repeat}
+.reel .media{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;overflow:hidden;background:rgba(0,0,0,.4);will-change:transform,clip-path;clip-path:inset(0 round 16px)}
+.reel .media .fcan{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+.reel .media .fcan.ready{opacity:1}
+.reel .media .poster{position:absolute;inset:0}
+.reel .media .poster img{width:100%;height:100%;object-fit:cover}
+.mega .shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(3,7,10,.66) 0%,rgba(3,7,10,.36) 30%,rgba(3,7,10,0) 52%),
+  linear-gradient(0deg,rgba(3,7,10,.62) 0%,rgba(3,7,10,0) 34%),
+  linear-gradient(180deg,rgba(3,7,10,.45) 0%,rgba(3,7,10,0) 18%)}
+.reel .scrim{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(64% 78% at 0% 100%,rgba(9,12,15,.92) 0%,rgba(9,12,15,.8) 34%,rgba(9,12,15,.42) 62%,rgba(9,12,15,0) 100%),linear-gradient(180deg,rgba(12,13,15,.42) 0%,rgba(12,13,15,0) 22%)}
+.reel .assemble{position:absolute;inset:0;z-index:6;pointer-events:none}
+.reel .slot{position:absolute;visibility:hidden;pointer-events:none;width:var(--mw);height:var(--mh);left:calc(50% - var(--mw)/2);top:var(--slot-top)}
+
+/* the slot's corner mark and the title hung from the slot's bottom-right corner (reference geometry) */
+.reel .ex{position:absolute;z-index:6;pointer-events:none}
+.corner-x{width:var(--lw);height:var(--lh);left:calc(50% - var(--mw)/2 - var(--lw) - 6px);top:calc(var(--slot-top) - var(--lh) - 6px);transform-origin:50% 50%}
+.corner{width:100%;height:100%;object-fit:contain}
+.title-x{left:calc(50% + var(--mw)/2 + 10px);top:calc(var(--slot-top) + var(--mh) + 6px);width:clamp(220px,34.4vw,506px);transform-origin:0 0}
+.r-title{font:400 clamp(30px,5.2vw,78px)/1 var(--orb);letter-spacing:-.04em;text-transform:uppercase;color:var(--off)}
+.r-desc{position:absolute;z-index:6;left:var(--gut);top:calc(var(--slot-top) - var(--lh) - 6px);width:clamp(240px,25.65vw,377px);font-size:16px;font-weight:500;line-height:1.35;color:var(--off)}
+.r-desc h2{font:500 clamp(22px,2vw,28px)/1.1 var(--sans);letter-spacing:-.03em;margin-bottom:10px}
+.r-desc p{color:rgba(240,241,243,.86)}
+
+/* hero words on the film's own dark side: kicker and two display words bottom-left; the rating and the one Call + Book pair under them */
+.r-h1{position:absolute;z-index:7;left:var(--gut);bottom:calc(var(--pady) + 102px);margin:0;transform-origin:0 100%;font-weight:400}
+.r-h1 .k{display:block;font:500 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(240,241,243,.88);margin-bottom:16px}
+.r-h1 .big{display:block;font:400 clamp(52px,8.2vw,124px)/.9 var(--orb);letter-spacing:-.04em;text-transform:uppercase;color:var(--off)}
+.r-cta{position:absolute;z-index:7;left:var(--gut);bottom:var(--pady);display:flex;flex-direction:column;gap:14px;color:var(--off)}
+.r-rating{display:inline-flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;color:inherit;width:max-content}
+.r-rating .g{width:18px;height:18px}
+.r-rating b{font-weight:600}
+.r-rating .stars{font-size:13px}
+.r-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- 2 "what's going on at your house?": the visitor's own words, as rows on the cold stage beside the thumbnail ---------- */
+.probs-x{position:absolute;z-index:6;left:var(--gut);top:calc(var(--hdr) + 4.5vh);width:min(430px,calc(50% - var(--mw)/2 - var(--lw) - var(--gut) - 44px));pointer-events:none}
+.assemble.in .probs-x{pointer-events:auto}
+.probs-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:clamp(6px,1.4vh,14px)}
+.probs-h h2{font:500 clamp(20px,1.75vw,25px)/1.1 var(--sans);letter-spacing:-.035em}
+.probs-all{font:500 13.5px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap;color:rgba(240,241,243,.82);padding:6px 0}
+.probs-all:hover{color:#fff}
+.probs li{position:relative}
+.probs a{display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:14px;padding:clamp(6px,1.35vh,13px) 0;text-decoration:none;color:var(--off)}
+.probs .ico{width:40px;height:40px}
+.probs b{display:block;font:500 18px/1.2 var(--sans);letter-spacing:-.03em}
+.probs small{display:block;margin-top:2px;font-size:14.5px;line-height:1.3;color:rgba(240,241,243,.8)}
+.probs .i{width:17px;height:17px;opacity:.6;transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.probs .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(240,241,243,.34);opacity:1;transform-origin:0 50%}
+@media (hover:hover){.probs a:hover .i{transform:translate(4px,0);opacity:1}.probs a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+.js .assemble:not(.in) .rule{transform:scaleX(0)}
+
+/* stacked claims: label, one sentence, a rule drawn under it; they arrive one by one */
+.claims{display:flex;flex-direction:column;gap:16px;width:min(440px,100%)}
+.claims li{position:relative;display:flex;flex-direction:column;gap:5px;padding-bottom:15px}
+.claims b{font:600 12.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--off)}
+.claims span{font-size:16px;line-height:1.38;color:rgba(240,241,243,.9)}
+.claims .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(240,241,243,.42);opacity:1;transform-origin:0 50%}
+.claims .fdot{width:14px;height:14px;border-radius:50%;background:#fff;padding:0;margin-bottom:2px}
+.claims .more{padding-bottom:0}
+.claims .link{color:var(--off);font-size:15.5px;width:max-content}
+.cl-x{left:var(--gut);bottom:calc(var(--pady) + 8px);width:min(440px,100% - 2*var(--gut))}
+.cl-x.in{pointer-events:auto}
+.js .claims:not(.in) .rule{transform:scaleX(0)}
+.r2 .desc-x{inset:0}
+
+/* ================= 3 trust, in one glance: four facts in the winter sky above the valley ================= */
+.sec.hm-trust{padding:clamp(64px,8vw,104px) 0 0;min-height:max(66vh,520px);background:var(--frost)}
+.hm-trust .bg{object-position:50% 100%}
+.trust4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,3vw,48px);margin-top:clamp(22px,3vw,36px)}
+.trust4 li{position:relative;display:grid;grid-template-columns:60px 1fr;gap:2px 16px;align-items:center;padding-top:20px}
+.trust4 .rule{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(12,13,15,.3);opacity:1;transform-origin:0 50%}
+.trust4 .ico{width:60px;height:60px;grid-row:span 2;box-shadow:0 6px 18px rgba(40,60,75,.16)}
+.trust4 b{font:400 clamp(20px,2.1vw,30px)/1 var(--orb);letter-spacing:-.04em;text-transform:uppercase;align-self:end;white-space:nowrap}
+.trust4 b .stars{font-size:.6em;margin-left:6px;vertical-align:.12em}
+.trust4 span.t{font-size:15px;line-height:1.3;color:#2f3a43;align-self:start}
+.js .trust4:not(.in) .rule{transform:scaleX(0)}
+
+/* ================= 5 proof: three reviews, each with the job it is about ================= */
+.sec.hm-proof{background:var(--frost) url('media/frost.webp') center/cover}
+.pf-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.pf-head .tag{grid-column:1/-1}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,44px)}
+.pf{display:flex;flex-direction:column;gap:12px}
+.pf-ph{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#cfd8de}
+.pf-ph img{width:100%;height:100%;object-fit:cover}
+.pf.no-img .pf-ph{display:none}
+.pf.no-img{padding-top:18px;border-top:1px solid var(--rule)}
+.pf .cap{margin-top:4px;color:var(--mute)}
+.pf blockquote{font:500 clamp(18px,1.5vw,21px)/1.3 var(--sans);letter-spacing:-.03em}
+.pf cite{font-style:normal;font-size:14.5px;color:var(--mute)}
+.pf cite b{color:var(--ink);font-weight:600}
+
+/* ================= 6 help now: the number, the form, what happens next, and the town check ================= */
+.sec.hm-help{background:#090e12;padding-bottom:clamp(56px,6vw,84px)}
+.hp-in{max-width:min(760px,54vw);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,3.4vw,40px)}
+.hp-say{display:grid;gap:14px;justify-items:start}
+.hp-tel{font:400 clamp(40px,5.6vw,84px)/.95 var(--orb);letter-spacing:-.04em;text-decoration:none;color:var(--off);white-space:nowrap;margin-top:6px}
+.hp-say .live{color:var(--mute-d)}
+.hp-do{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}
+.hp-next{display:grid;gap:0;counter-reset:hn;padding-top:20px}
+.hp-next li{counter-increment:hn;position:relative;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:baseline;padding:11px 0;font-size:15px;line-height:1.35;color:rgba(240,241,243,.88)}
+.hp-next li::before{content:'0' counter(hn);font:400 12px/1 var(--orb);color:var(--cold-b)}
+.hp-next .rule{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(240,241,243,.3);opacity:1}
+.hp-town{display:grid;grid-template-columns:auto minmax(220px,320px) minmax(0,1fr);gap:10px 18px;align-items:center;padding-top:22px;border-top:1px solid var(--rule-d)}
+.hp-town label{font:500 18px/1.2 var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.hp-town label .ico{width:36px;height:36px}
+.town-box{position:relative}
+#town-in{width:100%;height:48px;padding:0 16px;border:0;border-radius:8px;background:rgba(250,251,252,.96);color:var(--ink);font:500 17px/1 var(--sans);letter-spacing:-.02em}
+#town-in::placeholder{color:#6b7780}
+#town-in:focus{outline:none;box-shadow:inset 0 0 0 2px var(--teal-d),0 0 0 3px rgba(34,180,185,.28)}
+#town-list{position:absolute;left:0;right:0;bottom:52px;z-index:5;background:var(--off);color:var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#town-list li{padding:11px 16px;cursor:pointer;font-size:16px}
+#town-list li[aria-selected="true"]{background:#dfe6ea}
+.town-ans{font-size:15.5px;line-height:1.35;color:var(--mute-d)}
+.town-ans a{color:var(--off);font-weight:600;text-underline-offset:4px}
+.town-ans b{color:var(--off);font-weight:600}
+
+/* ================= stacked layout: phones and upright tablets ================= */
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){
+  :root{--mw:min(50vw,300px);--slot-top:calc(var(--hdr) + 2.4vh)}
+  .reel .stage{background-image:url('media/cold-m.webp')}
+  .title-x{left:16px;right:16px;width:auto;top:calc(var(--slot-top) + var(--mh) + 12px);text-align:center;transform-origin:50% 0}
+  .r-title{font-size:clamp(26px,7.6vw,46px)}
+  .r-title br{display:none}
+  .corner-x{left:calc(50% - var(--mw)/2 - var(--lw) - 4px)}
+  .r-h1{left:20px;right:20px;bottom:auto;top:calc(var(--hdr) + 18px);transform-origin:0 0}
+  .r-h1 .k{font-size:12px;margin-bottom:12px}
+  .r-h1 .big{font-size:clamp(44px,13vw,76px)}
+  .r1 .r-desc{left:20px;right:20px;width:auto;top:auto;bottom:calc(var(--pady) + 92px);font-size:16px}
+  .r2 .desc-x{inset:auto;left:20px;right:20px;top:calc(var(--slot-top) + var(--mh) + 12px + clamp(26px,7.6vw,46px) + 18px)}
+  .r2 .r-desc{position:static;width:auto;text-align:center}
+  .r-cta{left:20px;right:20px}
+  .r-acts .btn{flex:1}
+  .mega .shade{background:linear-gradient(180deg,rgba(3,7,10,.66) 0%,rgba(3,7,10,.4) 20%,rgba(3,7,10,0) 36%),linear-gradient(0deg,rgba(3,7,10,.72) 0%,rgba(3,7,10,.3) 24%,rgba(3,7,10,0) 40%),linear-gradient(90deg,rgba(3,7,10,.35) 0%,rgba(3,7,10,0) 60%)}
+  .reel .scrim{background:linear-gradient(0deg,rgba(12,13,15,.9) 0%,rgba(12,13,15,.7) 34%,rgba(12,13,15,0) 62%),linear-gradient(180deg,rgba(12,13,15,.5) 0%,rgba(12,13,15,0) 18%)}
+  .cl-x{left:20px;right:20px;width:auto;bottom:calc(138px + env(safe-area-inset-bottom))}   /* clear of the Call / Book bar and the chat button */
+  .claims span{font-size:15.5px}
+
+  .probs-x{left:20px;right:20px;width:auto;top:calc(var(--slot-top) + var(--mh) + 12px + clamp(26px,7.6vw,46px) + 10px)}
+  .probs-h{margin:0;justify-content:flex-end}
+  .probs-h h2{display:none}
+  .probs a{grid-template-columns:34px minmax(0,1fr) 16px;gap:12px;padding:clamp(4px,1.45vh,13px) 0}
+  .probs .ico{width:34px;height:34px}
+  .probs b{font-size:16.5px}
+  .probs small{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+
+  .sec.hm-trust{min-height:0;padding:56px 0 62vw;background:var(--frost)}
+  .trust4{grid-template-columns:1fr;gap:0;margin-top:16px}
+  .trust4 li{grid-template-columns:44px auto 1fr;gap:0 14px;padding:13px 0;align-items:center}
+  .trust4 .ico{width:44px;height:44px;grid-row:auto}
+  .trust4 b{font-size:20px;align-self:center}
+  .trust4 span.t{font-size:14px;align-self:center;text-align:right}
+
+  .sec.hm-proof{background-image:url('media/frost-m.webp')}
+  .pf-head{grid-template-columns:1fr;margin-bottom:22px}
+  .pf-grid{grid-template-columns:1fr;gap:0}
+  .pf{display:grid;grid-template-columns:104px 1fr;gap:6px 16px;padding:18px 0;border-top:1px solid var(--rule);align-items:start}
+  .pf-ph{grid-column:1;grid-row:1/span 3;aspect-ratio:1/1.12;border-radius:12px}
+  .pf .cap,.pf blockquote,.pf cite{grid-column:2}
+  .pf .cap{margin-top:0;font-size:11.5px}
+  .pf.no-img{padding-top:18px}
+  .pf.no-img > *{grid-column:1/-1}
+  .pf blockquote{font-size:17px}
+
+  .sec.hm-help{padding-top:calc(71vw - 40px);padding-bottom:48px}
+  .hm-help .bg{inset:0 0 auto 0;height:auto;width:100%;aspect-ratio:900/640}
+  .hp-do{grid-template-columns:1fr;gap:6px}
+  .hp-in{max-width:none}
+  .hp-tel{font-size:min(9.6vw,64px)}
+  .hp-town{grid-template-columns:1fr;gap:12px}
+  .hp-next{padding-top:8px}
+}
+@media (max-width:900px) and (min-height:760px),(orientation:portrait) and (max-width:1100px) and (min-height:760px){
+  .probs-h{justify-content:space-between;margin-bottom:6px}
+  .probs-h h2{display:block;font-size:19px}
+}
+@media (max-width:420px){.r-acts .btn{padding:0 12px;font-size:14.5px}}
+/* short phones (the browser bars showing, or a small phone): a smaller thumbnail and tighter rows, so all six rows still sit
+   between the title and the Call / Book pair */
+@media (max-width:900px) and (max-height:720px){
+  :root{--mw:36vw;--slot-top:calc(var(--hdr) + 1.6vh)}
+  .probs a{grid-template-columns:30px minmax(0,1fr) 16px;gap:10px;padding:clamp(3px,1vh,8px) 0}
+  .probs .ico{width:30px;height:30px}
+  .probs b{font-size:16px}
+  .probs small{font-size:13px;margin-top:0}
+  .probs-all{padding:2px 0 4px}
+  .r-cta{gap:10px}
+}
+@media (max-width:350px){.probs small{font-size:12px}.r-h1 .big{font-size:40px}}
