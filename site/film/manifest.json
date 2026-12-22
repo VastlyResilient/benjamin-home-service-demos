@@ -26,5 +26,12 @@
   "m": "home-recut-m/",
   "placeholder": true,
   "note": "Default home film: branded re-cut from hero-boiler.jpg and hero-warm.jpg. ?film=old shows the earlier frames."
+ },
+ "hero5": {
+  "n": 83,
+  "d": "hero5-d/",
+  "m": "hero5-m/",
+  "placeholder": false,
+  "note": "Home hero: the Omni film (Flow, take B, 4K upscale), frames 0-82, real logo composited. See media/flow/FLOW.md."
  }
 }

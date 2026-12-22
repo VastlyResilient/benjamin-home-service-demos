@@ -7,7 +7,7 @@
      #signs     .sv-signs  signs to watch for: icon rows beside a framed picture (frost)
      #included  .sv-side   what's included: rows on a picture's own dark fade (or the page's own picker)
      #price     .sv-price  three notes in the frost above a picture
-     #process   .sv-how    three steps on the cold stage
+     #process   .sv-how    three steps on the white stage (round 5b)
      #reviews              reviews of that kind of job beside a tall photo (frost)
      #faq       .sv-side   questions on a picture's own dark fade
      #request   .cta       the phone number and the 3-field form on a picture's frost side
@@ -128,12 +128,13 @@ body[data-season="heat"] .s-cool,body[data-season="cool"] .s-heat{display:none}
 .sv-price .notes .ico{box-shadow:0 6px 18px rgba(40,60,75,.16)}
 .sv-price .notes p{color:#2f3a43}
 
-/* ================= 5 three steps, on the cold stage ================= */
-.sec.sv-how{background:#0e171d url('media/cold.webp') 50% 0/100% 190% no-repeat;padding:clamp(72px,8vw,112px) 0}
+/* ================= 5 three steps, on the white stage (round 5b: media/stage.webp, white with the Flow HVAC pattern barely there) ================= */
+.sec.sv-how{color:var(--ink);background:#fff url('media/stage.webp') 50% 0/cover no-repeat;padding:clamp(72px,8vw,112px) 0}
 .sv-how .line3{margin-top:clamp(28px,3.6vw,48px)}
-.sv-how .line3 > li{border-top-color:rgba(240,241,243,.4)}
-.sv-how .line3 > li::before{font-size:15px;color:var(--off)}
-.sv-how .line3 p{color:rgba(240,241,243,.86)}
+.sv-how .line3 > li{border-top-color:rgba(12,13,15,.3)}
+.sv-how .line3 > li::before{font-size:15px;color:var(--ink)}
+.sv-how .line3 p{color:#2f3a43}
+.sv-how .line3 .ico{box-shadow:0 0 0 1px rgba(12,13,15,.12),0 6px 18px rgba(40,60,75,.14)}
 
 /* ================= 7 questions ================= */
 .sv-faq .qa > button{min-height:60px}
@@ -221,7 +222,7 @@ html:not(.js) .sv-stack > :first-child{opacity:1;transform:none}
   .sv-price .notes b,.sv-how .line3 b{font-size:20px;align-self:end}
   .sv-price .notes p,.sv-how .line3 p{grid-column:2;max-width:none}
 
-  .sec.sv-how{background-image:url('media/cold-m.webp');background-size:100% 170%;padding:64px 0}
+  .sec.sv-how{background-image:url('media/stage-m.webp');padding:64px 0}
   .sv-how .line3 > li{grid-template-columns:48px 1fr;gap:4px 14px;padding:15px 0;position:relative}
   .sv-how .line3 > li::before{position:absolute;right:0;top:16px;font-size:13px}
 

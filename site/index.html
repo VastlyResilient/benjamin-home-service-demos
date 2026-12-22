@@ -32,8 +32,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HVACBusiness","@id":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/#business","name":"Benjamin Home Service LLC","alternateName":"Benjamin Home Service","url":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/","telephone":"+1-860-922-2477","email":"benjaminhomeservice@gmail.com","image":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/media/og-image.jpg","logo":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/media/logo-color.png","address":{"@type":"PostalAddress","addressLocality":"Wethersfield","addressRegion":"CT","postalCode":"06109","addressCountry":"US"},"areaServed":{"@type":"AdministrativeArea","name":"Hartford County, Connecticut"},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Connecticut S-1 unlimited heating and cooling contractor licence HTG.0406315-S1"},{"@type":"EducationalOccupationalCredential","name":"Connecticut home improvement contractor registration HIC.0665167"}],"sameAs":["https://www.google.com/maps?cid=3072676984542474041"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":71,"bestRating":"5"}},{"@type":"WebSite","@id":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/#website","url":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/","name":"Benjamin Home Service","publisher":{"@id":"https://vastlyresilient.github.io/benjamin-home-service-demos/site/#business"}}]}</script>
 <!-- /finish:head -->
 <meta name="theme-color" content="#0c0d0f">
-<link rel="preload" as="image" href="film/home-recut-d/000.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="film/home-recut-m/000.webp" media="(orientation: portrait)">
+<link rel="preload" as="image" href="film/hero5-d/000.webp" media="(orientation: landscape)">
+<link rel="preload" as="image" href="film/hero5-m/000.webp" media="(orientation: portrait)">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="assist.css">
 <link rel="stylesheet" href="home.css">
@@ -44,12 +44,13 @@
 <main>
 
 <!-- 1 HERO (what, who, how to get help) + 2 "WHAT'S GOING ON AT YOUR HOUSE?" (the problems it solves).
-     The Reel's device: the film plays full-bleed under the scroll (film/home-recut-*, frames 000-029: the boiler, the camera
-     pushes in), then collapses into the thumbnail on the cold stage; the six rows arrive by themselves. -->
+     The Reel's device: the film plays full-bleed under the scroll (film/hero5-*, frames 000-082, the Omni film: the boiler, the camera
+     pushes in), then collapses into the thumbnail on the white stage (the dark .veil fades as it shrinks); the six rows arrive by themselves. -->
 <section class="reel r1" id="top" data-tone="dark" aria-label="Benjamin Home Service, heating and cooling in Wethersfield, Connecticut">
   <div class="stage">
+    <i class="veil" aria-hidden="true"></i>
     <div class="media mega">
-      <picture class="poster"><source media="(orientation: portrait)" srcset="film/home-recut-m/000.webp"><img src="film/home-recut-d/000.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
+      <picture class="poster"><source media="(orientation: portrait)" srcset="film/hero5-m/000.webp"><img src="film/hero5-d/000.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
       <canvas class="fcan" role="img" aria-label="A wall-hung boiler with clean copper piping in a basement, a Benjamin tool bag on the floor beside it"></canvas>
       <i class="shade"></i>
     </div>
@@ -66,7 +67,7 @@
     </div>
 
     <div class="assemble" data-group="manual" id="problems">
-      <div class="ex corner-x"><img class="corner" src="media/mark-white.png" alt="" width="371" height="200" data-ri="emerge" data-d="0"></div>
+      <div class="ex corner-x"><img class="corner" src="media/mark-ink.png" alt="" width="371" height="200" data-ri="emerge" data-d="0"></div>
       <div class="ex title-x"><p class="r-title" data-ri="emerge" data-d=".12"><span class="s-heat">Cold <br>house?</span><span class="s-cool">Hot <br>house?</span></p></div>
       <div class="probs-x">
         <div class="probs-h" data-ri data-d=".2"><h2>What’s going on at your house?</h2><button class="probs-all" type="button">All services</button></div>
@@ -98,7 +99,7 @@
 </section>
 
 <!-- 4 WHY THIS TEAM: the second reel. The thumbnail grows into the film (film/house-*: the house, then the warm room) and three claims stack in. -->
-<section class="reel r2" id="why" data-tone="dark" aria-labelledby="why-h">
+<section class="reel r2" id="why" data-tone="light" aria-labelledby="why-h">
   <div class="stage">
     <div class="media mb">
       <picture class="poster"><source media="(orientation: portrait)" srcset="film/house-m/000.webp"><img src="film/house-d/000.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
@@ -108,7 +109,7 @@
     <div class="slot" aria-hidden="true"></div>
 
     <div class="assemble" data-group data-at="0.72">
-      <div class="ex corner-x"><img class="corner" src="media/mark-white.png" alt="" width="371" height="200" loading="lazy" data-ri="emerge" data-d="0"></div>
+      <div class="ex corner-x"><img class="corner" src="media/mark-ink.png" alt="" width="371" height="200" loading="lazy" data-ri="emerge" data-d="0"></div>
       <div class="ex title-x"><p class="r-title" data-ri="emerge" data-d=".12">Why <br>Benjamin.</p></div>
       <div class="ex desc-x"><div class="r-desc" data-ri data-d=".3">
         <h2 id="why-h">What you get that a big name won’t give you.</h2>

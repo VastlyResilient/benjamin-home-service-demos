@@ -1,7 +1,7 @@
 /* Benjamin Home Service: the home page (round 5, the Reel look). Loads after media/media.js and site.js.
    Ported from mockups/reel/reel.js onto the shared runtime (BHS.Film, BHS.stage with the pace limiter, timed groups):
-   - Reel I: the boiler film plays full-bleed under the scroll, then collapses into the centred thumbnail slot on the cold
-     stage (a 2D transform plus a clip-path window); the corner mark and the title emerge and the six "what's going on at
+   - Reel I: the boiler film plays full-bleed under the scroll, then collapses into the centred thumbnail slot on the white
+     stage (round 5b; the dark veil behind the film fades out as it shrinks, and the header tone follows) (a 2D transform plus a clip-path window); the corner mark and the title emerge and the six "what's going on at
      your house?" rows arrive one by one, by themselves.
    - Reel II: the house grows out of the same slot, the film runs to the warm room, three claims stack in.
    Rules: native scroll + pace limiter; timed reveals, exits fade with the scroll; everything runs with Reduce Motion on;
@@ -34,11 +34,12 @@
   /* ---------- REEL I. In screens of scroll: film 0 -> 0.66; collapse 0.66 -> 1.0; the title and the rows from 0.93; held to the end
      (the reference's 0.7 / 1.06 / 0.98 moved up a touch, so a scroll of exactly one screen lands on the settled thumbnail) ---------- */
   const r1 = $('#top'), st1 = $('.stage', r1), m1 = $('.mega', r1), sh1 = $('.shade', r1), h1 = $('.r-h1', r1), desc1 = $('.r-desc', r1), cta1 = $('.r-cta', r1), slot1 = $('.slot', r1);
-  const as1 = B.mkGroup($('.assemble', r1)), probsX = $('.probs-x', r1);
+  const as1 = B.mkGroup($('.assemble', r1)), probsX = $('.probs-x', r1), veil = $('.veil', r1);
   probsX.inert = true; as1.onplay = () => { probsX.inert = false; }; as1.onrewind = () => { probsX.inert = true; };
-  const FA = mkFilm($('.fcan', r1), { base: 'film/', d: 'home-recut-d/', m: 'home-recut-m/', n: films.homeRecut || 72, f0: 0, f1: 29 });
+  const FA = mkFilm($('.fcan', r1), { base: 'film/', d: 'hero5-d/', m: 'hero5-m/', n: 83, f0: 0, f1: 82 });
   const off = [240, 241, 243], ink = [12, 13, 15];
   let G1 = null, ctaK = -1, shK = -1;
+  const setTone = (sec, t) => { if (sec.dataset.tone !== t) sec.dataset.tone = t; };
   B.stage({ sec: r1, pin: st1, films: [FA], layout() { G1 = B.geo(st1, slot1); }, update(p, L) {
     if (!G1) G1 = B.geo(st1, slot1); const s = p * L;
     if (FA) FA.set(s / 0.66);
@@ -46,8 +47,13 @@
     const sk = Math.round((1 - seg(s, 0.62, 0.88)) * 100) / 100; if (sk !== shK) { shK = sk; sh1.style.opacity = sk; }
     exit(h1, p2in(seg(s, 0.66, 0.93)), 0.55, 24);
     exit(desc1, seg(s, 0.66, 0.86));
-    /* the rating and the Call / Book pair turn ink as the pale end of the stage comes up behind them */
-    const k = Math.round(seg(s, 0.76, 0.98) * 40) / 40; if (k !== ctaK) { ctaK = k; cta1.style.color = `rgb(${off.map((v, i) => Math.round(lerp(v, ink[i], k))).join(',')})`; }
+    /* round 5b, the white stage comes up: the dark veil behind the shrinking film fades 0.84 -> 0.95, after the hero words have nearly
+       gone and before the title and the rows arrive (0.93). The rating line fades out in off-white and back in as ink around the
+       middle, so it is never pale on pale; Book gets its hairline (--wk); the header pills change tone at the same middle. */
+    const k = Math.round(p2io(seg(s, 0.84, 0.95)) * 50) / 50; if (k !== ctaK) { ctaK = k;
+      veil.style.opacity = (1 - k).toFixed(2); veil.style.visibility = k >= 1 ? 'hidden' : '';
+      cta1.style.color = k < 0.5 ? `rgba(${off.join(',')},${(1 - 2 * k).toFixed(2)})` : `rgba(${ink.join(',')},${(2 * k - 1).toFixed(2)})`;
+      cta1.style.setProperty('--wk', k); setTone(r1, k >= 0.5 ? 'light' : 'dark'); }
     B.gate(as1, s >= 0.93, s < 0.85);
   } });
   $('.probs-all').addEventListener('click', () => B.menu(true));
@@ -65,6 +71,7 @@
     if (FB) FB.set(seg(s, 0.5, 1.1));
     exit(t2, e, 0.82, 24); exit(c2, e, 0.82, 24); exit(d2, e);
     const k = Math.round(seg(s, 0.5, 0.74) * 50) / 50; if (k !== scK) { scK = k; scrim.style.opacity = k; }
+    setTone(r2, G2.s.y * (1 - e) <= 40 && G2.s.x * (1 - e) <= 60 ? 'dark' : 'light');   /* white stage until the growing film is under the header pills */
     B.gate(cl, s >= 0.92, s < 0.85);
   } });
 
