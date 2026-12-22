@@ -13,13 +13,6 @@
   "placeholder": true,
   "note": "Frames 000-075 of mockups/boiler-room/film (closed, cover off, push in)."
  },
- "house": {
-  "n": 96,
-  "d": "house-d/",
-  "m": "house-m/",
-  "placeholder": true,
-  "note": "Round 5 home page, second chapter: frames 000-095 of mockups/cinema/film (the house, then the warm room)."
- },
  "homeRecut": {
   "n": 72,
   "d": "home-recut-d/",
@@ -33,5 +26,12 @@
   "m": "hero5-m/",
   "placeholder": false,
   "note": "Home hero: the Omni film (Flow, take B, 4K upscale), frames 0-82, real logo composited. See media/flow/FLOW.md."
+ },
+ "logohouse": {
+  "n": 96,
+  "d": "logohouse-d/",
+  "m": "logohouse-m/",
+  "placeholder": false,
+  "note": "Home page part 4 since round 5e: the Flow house still (media/flow/logo-house-b.jpg) becomes the real logo. Made by tools/make_logohouse.py, not by make_media.py."
  }
 }

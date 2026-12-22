@@ -92,7 +92,7 @@
 .ar-rows.two{grid-template-columns:1fr 1fr;gap:0 44px}
 .ar-rows li{position:relative}
 .ar-rows a{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:14px;padding:12px 0;text-decoration:none}
-.ar-rows .ico{width:44px;height:44px;box-shadow:0 4px 14px rgba(40,60,75,.14)}
+.ar-rows .ico{width:44px;height:44px}
 .ar-rows b{display:block;font:500 19px/1.2 var(--sans);letter-spacing:-.03em}
 .ar-rows small{display:block;margin-top:2px;font-size:14.5px;line-height:1.32;color:#3a4650}
 .dark .ar-rows small{color:var(--mute-d)}

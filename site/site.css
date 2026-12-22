@@ -86,8 +86,8 @@ input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* ---------- Flow icons: each on its own off-white disc; an empty slot stays a clean, quiet ring until its picture exists ---------- */
-.ico{display:block;flex:none;width:48px;height:48px;border-radius:50%;position:relative}
-.ico img{width:100%;height:100%;border-radius:50%}
+.ico{display:block;flex:none;width:48px;height:48px;position:relative}
+.ico img{width:100%;height:100%;object-fit:contain}   /* round 5e: icons are cut-outs on a transparent ground: no disc, no ring */
 .ico.empty{box-shadow:inset 0 0 0 1px var(--rule)}
 .dark .ico.empty{box-shadow:inset 0 0 0 1px var(--rule-d)}
 .ico-l{width:64px;height:64px}.ico-s{width:36px;height:36px}

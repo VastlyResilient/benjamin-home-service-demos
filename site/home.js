@@ -3,7 +3,8 @@
    - Reel I: the boiler film plays full-bleed under the scroll, then collapses into the centred thumbnail slot on the white
      stage (round 5b; the dark veil behind the film fades out as it shrinks, and the header tone follows) (a 2D transform plus a clip-path window); the corner mark and the title emerge and the six "what's going on at
      your house?" rows arrive one by one, by themselves.
-   - Reel II: the house grows out of the same slot, the film runs to the warm room, three claims stack in.
+   - Reel II (round 5e): the house grows out of the same slot; the camera moves in, the logo is drawn on the roof, the photograph
+     blurs and dims behind the finished logo (all baked into film/logohouse-*), then three claims stack in.
    Rules: native scroll + pace limiter; timed reveals, exits fade with the scroll; everything runs with Reduce Motion on;
    2D transforms only inside the sticky stages; nothing draws at rest. */
 (() => {
@@ -58,21 +59,23 @@
   } });
   $('.probs-all').addEventListener('click', () => B.menu(true));
 
-  /* ---------- REEL II. The slot grows to the full frame 0.1 -> 0.5 (linear, as in the reference); the film runs 0.5 -> 1.1;
-     the claims stack in from 0.95; held to the end ---------- */
-  const r2 = $('#why'), st2 = $('.stage', r2), mB = $('.mb', r2), scrim = $('.scrim', r2), slot2 = $('.slot', r2);
+  /* ---------- REEL II (round 5e). The slot grows to the full frame 0.08 -> 0.4 (linear, as in the reference); the film runs 0.4 -> 1.0:
+     a real house, the camera moves in, the logo is drawn on its roof and window, the photograph blurs and dims (baked) and the
+     complete logo settles. Only then (0.98) the claims stack in by themselves, on the film's own dimmed frames; held to the end ---------- */
+  const r2 = $('#why'), st2 = $('.stage', r2), mB = $('.mb', r2), slot2 = $('.slot', r2);
   const t2 = $('.title-x', r2), c2 = $('.corner-x', r2), d2 = $('.desc-x', r2), clx = $('.cl-x', r2), cl = B.mkGroup($('.claims', r2));
   clx.inert = true; cl.onplay = () => { clx.inert = false; clx.classList.add('in'); }; cl.onrewind = () => { clx.inert = true; clx.classList.remove('in'); };
-  const FB = mkFilm($('.fcan', r2), { base: 'film/', d: 'house-d/', m: 'house-m/', n: films.house || 96 });
-  let G2 = null, scK = -1;
+  const FB = mkFilm($('.fcan', r2), { base: 'film/', d: 'logohouse-d/', m: 'logohouse-m/', n: films.logohouse || 96 });
+  let G2 = null;
   B.stage({ sec: r2, pin: st2, films: [FB], layout() { G2 = B.geo(st2, slot2); }, update(p, L) {
-    if (!G2) G2 = B.geo(st2, slot2); const s = p * L, e = seg(s, 0.1, 0.5);
+    if (!G2) G2 = B.geo(st2, slot2); const s = p * L, e = seg(s, 0.08, 0.4), ft = seg(s, 0.4, 1.0);
     B.setRect(mB, G2, 1 - e, 16, 12);
-    if (FB) FB.set(seg(s, 0.5, 1.1));
+    if (FB) FB.set(ft);
     exit(t2, e, 0.82, 24); exit(c2, e, 0.82, 24); exit(d2, e);
-    const k = Math.round(seg(s, 0.5, 0.74) * 50) / 50; if (k !== scK) { scK = k; scrim.style.opacity = k; }
-    setTone(r2, G2.s.y * (1 - e) <= 40 && G2.s.x * (1 - e) <= 60 ? 'dark' : 'light');   /* white stage until the growing film is under the header pills */
-    B.gate(cl, s >= 0.92, s < 0.85);
+    /* the stage is white and the photograph opens on a bright winter sky, so the header pills stay dark until the film's baked dim is
+       past its middle (film 0.58 -> 0.78); from there on this is a dark section */
+    setTone(r2, ft >= 0.69 ? 'dark' : 'light');
+    B.gate(cl, s >= 0.98, s < 0.9);
   } });
 
   /* ---------- "Do you come to my town?": type a town, get its page ---------- */

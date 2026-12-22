@@ -69,7 +69,7 @@ body[data-season="heat"] .s-cool,body[data-season="cool"] .s-heat{display:none}
 
 /* ================= 2 signs to watch for ================= */
 .sv-signs .rows > li{align-items:start;grid-template-columns:52px 1fr;padding:16px 0}
-.sv-signs .rows .ico{width:52px;height:52px;box-shadow:0 6px 18px rgba(40,60,75,.14)}
+.sv-signs .rows .ico{width:52px;height:52px}
 .sv-signs .rows b{font-size:19px;letter-spacing:-.035em;margin-top:3px}
 
 /* picker rows: the chosen one opens its sentence and brings its picture */
@@ -125,7 +125,7 @@ body[data-season="heat"] .s-cool,body[data-season="cool"] .s-heat{display:none}
 .sv-price .bg{object-position:50% 100%}
 .sv-price .notes{margin-top:clamp(26px,3.4vw,44px)}
 .sv-price .notes > li{border-top-color:rgba(12,13,15,.3)}
-.sv-price .notes .ico{box-shadow:0 6px 18px rgba(40,60,75,.16)}
+.sv-price .notes .ico{}
 .sv-price .notes p{color:#2f3a43}
 
 /* ================= 5 three steps, on the white stage (round 5b: media/stage.webp, white with the Flow HVAC pattern barely there) ================= */
@@ -134,7 +134,7 @@ body[data-season="heat"] .s-cool,body[data-season="cool"] .s-heat{display:none}
 .sv-how .line3 > li{border-top-color:rgba(12,13,15,.3)}
 .sv-how .line3 > li::before{font-size:15px;color:var(--ink)}
 .sv-how .line3 p{color:#2f3a43}
-.sv-how .line3 .ico{box-shadow:0 0 0 1px rgba(12,13,15,.12),0 6px 18px rgba(40,60,75,.14)}
+.sv-how .line3 .ico{}
 
 /* ================= 7 questions ================= */
 .sv-faq .qa > button{min-height:60px}
