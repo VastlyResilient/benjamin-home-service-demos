@@ -238,3 +238,5 @@ html:not(.js) .sv-stack > :first-child{opacity:1;transform:none}
 @media (max-width:420px){.sv-acts .btn{padding:0 12px;font-size:14.5px}}
 @media (max-width:350px){.sv-h1 .big{font-size:32px}}
 @media (max-width:900px) and (max-height:700px){.sv-line{font-size:15px}.sv-hero-in{gap:12px}}
+
+.sec.sv-how{--mute:#2f3a43}
