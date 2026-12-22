@@ -72,9 +72,9 @@
     B.setRect(mB, G2, 1 - e, 16, 12);
     if (FB) FB.set(ft);
     exit(t2, e, 0.82, 24); exit(c2, e, 0.82, 24); exit(d2, e);
-    /* the stage is white and the photograph opens on a bright winter sky, so the header pills stay dark until the film's baked dim is
-       past its middle (film 0.58 -> 0.78); from there on this is a dark section */
-    setTone(r2, ft >= 0.69 ? 'dark' : 'light');
+    /* the stage is white and the photograph opens on a bright winter sky, so the header pills stay dark until night has half fallen
+       on the house (round 5g: the film's sky darkens over 0.04 -> 0.44); from there on this is a dark section */
+    setTone(r2, ft >= 0.24 ? 'dark' : 'light');
     B.gate(cl, s >= 0.98, s < 0.9);
   } });
 

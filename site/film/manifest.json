@@ -32,6 +32,6 @@
   "d": "logohouse-d/",
   "m": "logohouse-m/",
   "placeholder": false,
-  "note": "Home page part 4 since round 5e: the Flow house (media/flow/logo-house-b.jpg; since round 5f its Flow film, media/flow/logohouse-film-4k.mp4) becomes the real logo. Made by tools/make_logohouse.py, not by make_media.py."
+  "note": "Home page part 4 since round 5e: the Flow house (media/flow/logo-house-b.jpg; since round 5f its Flow film, media/flow/logohouse-film-4k.mp4; since round 5g night falls on it, media/flow/night-house-a.jpg, and the logo is what stays lit) becomes the real logo. Made by tools/make_logohouse.py, not by make_media.py."
  }
 }
